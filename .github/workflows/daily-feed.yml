@@ -1,0 +1,60 @@
+name: Daily ClipSpeak feed
+
+on:
+  schedule:
+    # 每天 00:15（中国标准时间，UTC+8）
+    - cron: "15 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-clipspeak-feed
+  cancel-in-progress: false
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate feed.json
+        id: generate
+        run: |
+          set +e
+          python scripts/generate_feed.py --output feed.json
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if [ "$status" -ne 0 ]; then
+            echo "::error::Feed generation failed. The last good feed.json was left unchanged."
+            echo "YouTube often blocks caption downloads from GitHub-hosted runners."
+            echo "See the generator log above for the exact error."
+            exit "$status"
+          fi
+
+      - name: Commit updated feed.json
+        if: steps.generate.outputs.status == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json
+          if git diff --cached --quiet; then
+            echo "feed.json is unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Update daily ClipSpeak feed"
+          git push origin HEAD:main
