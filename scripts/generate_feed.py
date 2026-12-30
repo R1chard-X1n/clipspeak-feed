@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 import time
@@ -31,6 +32,18 @@ CLIPS_PER_TOPIC = 3
 MIN_CLIPS_PER_TOPIC = 2
 WINDOW_SECONDS = 70
 MIN_WINDOW_SECONDS = 35
+FEED_VERSION = 1
+
+TOPIC_ID_BY_LABEL = {
+    "AI 与前沿科技": "ai",
+    "数码与效率工具": "gadgets",
+    "音乐 / 影视 / 流行文化": "culture",
+    "游戏与二次元": "games",
+    "日常口语与趣味科普": "daily",
+    "足球篮球运动": "sports",
+}
+TOPIC_LABEL_BY_ID = {topic_id: label for label, topic_id in TOPIC_ID_BY_LABEL.items()}
+ACCEPTED_TOPICS = set(TOPIC_ID_BY_LABEL) | set(TOPIC_LABEL_BY_ID)
 
 TOPICS = [
     {
@@ -268,6 +281,180 @@ def youtube_url(video_id: str) -> str:
     return f"https://www.youtube.com/watch?v={video_id}"
 
 
+def utc_now_iso() -> str:
+    return (
+        datetime.now(timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z")
+    )
+
+
+def normalize_topic(topic: str | None) -> str | None:
+    if not topic:
+        return None
+    if topic in TOPIC_LABEL_BY_ID:
+        return topic
+    return TOPIC_ID_BY_LABEL.get(topic)
+
+
+def clip_youtube_id(clip: dict[str, Any]) -> str:
+    return str(clip.get("youtubeId") or clip.get("youtubeVideoId") or "")
+
+
+def clip_bounds(start_seconds: float, end_seconds: float) -> tuple[int, int, int]:
+    """Floor the clip start and ceil the clip end so integer playback covers the window."""
+    start_sec = max(0, int(math.floor(float(start_seconds))))
+    end_sec = int(math.ceil(float(end_seconds)))
+    if end_sec <= start_sec:
+        end_sec = start_sec + 1
+    return start_sec, end_sec, end_sec - start_sec
+
+
+def relative_clip_ms(absolute_seconds: float, start_sec: int) -> int:
+    return max(0, int(round((float(absolute_seconds) - start_sec) * 1000)))
+
+
+def transcript_line_times(line: dict[str, Any]) -> tuple[float, float]:
+    start = line.get("start", line.get("startSeconds", 0.0))
+    end = line.get("end", line.get("endSeconds", start))
+    return float(start), float(end)
+
+
+def convert_transcript_lines(
+    lines: list[dict[str, Any]],
+    start_sec: int,
+    *,
+    already_relative_ms: bool = False,
+) -> list[dict[str, Any]]:
+    converted: list[dict[str, Any]] = []
+    for line in lines:
+        if already_relative_ms:
+            start_ms = max(0, int(round(float(line.get("startMs", 0)))))
+            end_ms = max(start_ms, int(round(float(line.get("endMs", start_ms)))))
+        else:
+            abs_start, abs_end = transcript_line_times(line)
+            start_ms = relative_clip_ms(abs_start, start_sec)
+            end_ms = max(start_ms, relative_clip_ms(abs_end, start_sec))
+        converted.append(
+            {
+                "startMs": start_ms,
+                "endMs": end_ms,
+                "en": clean_text(str(line.get("en") or "")),
+                "zh": clean_text(str(line.get("zh") or "")),
+            }
+        )
+    return converted
+
+
+def normalize_phrase_text(text: str) -> str:
+    return re.sub(r"[^a-z0-9']+", " ", (text or "").lower()).strip()
+
+
+def example_for_phrase(
+    phrase: str,
+    transcript: list[dict[str, Any]],
+    fallback_en: str,
+    fallback_zh: str,
+) -> tuple[str, str]:
+    needle = normalize_phrase_text(phrase)
+    needle_words = [word for word in needle.split() if word]
+    singles: list[tuple[str, str]] = []
+    pairs: list[tuple[str, str]] = []
+    for index, line in enumerate(transcript):
+        english = str(line.get("en") or "")
+        chinese = str(line.get("zh") or fallback_zh)
+        singles.append((english, chinese))
+        if index + 1 < len(transcript):
+            next_line = transcript[index + 1]
+            pairs.append(
+                (
+                    f"{english} {next_line.get('en') or ''}".strip(),
+                    f"{chinese} {next_line.get('zh') or ''}".strip(),
+                )
+            )
+    best: tuple[int, str, str] | None = None
+    for english, chinese in singles + pairs:
+        haystack = normalize_phrase_text(english)
+        if needle and needle in haystack:
+            return english, chinese or fallback_zh
+        overlap = sum(1 for word in needle_words if word in haystack.split())
+        if overlap and (best is None or overlap > best[0]):
+            best = (overlap, english, chinese)
+    if best and best[0] >= max(1, len(needle_words) - 1):
+        return best[1], best[2] or fallback_zh
+    if transcript:
+        return str(transcript[0].get("en") or fallback_en), str(
+            transcript[0].get("zh") or fallback_zh
+        )
+    return fallback_en, fallback_zh
+
+
+def expression_tip(phrase: str) -> str:
+    return f"把 “{phrase}” 放回原句里跟读，注意连读和重音。"
+
+
+def build_expression(
+    clip_id: str,
+    index: int,
+    phrase: str,
+    meaning_zh: str,
+    transcript: list[dict[str, Any]],
+    fallback_en: str,
+    fallback_zh: str,
+    existing: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    existing = existing or {}
+    example_en, example_zh = example_for_phrase(
+        phrase, transcript, fallback_en, fallback_zh
+    )
+    return {
+        "id": str(existing.get("id") or f"{clip_id}-expr-{index}"),
+        "phrase": phrase,
+        "meaningZh": meaning_zh,
+        "exampleEn": str(existing.get("exampleEn") or example_en),
+        "exampleZh": str(existing.get("exampleZh") or example_zh),
+        "tip": str(existing.get("tip") or expression_tip(phrase)),
+    }
+
+
+def shadowing_target_text(clip: dict[str, Any]) -> str:
+    target = clip.get("shadowingTarget")
+    if isinstance(target, str) and target.strip():
+        return clean_text(target)
+    shadowing = clip.get("shadowing")
+    if isinstance(shadowing, dict):
+        return clean_text(str(shadowing.get("en") or ""))
+    if isinstance(shadowing, str):
+        return clean_text(shadowing)
+    transcript = clip.get("transcript") or []
+    if transcript:
+        return clean_text(str(transcript[0].get("en") or ""))
+    return ""
+
+
+def is_legacy_clip(clip: dict[str, Any]) -> bool:
+    if clip.get("youtubeVideoId") or "startSeconds" in clip or "endSeconds" in clip:
+        return True
+    if isinstance(clip.get("shadowing"), (dict, str)):
+        return True
+    transcript = clip.get("transcript") or []
+    if transcript and ("start" in transcript[0] or "end" in transcript[0]):
+        return True
+    expressions = clip.get("expressions") or []
+    if expressions and "phrase" not in expressions[0]:
+        return True
+    return False
+
+
+def is_legacy_feed(feed: dict[str, Any] | None) -> bool:
+    if not feed:
+        return False
+    if feed.get("version") != FEED_VERSION or not feed.get("generatedAt"):
+        return True
+    return any(is_legacy_clip(clip) for clip in feed.get("clips") or [])
+
+
 def normalize_title(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
@@ -296,7 +483,7 @@ def titles_match(left: str, right: str) -> bool:
     return overlap >= 0.55
 
 
-def youtube_oembed_title(video_id: str) -> str | None:
+def youtube_oembed(video_id: str) -> dict[str, Any] | None:
     url = (
         "https://www.youtube.com/oembed?format=json&url="
         + urllib.parse.quote(youtube_url(video_id), safe="")
@@ -305,8 +492,23 @@ def youtube_oembed_title(video_id: str) -> str | None:
         data = json.loads(http_get(url, timeout=15).decode("utf-8"))
     except Exception:
         return None
+    return data if isinstance(data, dict) else None
+
+
+def youtube_oembed_title(video_id: str) -> str | None:
+    data = youtube_oembed(video_id) or {}
     title = clean_text(data.get("title") or "")
     return title or None
+
+
+def youtube_oembed_source(video_id: str) -> str | None:
+    data = youtube_oembed(video_id) or {}
+    source = clean_text(data.get("author_name") or "")
+    return source or None
+
+
+def clip_source_name(video_id: str, fallback: str | None = None) -> str:
+    return youtube_oembed_source(video_id) or fallback or "YouTube"
 
 
 def resolve_youtube_video(title: str, hinted_id: str | None = None) -> Candidate | None:
@@ -752,31 +954,178 @@ def build_clip(topic_label: str, candidate: Candidate, cues: list[Cue]) -> dict[
     english_lines = [cue.text for cue in window]
     shadowing_en = pick_shadowing(window)
     expressions_en = pick_expressions(window, shadowing_en)
-    translations = translate_lines(english_lines + expressions_en + [shadowing_en])
+    translations = translate_lines(
+        english_lines + expressions_en + [shadowing_en, candidate.title]
+    )
     line_zh = translations[: len(english_lines)]
     expression_zh = translations[len(english_lines) : len(english_lines) + len(expressions_en)]
-    shadowing_zh = translations[-1]
-    return {
-        "id": f"{candidate.video_id}-{int(window[0].start)}",
-        "topic": topic_label,
-        "title": candidate.title,
-        "youtubeVideoId": candidate.video_id,
-        "youtubeUrl": youtube_url(candidate.video_id),
-        "startSeconds": round(window[0].start, 2),
-        "endSeconds": round(window[-1].end, 2),
-        "transcript": [
+    title_zh = translations[-1]
+    start_sec, end_sec, duration_sec = clip_bounds(window[0].start, window[-1].end)
+    clip_id = f"{candidate.video_id}-{start_sec}"
+    transcript = convert_transcript_lines(
+        [
             {
-                "start": round(cue.start, 2),
-                "end": round(cue.end, 2),
+                "start": cue.start,
+                "end": cue.end,
                 "en": cue.text,
                 "zh": zh,
             }
             for cue, zh in zip(window, line_zh)
         ],
+        start_sec,
+    )
+    fallback_zh = next((line["zh"] for line in transcript if line["zh"]), title_zh)
+    topic_id = normalize_topic(topic_label) or topic_label
+    source_fallback = "TED" if candidate.source == "ted-transcript" else "YouTube"
+    return {
+        "id": clip_id,
+        "topic": topic_id,
+        "title": candidate.title,
+        "titleZh": title_zh,
+        "youtubeId": candidate.video_id,
+        "youtubeUrl": youtube_url(candidate.video_id),
+        "startSec": start_sec,
+        "endSec": end_sec,
+        "durationSec": duration_sec,
+        "source": clip_source_name(candidate.video_id, source_fallback),
+        "transcript": transcript,
         "expressions": [
-            {"en": en, "zh": zh} for en, zh in zip(expressions_en, expression_zh)
+            build_expression(
+                clip_id,
+                index,
+                phrase,
+                meaning,
+                transcript,
+                shadowing_en,
+                fallback_zh,
+            )
+            for index, (phrase, meaning) in enumerate(
+                zip(expressions_en, expression_zh), start=1
+            )
         ],
-        "shadowing": {"en": shadowing_en, "zh": shadowing_zh},
+        "shadowingTarget": shadowing_en,
+    }
+
+
+def convert_legacy_clip(
+    clip: dict[str, Any],
+    *,
+    title_zh: str | None = None,
+    source: str | None = None,
+) -> dict[str, Any]:
+    video_id = clip_youtube_id(clip)
+    transcript_in = list(clip.get("transcript") or [])
+    already_relative_ms = bool(
+        transcript_in
+        and "startMs" in transcript_in[0]
+        and "start" not in transcript_in[0]
+        and "startSec" in clip
+    )
+    if "startSec" in clip and "endSec" in clip:
+        start_sec = int(clip["startSec"])
+        end_sec = int(clip["endSec"])
+        duration_sec = int(clip.get("durationSec") or (end_sec - start_sec))
+    else:
+        raw_start = clip.get("startSeconds", clip.get("startSec", 0.0))
+        raw_end = clip.get("endSeconds", clip.get("endSec", raw_start))
+        if transcript_in and "start" in transcript_in[0]:
+            raw_start = min(float(raw_start), float(transcript_in[0]["start"]))
+            raw_end = max(float(raw_end), float(transcript_in[-1]["end"]))
+        start_sec, end_sec, duration_sec = clip_bounds(float(raw_start), float(raw_end))
+
+    transcript = convert_transcript_lines(
+        transcript_in,
+        start_sec,
+        already_relative_ms=already_relative_ms,
+    )
+    clip_id = str(clip.get("id") or f"{video_id}-{start_sec}")
+    shadowing_target = shadowing_target_text(clip)
+    fallback_en = shadowing_target or (transcript[0]["en"] if transcript else clip.get("title") or "")
+    fallback_zh = (
+        (transcript[0]["zh"] if transcript else "")
+        or str(clip.get("titleZh") or title_zh or "")
+    )
+    expressions: list[dict[str, Any]] = []
+    for index, item in enumerate(clip.get("expressions") or [], start=1):
+        if not isinstance(item, dict):
+            continue
+        phrase = clean_text(str(item.get("phrase") or item.get("en") or ""))
+        meaning = clean_text(str(item.get("meaningZh") or item.get("zh") or ""))
+        if not phrase:
+            continue
+        rebuilt = build_expression(
+            clip_id,
+            index,
+            phrase,
+            meaning or phrase,
+            transcript,
+            fallback_en,
+            fallback_zh or meaning or phrase,
+        )
+        if item.get("id"):
+            rebuilt["id"] = str(item["id"])
+        if item.get("tip"):
+            rebuilt["tip"] = str(item["tip"])
+        expressions.append(rebuilt)
+    topic_id = normalize_topic(str(clip.get("topic") or "")) or str(clip.get("topic") or "")
+    resolved_title_zh = clean_text(
+        str(clip.get("titleZh") or title_zh or "")
+    ) or clean_text(str(clip.get("title") or ""))
+    resolved_source = clean_text(
+        str(clip.get("source") or source or "")
+    ) or clip_source_name(video_id)
+    return {
+        "id": clip_id,
+        "topic": topic_id,
+        "title": clean_text(str(clip.get("title") or "")),
+        "titleZh": resolved_title_zh,
+        "youtubeId": video_id,
+        "youtubeUrl": str(clip.get("youtubeUrl") or youtube_url(video_id)),
+        "startSec": start_sec,
+        "endSec": end_sec,
+        "durationSec": duration_sec,
+        "source": resolved_source,
+        "transcript": transcript,
+        "expressions": expressions,
+        "shadowingTarget": shadowing_target,
+    }
+
+
+def convert_feed(feed: dict[str, Any], *, translate_missing: bool = True) -> dict[str, Any]:
+    clips_in = list(feed.get("clips") or [])
+    missing_titles = [
+        str(clip.get("title") or "")
+        for clip in clips_in
+        if not clean_text(str(clip.get("titleZh") or ""))
+    ]
+    translated_titles: dict[str, str] = {}
+    if translate_missing and missing_titles:
+        unique_titles = list(dict.fromkeys(title for title in missing_titles if title))
+        try:
+            translated = translate_lines(unique_titles)
+            translated_titles = dict(zip(unique_titles, translated))
+        except Exception as exc:  # noqa: BLE001
+            log(f"Could not translate clip titles: {exc}")
+    converted_clips = []
+    for clip in clips_in:
+        title = str(clip.get("title") or "")
+        converted_clips.append(
+            convert_legacy_clip(
+                clip,
+                title_zh=clip.get("titleZh") or translated_titles.get(title),
+                source=clip.get("source"),
+            )
+        )
+    generated_at = (
+        feed.get("generatedAt")
+        or feed.get("updatedAt")
+        or utc_now_iso()
+    )
+    return {
+        "version": FEED_VERSION,
+        "generatedAt": generated_at,
+        "updatedAt": feed.get("updatedAt") or generated_at,
+        "clips": converted_clips,
     }
 
 
@@ -877,31 +1226,107 @@ def collect_topic_clips(
     return clips, youtube_blocked
 
 
-def validate_feed(feed: dict[str, Any]) -> None:
-    if not isinstance(feed.get("updatedAt"), str) or not feed.get("clips"):
-        raise FeedError("Feed is missing updatedAt or clips.")
-    counts = {topic["label"]: 0 for topic in TOPICS}
-    for clip in feed["clips"]:
-        topic = clip.get("topic")
-        if topic not in counts:
-            raise FeedError(f"Unexpected topic identifier: {topic}")
-        counts[topic] += 1
-        if clip.get("youtubeVideoId") not in clip.get("youtubeUrl", ""):
-            raise FeedError(f"Clip {clip.get('id')} has a mismatched YouTube URL.")
-        oembed_title = youtube_oembed_title(clip["youtubeVideoId"])
-        if oembed_title and not titles_match(clip["title"], oembed_title):
-            raise FeedError(
-                f"Clip {clip.get('id')} YouTube title does not match: {oembed_title}"
-            )
-        if len(clip.get("transcript") or []) < 3:
-            raise FeedError(f"Clip {clip.get('id')} is missing transcript lines.")
-        if not clip.get("expressions") or not clip.get("shadowing"):
-            raise FeedError(f"Clip {clip.get('id')} is missing study notes.")
-    missing = [label for label, count in counts.items() if count < MIN_CLIPS_PER_TOPIC]
+def validate_clip_contract(clip: dict[str, Any]) -> None:
+    clip_id = clip.get("id")
+    required = [
+        "id",
+        "topic",
+        "title",
+        "titleZh",
+        "youtubeId",
+        "youtubeUrl",
+        "startSec",
+        "endSec",
+        "durationSec",
+        "source",
+        "transcript",
+        "expressions",
+        "shadowingTarget",
+    ]
+    missing = [field for field in required if clip.get(field) in (None, "", [])]
     if missing:
-        raise FeedError(
-            "Not enough clips for: " + ", ".join(f"{label}" for label in missing)
-        )
+        raise FeedError(f"Clip {clip_id} is missing fields: {', '.join(missing)}")
+    if clip.get("topic") not in ACCEPTED_TOPICS:
+        raise FeedError(f"Unexpected topic identifier: {clip.get('topic')}")
+    if clip.get("youtubeId") not in str(clip.get("youtubeUrl") or ""):
+        raise FeedError(f"Clip {clip_id} has a mismatched YouTube URL.")
+    for field in ("startSec", "endSec", "durationSec"):
+        value = clip.get(field)
+        if not isinstance(value, int) or isinstance(value, bool):
+            raise FeedError(f"Clip {clip_id} field {field} must be an integer.")
+    if clip["endSec"] <= clip["startSec"]:
+        raise FeedError(f"Clip {clip_id} has an invalid time window.")
+    if clip["durationSec"] != clip["endSec"] - clip["startSec"]:
+        raise FeedError(f"Clip {clip_id} durationSec does not match startSec/endSec.")
+    if not isinstance(clip.get("shadowingTarget"), str):
+        raise FeedError(f"Clip {clip_id} shadowingTarget must be a plain English string.")
+    if clip.get("shadowing") is not None:
+        raise FeedError(f"Clip {clip_id} still has a legacy shadowing object.")
+    transcript = clip.get("transcript") or []
+    if len(transcript) < 3:
+        raise FeedError(f"Clip {clip_id} is missing transcript lines.")
+    previous_end = 0
+    max_ms = clip["durationSec"] * 1000
+    for line in transcript:
+        if "start" in line or "end" in line:
+            raise FeedError(
+                f"Clip {clip_id} still has legacy transcript start/end fields."
+            )
+        start_ms = line.get("startMs")
+        end_ms = line.get("endMs")
+        if not isinstance(start_ms, int) or not isinstance(end_ms, int):
+            raise FeedError(f"Clip {clip_id} transcript times must be integer milliseconds.")
+        if start_ms < 0 or end_ms < start_ms:
+            raise FeedError(f"Clip {clip_id} has an invalid transcript interval.")
+        if start_ms + 1500 < previous_end:
+            raise FeedError(f"Clip {clip_id} transcript lines are out of order.")
+        if end_ms > max_ms + 1500:
+            raise FeedError(f"Clip {clip_id} transcript extends past the clip window.")
+        if not line.get("en") or not line.get("zh"):
+            raise FeedError(f"Clip {clip_id} transcript lines need en and zh.")
+        previous_end = end_ms
+    expressions = clip.get("expressions") or []
+    if not expressions:
+        raise FeedError(f"Clip {clip_id} is missing study notes.")
+    for expression in expressions:
+        for field in ("id", "phrase", "meaningZh", "exampleEn", "exampleZh", "tip"):
+            if not expression.get(field):
+                raise FeedError(f"Clip {clip_id} expression is missing {field}.")
+
+
+def validate_feed(
+    feed: dict[str, Any],
+    *,
+    check_youtube_titles: bool = True,
+    require_topic_coverage: bool = True,
+) -> None:
+    if feed.get("version") != FEED_VERSION:
+        raise FeedError("Feed is missing integer version 1.")
+    if not isinstance(feed.get("generatedAt"), str) or not feed.get("clips"):
+        raise FeedError("Feed is missing generatedAt or clips.")
+    counts = {topic_id: 0 for topic_id in TOPIC_LABEL_BY_ID}
+    for clip in feed["clips"]:
+        validate_clip_contract(clip)
+        topic_id = normalize_topic(clip.get("topic"))
+        if topic_id not in counts:
+            raise FeedError(f"Unexpected topic identifier: {clip.get('topic')}")
+        counts[topic_id] += 1
+        if check_youtube_titles:
+            oembed_title = youtube_oembed_title(clip["youtubeId"])
+            if oembed_title and not titles_match(clip["title"], oembed_title):
+                raise FeedError(
+                    f"Clip {clip.get('id')} YouTube title does not match: {oembed_title}"
+                )
+    if require_topic_coverage:
+        missing = [
+            TOPIC_LABEL_BY_ID[topic_id]
+            for topic_id, count in counts.items()
+            if count < MIN_CLIPS_PER_TOPIC
+        ]
+        if missing:
+            raise FeedError(
+                "Not enough clips for: " + ", ".join(f"{label}" for label in missing)
+            )
 
 
 def load_existing(path: Path) -> dict[str, Any] | None:
@@ -931,8 +1356,11 @@ def generate() -> dict[str, Any]:
         clips.extend(topic_clips)
         log(f"  Collected {len(topic_clips)} clip(s) for {topic['label']}")
 
+    generated_at = utc_now_iso()
     feed = {
-        "updatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "version": FEED_VERSION,
+        "generatedAt": generated_at,
+        "updatedAt": generated_at,
         "clips": clips,
     }
     validate_feed(feed)
@@ -953,13 +1381,48 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
         default=True,
         help="Leave the previous feed.json in place if generation fails.",
     )
+    parser.add_argument(
+        "--convert-existing",
+        action="store_true",
+        help="Convert an existing feed.json to the current app contract without fetching new videos.",
+    )
+    parser.add_argument(
+        "--skip-title-check",
+        action="store_true",
+        help="Skip YouTube oEmbed title checks during validation.",
+    )
     return parser.parse_args(list(argv) if argv is not None else None)
+
+
+def compatible_existing_feed(existing: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not existing:
+        return None
+    if is_legacy_feed(existing):
+        log("Converting the previous feed to the current app contract.")
+        converted = convert_feed(existing)
+        validate_feed(converted, check_youtube_titles=False)
+        return converted
+    validate_feed(existing, check_youtube_titles=False)
+    return existing
 
 
 def main(argv: Iterable[str] | None = None) -> int:
     args = parse_args(argv)
     output: Path = args.output
     existing = load_existing(output)
+    if args.convert_existing:
+        if not existing:
+            log(f"ERROR: No existing feed found at {output}")
+            return 1
+        try:
+            feed = convert_feed(existing)
+            validate_feed(feed, check_youtube_titles=not args.skip_title_check)
+            write_feed(output, feed)
+            log(f"Converted {len(feed['clips'])} clips in {output}")
+            return 0
+        except Exception as exc:  # noqa: BLE001
+            log(f"ERROR: {exc}")
+            return 1
     try:
         feed = generate()
         write_feed(output, feed)
@@ -967,8 +1430,17 @@ def main(argv: Iterable[str] | None = None) -> int:
         return 0
     except Exception as exc:  # noqa: BLE001
         log(f"ERROR: {exc}")
-        if existing:
-            log(f"Kept the last good feed at {output}")
+        if existing and args.keep_existing_on_failure:
+            try:
+                compatible = compatible_existing_feed(existing)
+                if compatible and compatible != existing:
+                    write_feed(output, compatible)
+                    log(f"Kept a converted compatible feed at {output}")
+                else:
+                    log(f"Kept the last good feed at {output}")
+            except Exception as convert_exc:  # noqa: BLE001
+                log(f"Could not convert the previous feed: {convert_exc}")
+                log(f"Kept the last good feed at {output}")
         elif output.exists():
             log(f"Did not replace existing {output}")
         else:

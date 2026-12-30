@@ -8,7 +8,7 @@
 
 https://raw.githubusercontent.com/R1chard-X1n/clipspeak-feed/main/feed.json
 
-无需登录，也不需要开启 GitHub Pages。
+无需登录，也不需要开启 GitHub Pages。已安装的应用会继续读取这个地址，不需要重新安装。
 
 ## 每日更新
 
@@ -17,7 +17,9 @@ GitHub Actions 工作流 [`.github/workflows/daily-feed.yml`](.github/workflows/
 - 每天 **00:15（中国标准时间）** 自动运行一次
 - 也可以在 GitHub 上手动运行
 
-如果新内容生成成功，并且 `feed.json` 有变化，工作流会把更新提交回 `main`。
+如果新内容生成成功，并且 `feed.json` 有变化，工作流会把更新提交回 `main`。生成结果必须通过 [`scripts/check_feed.py`](scripts/check_feed.py) 的兼容性检查，才会写回仓库。
+
+下一次自动更新时间是 **2026-12-31 00:15（中国标准时间）**。
 
 ## 如何手动运行
 
@@ -32,6 +34,13 @@ GitHub Actions 工作流 [`.github/workflows/daily-feed.yml`](.github/workflows/
 ```bash
 python3 -m pip install -r requirements.txt
 python3 scripts/generate_feed.py
+python3 scripts/check_feed.py feed.json
+```
+
+如果只需要把已有 `feed.json` 转成当前应用契约、而不更换视频：
+
+```bash
+python3 scripts/generate_feed.py --convert-existing
 ```
 
 脚本只保存视频链接、标题和字幕/讲稿文本，不会下载或提交视频、音频文件。
@@ -40,49 +49,55 @@ python3 scripts/generate_feed.py
 
 每个主题大约 3 条短片段，优先选择口语清楚、适合跟听跟读的公开英文视频：
 
-1. `AI 与前沿科技`
-2. `数码与效率工具`
-3. `音乐 / 影视 / 流行文化`
-4. `游戏与二次元`
-5. `日常口语与趣味科普`
-6. `足球篮球运动`
+1. `ai`：`AI 与前沿科技`
+2. `gadgets`：`数码与效率工具`
+3. `culture`：`音乐 / 影视 / 流行文化`
+4. `games`：`游戏与二次元`
+5. `daily`：`日常口语与趣味科普`
+6. `sports`：`足球篮球运动`
 
-`topic` 字段使用上面这些中文名称，必须完全一致。
+`topic` 字段优先使用上面的短 ID。已安装应用也识别对应的中文主题名。
 
 ## JSON 结构
 
-当前 Android 项目的 `assets/starter_feed.json` 不在这个仓库里，所以这里使用下面这份固定结构。完整 JSON Schema 见 [`schema/feed.schema.json`](schema/feed.schema.json)。
+完整 JSON Schema 见 [`schema/feed.schema.json`](schema/feed.schema.json)。当前 feed 面向已安装的 Android 应用，字段如下：
 
 ```json
 {
-  "updatedAt": "2026-12-29T16:15:00Z",
+  "version": 1,
+  "generatedAt": "2026-12-29T18:13:54Z",
+  "updatedAt": "2026-12-29T18:13:54Z",
   "clips": [
     {
       "id": "qdA2RsUHUFA-12",
-      "topic": "AI 与前沿科技",
+      "topic": "ai",
       "title": "Example title",
-      "youtubeVideoId": "qdA2RsUHUFA",
+      "titleZh": "示例标题",
+      "youtubeId": "qdA2RsUHUFA",
       "youtubeUrl": "https://www.youtube.com/watch?v=qdA2RsUHUFA",
-      "startSeconds": 12.0,
-      "endSeconds": 82.4,
+      "startSec": 12,
+      "endSec": 83,
+      "durationSec": 71,
+      "source": "TED",
       "transcript": [
         {
-          "start": 12.0,
-          "end": 16.2,
+          "startMs": 0,
+          "endMs": 4200,
           "en": "Example English sentence.",
           "zh": "示例英文句子。"
         }
       ],
       "expressions": [
         {
-          "en": "example sentence",
-          "zh": "示例表达"
+          "id": "qdA2RsUHUFA-12-expr-1",
+          "phrase": "example sentence",
+          "meaningZh": "示例表达",
+          "exampleEn": "Example English sentence.",
+          "exampleZh": "示例英文句子。",
+          "tip": "把 “example sentence” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowing": {
-        "en": "Example English sentence.",
-        "zh": "示例英文句子。"
-      }
+      "shadowingTarget": "Example English sentence."
     }
   ]
 }
@@ -90,15 +105,21 @@ python3 scripts/generate_feed.py
 
 字段说明：
 
-- `updatedAt`：本次 feed 的 UTC 生成时间
+- `version`：整数契约版本，当前为 `1`
+- `generatedAt`：本次 feed 的 UTC 生成时间
+- `updatedAt`：兼容旧读取方的 UTC 时间戳
 - `clips[].id`：片段 ID
-- `clips[].topic`：六个主题之一
-- `clips[].title`：视频标题
-- `clips[].youtubeVideoId` / `youtubeUrl`：YouTube 视频
-- `clips[].startSeconds` / `endSeconds`：建议练习的起止秒数
-- `clips[].transcript[]`：带时间戳的中英字幕行
-- `clips[].expressions[]`：1 到 2 个重点表达及中文注释
-- `clips[].shadowing`：一句跟读句子及中文翻译
+- `clips[].topic`：六个主题短 ID 之一
+- `clips[].title` / `titleZh`：英文标题和中文标题
+- `clips[].youtubeId` / `youtubeUrl`：YouTube 视频
+- `clips[].startSec` / `endSec`：原视频中的整数起止秒。开始秒向下取整，结束秒向上取整，保证整数窗口覆盖原片段
+- `clips[].durationSec`：片段长度，等于 `endSec - startSec`
+- `clips[].source`：来源名称，例如频道名
+- `clips[].transcript[]`：`startMs` / `endMs` 是相对**当前片段开头**的整数毫秒，不是原视频的绝对秒数
+- `clips[].expressions[]`：重点表达，包含 `id`、`phrase`、`meaningZh`、`exampleEn`、`exampleZh`、`tip`
+- `clips[].shadowingTarget`：一句纯英文跟读句子
+
+字幕时间会按取整后的 `startSec` 重新计算：`(originalSeconds - startSec) * 1000`。这样应用从整数秒开始播放时，字幕仍能对齐。
 
 ## YouTube 限制
 
@@ -109,6 +130,7 @@ python3 scripts/generate_feed.py
 - 工作流**不会假装抓取成功**
 - 会在日志里明确写出拦截或失败原因
 - **保留上一份可用的 `feed.json`**，避免把坏数据推到 `main`
-- 如果 YouTube 字幕不可用，但能从对应视频的公开讲稿（例如 TED）拿到带时间戳的英文文本，脚本会用这些讲稿生成 feed，并在日志中说明
+- 如果上一份 feed 仍是旧字段，生成失败时会先把它转换成当前应用契约再保留
+- 如果 YouTube 字幕不可用，但能从对应视频的公开讲稿（例如 TED）拿到带时间戳的英文文本，脚本会用这些讲稿生成 feed，并在日志中说明。这些 fallback 片段也会写成同一套兼容字段
 
 如果某次运行既拿不到 YouTube 字幕，也凑不够每个主题的最少片段，任务会失败，旧 feed 继续可用。
