@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/R1chard-X1n/clipspeak-feed/main/schema/feed.schema.json",
+  "title": "ClipSpeak daily feed",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["updatedAt", "clips"],
+  "properties": {
+    "updatedAt": {
+      "type": "string",
+      "description": "UTC timestamp when this feed was generated, ISO-8601."
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/clip" }
+    }
+  },
+  "$defs": {
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "topic",
+        "title",
+        "youtubeVideoId",
+        "youtubeUrl",
+        "startSeconds",
+        "endSeconds",
+        "transcript",
+        "expressions",
+        "shadowing"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "topic": {
+          "type": "string",
+          "enum": [
+            "AI 与前沿科技",
+            "数码与效率工具",
+            "音乐 / 影视 / 流行文化",
+            "游戏与二次元",
+            "日常口语与趣味科普",
+            "足球篮球运动"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "youtubeVideoId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{11}$"
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "pattern": "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$"
+        },
+        "startSeconds": { "type": "number", "minimum": 0 },
+        "endSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "transcript": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/line" }
+        },
+        "expressions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/expression" }
+        },
+        "shadowing": { "$ref": "#/$defs/expression" }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "en", "zh"],
+      "properties": {
+        "start": { "type": "number", "minimum": 0 },
+        "end": { "type": "number", "minimum": 0 },
+        "en": { "type": "string", "minLength": 1 },
+        "zh": { "type": "string", "minLength": 1 }
+      }
+    },
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "zh": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
