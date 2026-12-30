@@ -17,7 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 from typing import Any, Iterable
@@ -28,11 +28,19 @@ USER_AGENT = (
 )
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "feed.json"
+DEFAULT_HISTORY = ROOT / "feed-history.json"
 CLIPS_PER_TOPIC = 3
 MIN_CLIPS_PER_TOPIC = 2
 WINDOW_SECONDS = 70
 MIN_WINDOW_SECONDS = 35
 FEED_VERSION = 1
+HISTORY_KEEP_DAYS = 45
+YOUTUBE_SEARCH_LIMIT = 15
+TED_TALKS_PER_TOPIC = 36
+TED_GRAPHQL_URL = "https://www.ted.com/graphql"
+CHINA_TZ = timezone(timedelta(hours=8))
+# YouTube search filters: this week, then this month.
+YOUTUBE_RECENT_FILTERS = ("EgIIBA%253D%253D", "EgIIBQ%253D%253D")
 
 TOPIC_ID_BY_LABEL = {
     "AI 与前沿科技": "ai",
@@ -53,6 +61,7 @@ TOPICS = [
             "artificial intelligence explained simply",
             "how AI works TED",
             "future of technology explained English",
+            "latest AI explained simply English",
         ],
         "ted_topics": [
             "https://www.ted.com/topics/ai",
@@ -67,6 +76,7 @@ TOPICS = [
             "best productivity tools explained",
             "how smartphones work TED",
             "digital tools for everyday work English",
+            "new gadgets explained simply English",
         ],
         "ted_topics": [
             "https://www.ted.com/topics/computers",
@@ -94,6 +104,7 @@ TOPICS = [
             "music culture explained English",
             "film and pop culture TED",
             "why this song is popular explained",
+            "popular culture explained simply English",
         ],
         "ted_topics": [
             "https://www.ted.com/topics/film",
@@ -109,6 +120,7 @@ TOPICS = [
             "video games culture explained English",
             "why games matter TED",
             "animation and games explained",
+            "game design explained simply English",
         ],
         "ted_topics": [
             "https://www.ted.com/topics/gaming",
@@ -123,6 +135,7 @@ TOPICS = [
             "TED-Ed everyday science English",
             "interesting science explained simply",
             "BBC Learning English 6 Minute English",
+            "everyday science explained simply English",
         ],
         "ted_topics": [
             "https://www.ted.com/topics/science",
@@ -138,6 +151,7 @@ TOPICS = [
             "basketball explained English interview",
             "football soccer tactics explained English",
             "NBA basketball culture TED",
+            "TED-Ed football basketball explained English",
         ],
         "ted_topics": [
             "https://www.ted.com/topics/basketball",
@@ -290,6 +304,30 @@ def utc_now_iso() -> str:
     )
 
 
+def china_today(now: datetime | None = None) -> date:
+    current = now or datetime.now(CHINA_TZ)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=CHINA_TZ)
+    return current.astimezone(CHINA_TZ).date()
+
+
+def rotate_items(items: list[Any], day: date) -> list[Any]:
+    if not items:
+        return []
+    shift = day.toordinal() % len(items)
+    return items[shift:] + items[:shift]
+
+
+def topic_search_queries(topic: dict[str, Any], day: date) -> list[str]:
+    queries = list(topic.get("queries") or [])
+    year_queries = [f"{query} {day.year}" for query in queries]
+    combined: list[str] = []
+    for query in queries + year_queries:
+        if query not in combined:
+            combined.append(query)
+    return rotate_items(combined, day)
+
+
 def normalize_topic(topic: str | None) -> str | None:
     if not topic:
         return None
@@ -344,7 +382,66 @@ def convert_transcript_lines(
                 "zh": clean_text(str(line.get("zh") or "")),
             }
         )
-    return converted
+    return normalize_transcript_lines(converted)
+
+
+def normalize_cues(cues: list[Cue]) -> list[Cue]:
+    """Keep caption start times, but trim overlaps so later lines stay in order.
+
+    YouTube captions often leave the previous line on screen after the next line
+    has already started. Starts stay aligned with speech; ends are clipped to the
+    next start so the published feed remains sequential.
+    """
+    cleaned: list[Cue] = []
+    for cue in sorted(cues, key=lambda item: (item.start, item.end)):
+        text = clean_text(cue.text)
+        if not text:
+            continue
+        start = max(0.0, float(cue.start))
+        end = max(start + 0.05, float(cue.end))
+        cleaned.append(Cue(start=start, end=end, text=text))
+    for index in range(len(cleaned) - 1):
+        current = cleaned[index]
+        nxt = cleaned[index + 1]
+        if current.end > nxt.start:
+            trimmed_end = nxt.start if nxt.start > current.start else current.start + 0.05
+            cleaned[index] = Cue(start=current.start, end=trimmed_end, text=current.text)
+        if cleaned[index + 1].start < cleaned[index].start:
+            cleaned[index + 1] = Cue(
+                start=cleaned[index].start,
+                end=max(cleaned[index + 1].end, cleaned[index].start + 0.05),
+                text=cleaned[index + 1].text,
+            )
+    return cleaned
+
+
+def normalize_transcript_lines(lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    ordered = sorted(
+        (
+            {
+                "startMs": max(0, int(round(float(line.get("startMs", 0))))),
+                "endMs": max(0, int(round(float(line.get("endMs", 0))))),
+                "en": clean_text(str(line.get("en") or "")),
+                "zh": clean_text(str(line.get("zh") or "")),
+            }
+            for line in lines
+        ),
+        key=lambda line: (line["startMs"], line["endMs"]),
+    )
+    for line in ordered:
+        if line["endMs"] <= line["startMs"]:
+            line["endMs"] = line["startMs"] + 50
+    for index in range(len(ordered) - 1):
+        current = ordered[index]
+        nxt = ordered[index + 1]
+        if current["endMs"] > nxt["startMs"]:
+            current["endMs"] = (
+                nxt["startMs"] if nxt["startMs"] > current["startMs"] else current["startMs"] + 50
+            )
+        if nxt["startMs"] < current["startMs"]:
+            nxt["startMs"] = current["startMs"]
+            nxt["endMs"] = max(nxt["endMs"], nxt["startMs"] + 50)
+    return ordered
 
 
 def normalize_phrase_text(text: str) -> str:
@@ -535,7 +632,22 @@ def resolve_youtube_video(title: str, hinted_id: str | None = None) -> Candidate
     return None
 
 
-def search_youtube(query: str, limit: int = 8) -> list[Candidate]:
+def youtube_search_source(query: str, limit: int, recent_filter: str | None = None) -> str:
+    if recent_filter:
+        encoded = urllib.parse.quote(query)
+        return (
+            "https://www.youtube.com/results?search_query="
+            f"{encoded}&sp={recent_filter}"
+        )
+    return f"ytsearch{limit}:{query}"
+
+
+def search_youtube(
+    query: str,
+    limit: int = YOUTUBE_SEARCH_LIMIT,
+    *,
+    recent_filter: str | None = None,
+) -> list[Candidate]:
     try:
         from yt_dlp import YoutubeDL
     except ImportError as exc:
@@ -548,10 +660,12 @@ def search_youtube(query: str, limit: int = 8) -> list[Candidate]:
         "extract_flat": True,
         "noplaylist": True,
         "socket_timeout": 20,
+        "playlistend": max(limit * 2, limit),
     }
+    source = youtube_search_source(query, limit, recent_filter)
     try:
         with YoutubeDL(options) as ydl:
-            info = ydl.extract_info(f"ytsearch{limit}:{query}", download=False)
+            info = ydl.extract_info(source, download=False)
     except Exception as exc:  # noqa: BLE001 - surface the YouTube error clearly
         message = str(exc)
         if "not a bot" in message.lower() or "blocked" in message.lower():
@@ -559,14 +673,16 @@ def search_youtube(query: str, limit: int = 8) -> list[Candidate]:
         raise FeedError(f"YouTube search failed for {query!r}: {message}") from exc
 
     candidates: list[Candidate] = []
+    seen: set[str] = set()
     for entry in info.get("entries") or []:
         video_id = entry.get("id")
         title = clean_text(entry.get("title") or "")
-        if not video_id or not title or not looks_english(title):
+        if not video_id or video_id in seen or not title or not looks_english(title):
             continue
         duration = entry.get("duration")
         if duration is not None and (duration < 50 or duration > 1500):
             continue
+        seen.add(video_id)
         candidates.append(
             Candidate(
                 video_id=video_id,
@@ -575,7 +691,27 @@ def search_youtube(query: str, limit: int = 8) -> list[Candidate]:
                 duration=float(duration) if duration else None,
             )
         )
+        if len(candidates) >= limit:
+            break
     return candidates
+
+
+def search_youtube_fresh(query: str, day: date, limit: int = YOUTUBE_SEARCH_LIMIT) -> list[Candidate]:
+    recent_filter = YOUTUBE_RECENT_FILTERS[day.toordinal() % len(YOUTUBE_RECENT_FILTERS)]
+    try:
+        recent = search_youtube(query, limit=limit, recent_filter=recent_filter)
+    except FeedError as exc:
+        log(f"  Recent YouTube search warning for {query!r}: {exc}")
+        recent = []
+    relevance = search_youtube(query, limit=limit)
+    merged: list[Candidate] = []
+    seen: set[str] = set()
+    for candidate in recent + relevance:
+        if candidate.video_id in seen:
+            continue
+        seen.add(candidate.video_id)
+        merged.append(candidate)
+    return merged
 
 
 def fetch_youtube_captions(video_id: str) -> list[Cue]:
@@ -611,7 +747,7 @@ def fetch_youtube_captions(video_id: str) -> list[Cue]:
             duration = float(getattr(item, "duration", 0.0) or 0.0)
             cues.append(Cue(start=start, end=start + max(duration, 0.8), text=text))
         if cues:
-            return cues
+            return normalize_cues(cues)
     except (RequestBlocked, IpBlocked) as exc:
         raise YouTubeBlocked(
             f"YouTube blocked caption download for {video_id}: {exc}"
@@ -696,7 +832,7 @@ def fetch_youtube_captions_innertube(video_id: str) -> list[Cue]:
         start = float(event.get("tStartMs") or 0) / 1000.0
         duration = float(event.get("dDurationMs") or 0) / 1000.0
         cues.append(Cue(start=start, end=start + max(duration, 0.8), text=text))
-    return cues
+    return normalize_cues(cues)
 
 
 def parse_caption_xml(raw: str) -> list[Cue]:
@@ -712,19 +848,125 @@ def parse_caption_xml(raw: str) -> list[Cue]:
         start = float(match.group(1))
         duration = float(match.group(2) or 1.2)
         cues.append(Cue(start=start, end=start + duration, text=text))
-    return cues
+    return normalize_cues(cues)
 
 
-def ted_talk_slugs(topic_url: str) -> list[str]:
+def ted_topic_slug(topic_url: str) -> str | None:
+    path = urllib.parse.urlparse(topic_url).path.rstrip("/")
+    if path.startswith("/topics/"):
+        slug = path.split("/")[-1]
+        return slug or None
+    return None
+
+
+def ted_graphql(query: str) -> dict[str, Any]:
+    return http_post_json(TED_GRAPHQL_URL, {"query": query})
+
+
+def ted_graphql_talks(topic_url: str, limit: int = TED_TALKS_PER_TOPIC) -> list[dict[str, str]]:
+    topic_slug = ted_topic_slug(topic_url)
+    talks: list[dict[str, str]] = []
+    cursor: str | None = None
+    while len(talks) < limit:
+        after = f', after: "{cursor}"' if cursor else ""
+        if topic_slug:
+            query = (
+                '{ topic(slug: "%s") { videos(first: 20%s) { nodes { slug title publishedAt } '
+                "pageInfo { hasNextPage endCursor } } } }"
+            ) % (topic_slug, after)
+        else:
+            query = (
+                "{ videos(first: 20%s) { nodes { slug title publishedAt } "
+                "pageInfo { hasNextPage endCursor } } }"
+            ) % after
+        try:
+            payload = ted_graphql(query)
+        except Exception as exc:  # noqa: BLE001
+            log(f"  TED GraphQL listing failed: {topic_url} ({exc})")
+            return talks
+        if topic_slug:
+            connection = (((payload.get("data") or {}).get("topic") or {}).get("videos") or {})
+        else:
+            connection = ((payload.get("data") or {}).get("videos") or {})
+        nodes = connection.get("nodes") or []
+        if not nodes:
+            break
+        for node in nodes:
+            slug = str(node.get("slug") or "").strip()
+            if not slug:
+                continue
+            talks.append(
+                {
+                    "slug": f"/talks/{slug}" if not slug.startswith("/talks/") else slug,
+                    "title": clean_text(str(node.get("title") or "")),
+                    "publishedAt": str(node.get("publishedAt") or ""),
+                }
+            )
+            if len(talks) >= limit:
+                break
+        page_info = connection.get("pageInfo") or {}
+        if not page_info.get("hasNextPage"):
+            break
+        cursor = str(page_info.get("endCursor") or "")
+        if not cursor:
+            break
+    return talks
+
+
+def ted_next_data_talks(topic_url: str) -> list[dict[str, str]]:
     try:
         html = http_get(topic_url).decode("utf-8", "replace")
     except Exception as exc:  # noqa: BLE001
         log(f"  TED listing failed: {topic_url} ({exc})")
         return []
+    talks: list[dict[str, str]] = []
+    match = re.search(
+        r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
+        html,
+    )
+    if match:
+        try:
+            page = ((json.loads(match.group(1)).get("props") or {}).get("pageProps") or {})
+        except json.JSONDecodeError:
+            page = {}
+        raw_talks = page.get("talks") or page.get("initialNewest") or []
+        if isinstance(raw_talks, list):
+            for item in raw_talks:
+                if not isinstance(item, dict):
+                    continue
+                slug = str(item.get("slug") or "").strip()
+                if not slug:
+                    continue
+                talks.append(
+                    {
+                        "slug": f"/talks/{slug}" if not slug.startswith("/talks/") else slug,
+                        "title": clean_text(str(item.get("title") or "")),
+                        "publishedAt": str(item.get("publishedAt") or ""),
+                    }
+                )
+    if talks:
+        return talks
     slugs = []
     for slug in re.findall(r'href="(/talks/[a-z0-9_]+)"', html):
         if slug not in slugs and slug != "/talks/":
             slugs.append(slug)
+    return [{"slug": slug, "title": "", "publishedAt": ""} for slug in slugs]
+
+
+def ted_talk_slugs(topic_url: str, limit: int = TED_TALKS_PER_TOPIC) -> list[str]:
+    talks = ted_graphql_talks(topic_url, limit=limit)
+    if len(talks) < 8:
+        for item in ted_next_data_talks(topic_url):
+            if item["slug"] not in {talk["slug"] for talk in talks}:
+                talks.append(item)
+    talks.sort(key=lambda item: item.get("publishedAt") or "", reverse=True)
+    slugs: list[str] = []
+    for item in talks:
+        slug = item["slug"]
+        if slug not in slugs and slug != "/talks/":
+            slugs.append(slug)
+        if len(slugs) >= limit:
+            break
     return slugs
 
 
@@ -782,6 +1024,7 @@ def fetch_ted_talk(slug: str) -> tuple[Candidate, list[Cue]] | None:
     for index, (start, text) in enumerate(raw_cues):
         end = raw_cues[index + 1][0] if index + 1 < len(raw_cues) else start + 3.0
         cues.append(Cue(start=start, end=max(end, start + 0.8), text=text))
+    cues = normalize_cues(cues)
     if len(cues) < 4:
         return None
     candidate = Candidate(
@@ -797,7 +1040,7 @@ def fetch_ted_talk(slug: str) -> tuple[Candidate, list[Cue]] | None:
 def merge_cues(cues: list[Cue]) -> list[Cue]:
     merged: list[Cue] = []
     current: Cue | None = None
-    for cue in cues:
+    for cue in normalize_cues(cues):
         text = clean_text(cue.text)
         if not text:
             continue
@@ -807,13 +1050,13 @@ def merge_cues(cues: list[Cue]) -> list[Cue]:
         combined = f"{current.text} {text}".strip()
         ends_sentence = bool(re.search(r'[.!?]"?$', current.text))
         if (not ends_sentence) and len(combined.split()) <= 28:
-            current = Cue(start=current.start, end=cue.end, text=combined)
+            current = Cue(start=current.start, end=max(current.end, cue.end), text=combined)
         else:
             merged.append(current)
             current = Cue(start=cue.start, end=cue.end, text=text)
     if current:
         merged.append(current)
-    return merged
+    return normalize_cues(merged)
 
 
 def select_window(cues: list[Cue]) -> list[Cue]:
@@ -1134,21 +1377,42 @@ def title_matches(topic: dict[str, Any], title: str) -> bool:
     return any(keyword in lowered for keyword in topic["keywords"])
 
 
+def try_build_clip(
+    topic_label: str,
+    candidate: Candidate,
+    cues: list[Cue],
+) -> dict[str, Any] | None:
+    try:
+        clip = build_clip(topic_label, candidate, cues)
+        if not clip:
+            return None
+        validate_clip_contract(clip)
+        return clip
+    except FeedError as exc:
+        log(f"  Skipping {candidate.video_id}: {exc}")
+        return None
+    except Exception as exc:  # noqa: BLE001
+        log(f"  Skipping {candidate.video_id} after clip build failed: {exc}")
+        return None
+
+
 def collect_topic_clips(
     topic: dict[str, Any],
     used_ids: set[str],
     youtube_blocked: bool,
+    day: date | None = None,
 ) -> tuple[list[dict[str, Any]], bool]:
     clips: list[dict[str, Any]] = []
+    day = day or china_today()
     log(f"Topic: {topic['label']}")
 
     if not youtube_blocked:
-        for query in topic["queries"]:
+        for query in topic_search_queries(topic, day):
             if len(clips) >= CLIPS_PER_TOPIC:
                 break
             log(f"  Searching YouTube: {query}")
             try:
-                candidates = search_youtube(query)
+                candidates = search_youtube_fresh(query, day)
             except YouTubeBlocked as exc:
                 log(f"  YouTube search blocked: {exc}")
                 youtube_blocked = True
@@ -1158,6 +1422,7 @@ def collect_topic_clips(
                 continue
             for candidate in candidates:
                 if candidate.video_id in used_ids:
+                    log(f"  Skipping previously published video: {candidate.video_id}")
                     continue
                 try:
                     cues = fetch_youtube_captions(candidate.video_id)
@@ -1168,7 +1433,7 @@ def collect_topic_clips(
                 except Exception as exc:  # noqa: BLE001
                     log(f"  Captions unavailable for {candidate.video_id}: {exc}")
                     continue
-                clip = build_clip(topic["label"], candidate, cues)
+                clip = try_build_clip(topic["label"], candidate, cues)
                 if not clip:
                     continue
                 clips.append(clip)
@@ -1187,23 +1452,25 @@ def collect_topic_clips(
                 if slug not in slugs:
                     slugs.append(slug)
         fetched_talks: list[tuple[int, Candidate, list[Cue]]] = []
+        strict_topics = {"sports", "games_anime", "pop_culture", "digital_tools"}
+        ted_attempts = 0
+        max_ted_attempts = 18
         for slug in slugs:
+            if len(clips) >= CLIPS_PER_TOPIC or ted_attempts >= max_ted_attempts:
+                break
+            ted_attempts += 1
             fetched = fetch_ted_talk(slug)
             if not fetched:
                 continue
             candidate, cues = fetched
             if candidate.video_id in used_ids:
+                log(f"  Skipping previously published TED video: {candidate.video_id}")
                 continue
-            fetched_talks.append((topic_score(topic, candidate.title), candidate, cues))
-        fetched_talks.sort(key=lambda item: item[0], reverse=True)
-        for score, candidate, cues in fetched_talks:
-            if len(clips) >= CLIPS_PER_TOPIC:
-                break
-            if candidate.video_id in used_ids:
+            score = topic_score(topic, candidate.title)
+            fetched_talks.append((score, candidate, cues))
+            if topic["id"] in strict_topics and score <= 0:
                 continue
-            if topic["id"] in {"sports", "games_anime", "pop_culture", "digital_tools"} and score <= 0:
-                continue
-            clip = build_clip(topic["label"], candidate, cues)
+            clip = try_build_clip(topic["label"], candidate, cues)
             if not clip:
                 continue
             clips.append(clip)
@@ -1211,12 +1478,13 @@ def collect_topic_clips(
             log(f"  Added TED transcript: {candidate.title} ({candidate.video_id})")
 
         if len(clips) < MIN_CLIPS_PER_TOPIC:
+            fetched_talks.sort(key=lambda item: item[0], reverse=True)
             for score, candidate, cues in fetched_talks:
                 if len(clips) >= CLIPS_PER_TOPIC:
                     break
                 if candidate.video_id in used_ids:
                     continue
-                clip = build_clip(topic["label"], candidate, cues)
+                clip = try_build_clip(topic["label"], candidate, cues)
                 if not clip:
                     continue
                 clips.append(clip)
@@ -1344,14 +1612,128 @@ def write_feed(path: Path, feed: dict[str, Any]) -> None:
     tmp.replace(path)
 
 
-def generate() -> dict[str, Any]:
-    used_ids: set[str] = set()
+def empty_history() -> dict[str, Any]:
+    return {"updatedAt": None, "recentVideoIds": [], "days": []}
+
+
+def load_history(path: Path) -> dict[str, Any]:
+    payload = load_existing(path)
+    if not isinstance(payload, dict):
+        return empty_history()
+    history = empty_history()
+    history["updatedAt"] = payload.get("updatedAt")
+    history["recentVideoIds"] = [
+        str(video_id) for video_id in payload.get("recentVideoIds") or [] if video_id
+    ]
+    days = []
+    for item in payload.get("days") or []:
+        if not isinstance(item, dict):
+            continue
+        days.append(
+            {
+                "date": str(item.get("date") or ""),
+                "videoIds": [str(video_id) for video_id in item.get("videoIds") or [] if video_id],
+            }
+        )
+    history["days"] = days
+    return history
+
+
+def feed_video_ids(feed: dict[str, Any] | None) -> list[str]:
+    ids: list[str] = []
+    for clip in (feed or {}).get("clips") or []:
+        video_id = clip_youtube_id(clip)
+        if video_id and video_id not in ids:
+            ids.append(video_id)
+    return ids
+
+
+def previously_published_ids(
+    feeds: Iterable[dict[str, Any] | None],
+    history: dict[str, Any] | None,
+    *,
+    today: date | None = None,
+    keep_days: int = HISTORY_KEEP_DAYS,
+) -> set[str]:
+    blocked: set[str] = set()
+    for feed in feeds:
+        blocked.update(feed_video_ids(feed))
+    history = history or empty_history()
+    blocked.update(str(video_id) for video_id in history.get("recentVideoIds") or [] if video_id)
+    today = today or china_today()
+    cutoff = today - timedelta(days=keep_days)
+    for item in history.get("days") or []:
+        raw_date = str(item.get("date") or "")
+        try:
+            item_day = date.fromisoformat(raw_date)
+        except ValueError:
+            item_day = today
+        if item_day >= cutoff:
+            blocked.update(str(video_id) for video_id in item.get("videoIds") or [] if video_id)
+    return blocked
+
+
+def update_history(
+    history: dict[str, Any] | None,
+    feed: dict[str, Any],
+    *,
+    today: date | None = None,
+    keep_days: int = HISTORY_KEEP_DAYS,
+) -> dict[str, Any]:
+    today = today or china_today()
+    history = history or empty_history()
+    video_ids = feed_video_ids(feed)
+    days = [
+        item
+        for item in history.get("days") or []
+        if str(item.get("date") or "") != today.isoformat()
+    ]
+    days.append({"date": today.isoformat(), "videoIds": video_ids})
+    cutoff = today - timedelta(days=keep_days)
+    kept_days = []
+    recent: list[str] = []
+    for item in days:
+        raw_date = str(item.get("date") or "")
+        try:
+            item_day = date.fromisoformat(raw_date)
+        except ValueError:
+            continue
+        if item_day < cutoff:
+            continue
+        kept_days.append(
+            {
+                "date": item_day.isoformat(),
+                "videoIds": [str(video_id) for video_id in item.get("videoIds") or [] if video_id],
+            }
+        )
+        for video_id in item.get("videoIds") or []:
+            if video_id and video_id not in recent:
+                recent.append(str(video_id))
+    kept_days.sort(key=lambda item: item["date"])
+    return {
+        "updatedAt": utc_now_iso(),
+        "recentVideoIds": recent,
+        "days": kept_days,
+    }
+
+
+def generate(
+    *,
+    previous_feeds: Iterable[dict[str, Any] | None] | None = None,
+    history: dict[str, Any] | None = None,
+    day: date | None = None,
+    skip_title_check: bool = False,
+) -> dict[str, Any]:
+    day = day or china_today()
+    used_ids = previously_published_ids(previous_feeds or [], history, today=day)
+    if used_ids:
+        log(f"Skipping {len(used_ids)} previously published video(s) for freshness.")
     clips: list[dict[str, Any]] = []
     youtube_blocked = False
 
     for topic in TOPICS:
         topic_clips, youtube_blocked = collect_topic_clips(
-            topic, used_ids, youtube_blocked
+            topic, used_ids, youtube_blocked, day=day
         )
         clips.extend(topic_clips)
         log(f"  Collected {len(topic_clips)} clip(s) for {topic['label']}")
@@ -1363,7 +1745,7 @@ def generate() -> dict[str, Any]:
         "updatedAt": generated_at,
         "clips": clips,
     }
-    validate_feed(feed)
+    validate_feed(feed, check_youtube_titles=not skip_title_check)
     if youtube_blocked:
         log(
             "WARNING: YouTube blocked caption/player requests from this runner. "
@@ -1391,6 +1773,17 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Skip YouTube oEmbed title checks during validation.",
     )
+    parser.add_argument(
+        "--history",
+        type=Path,
+        default=DEFAULT_HISTORY,
+        help="Path to the published-clip history used to avoid repeats.",
+    )
+    parser.add_argument(
+        "--no-write-history",
+        action="store_true",
+        help="Do not update the history file after a successful generation.",
+    )
     return parser.parse_args(list(argv) if argv is not None else None)
 
 
@@ -1410,12 +1803,15 @@ def main(argv: Iterable[str] | None = None) -> int:
     args = parse_args(argv)
     output: Path = args.output
     existing = load_existing(output)
+    published = load_existing(DEFAULT_OUTPUT)
+    history = load_history(args.history)
     if args.convert_existing:
-        if not existing:
+        source = existing or published
+        if not source:
             log(f"ERROR: No existing feed found at {output}")
             return 1
         try:
-            feed = convert_feed(existing)
+            feed = convert_feed(source)
             validate_feed(feed, check_youtube_titles=not args.skip_title_check)
             write_feed(output, feed)
             log(f"Converted {len(feed['clips'])} clips in {output}")
@@ -1424,23 +1820,38 @@ def main(argv: Iterable[str] | None = None) -> int:
             log(f"ERROR: {exc}")
             return 1
     try:
-        feed = generate()
+        feed = generate(
+            previous_feeds=[existing, published],
+            history=history,
+            skip_title_check=args.skip_title_check,
+        )
         write_feed(output, feed)
+        if not args.no_write_history:
+            write_feed(args.history, update_history(history, feed))
         log(f"Wrote {len(feed['clips'])} clips to {output}")
         return 0
     except Exception as exc:  # noqa: BLE001
         log(f"ERROR: {exc}")
-        if existing and args.keep_existing_on_failure:
+        fallback = existing or published
+        if fallback and args.keep_existing_on_failure:
             try:
-                compatible = compatible_existing_feed(existing)
-                if compatible and compatible != existing:
-                    write_feed(output, compatible)
-                    log(f"Kept a converted compatible feed at {output}")
+                compatible = compatible_existing_feed(fallback)
+                if output.exists() or output == DEFAULT_OUTPUT:
+                    if compatible and compatible != fallback:
+                        write_feed(output, compatible)
+                        log(f"Kept a converted compatible feed at {output}")
+                    elif existing:
+                        log(f"Kept the last good feed at {output}")
+                    else:
+                        log(f"Left the published feed unchanged at {DEFAULT_OUTPUT}")
                 else:
-                    log(f"Kept the last good feed at {output}")
+                    log(f"Did not write a replacement feed at {output}")
             except Exception as convert_exc:  # noqa: BLE001
                 log(f"Could not convert the previous feed: {convert_exc}")
-                log(f"Kept the last good feed at {output}")
+                if existing:
+                    log(f"Kept the last good feed at {output}")
+                else:
+                    log(f"Left the published feed unchanged at {DEFAULT_OUTPUT}")
         elif output.exists():
             log(f"Did not replace existing {output}")
         else:

@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Regression tests for overlapping captions and multi-day feed freshness."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import generate_feed  # noqa: E402
+from generate_feed import (  # noqa: E402
+    Cue,
+    FeedError,
+    build_clip,
+    convert_transcript_lines,
+    empty_history,
+    generate,
+    normalize_cues,
+    previously_published_ids,
+    update_history,
+    validate_clip_contract,
+    validate_feed,
+)
+
+# Real overlapping timings observed for YouTube video UjKOVjOGc8c.
+# Successive lines start in order, but several begin more than 1.5s before
+# the previous line ends.
+OVERLAPPING_CAPTIONS = [
+    Cue(0.720, 5.280, "Artificial intelligence is the science of making machines that can think and learn."),
+    Cue(3.599, 12.160, "These systems learn from examples instead of following only a fixed list of rules."),
+    Cue(11.040, 18.400, "A model looks at many examples and slowly improves the way it makes predictions."),
+    Cue(17.200, 24.880, "That is why the same program can recognize speech, pictures, or everyday language."),
+    Cue(23.910, 31.500, "The important idea is that the computer finds patterns people may not write down."),
+    Cue(30.440, 38.200, "Once those patterns are learned, the system can apply them to brand new situations."),
+    Cue(37.150, 45.760, "This is useful for translation, recommendations, and other daily tools people already use."),
+    Cue(44.880, 53.120, "It also means people still need to check the results and decide how the tools should be used."),
+    Cue(52.040, 61.400, "Understanding the basic idea makes it easier to talk about both the benefits and the limits."),
+]
+
+
+def fake_translate(lines: list[str]) -> list[str]:
+    return [f"译文：{line}" for line in lines]
+
+
+def make_candidate(video_id: str, title: str) -> generate_feed.Candidate:
+    return generate_feed.Candidate(video_id=video_id, title=title, source="youtube-search")
+
+
+def sequential_cues(seed: str) -> list[Cue]:
+    cues = []
+    start = 9.0
+    for index in range(8):
+        text = (
+            f"{seed} example sentence number {index + 1} explains the topic in clear spoken English."
+        )
+        cues.append(Cue(start=start, end=start + 6.5, text=text))
+        start += 6.5
+    return cues
+
+
+class OverlappingCaptionTests(unittest.TestCase):
+    def test_reported_overlap_is_detected_before_normalization(self) -> None:
+        raw_lines = convert_transcript_lines(
+            [
+                {"start": cue.start, "end": cue.end, "en": cue.text, "zh": "字幕"}
+                for cue in OVERLAPPING_CAPTIONS
+            ],
+            start_sec=0,
+        )
+        # convert_transcript_lines now normalizes, so reconstruct the old failure
+        # from the original overlapping millisecond values.
+        previous_end = 5280
+        next_start = 3599
+        self.assertGreater(previous_end - next_start, 1500)
+        clip = {
+            "id": "UjKOVjOGc8c-0",
+            "topic": "ai",
+            "title": "Artificial Intelligence Explained in 5 Minutes | How AI Actually Works",
+            "titleZh": "五分钟了解人工智能",
+            "youtubeId": "UjKOVjOGc8c",
+            "youtubeUrl": "https://www.youtube.com/watch?v=UjKOVjOGc8c",
+            "startSec": 0,
+            "endSec": 62,
+            "durationSec": 62,
+            "source": "YouTube",
+            "transcript": [
+                {
+                    "startMs": 720,
+                    "endMs": 5280,
+                    "en": OVERLAPPING_CAPTIONS[0].text,
+                    "zh": "人工智能是让机器思考和学习的科学。",
+                },
+                {
+                    "startMs": 3599,
+                    "endMs": 12160,
+                    "en": OVERLAPPING_CAPTIONS[1].text,
+                    "zh": "这些系统从例子中学习，而不是只遵循固定规则。",
+                },
+                {
+                    "startMs": 11040,
+                    "endMs": 18400,
+                    "en": OVERLAPPING_CAPTIONS[2].text,
+                    "zh": "模型查看许多例子，并慢慢改进预测方式。",
+                },
+            ],
+            "expressions": [
+                {
+                    "id": "UjKOVjOGc8c-0-expr-1",
+                    "phrase": "learn from examples",
+                    "meaningZh": "从例子中学习",
+                    "exampleEn": OVERLAPPING_CAPTIONS[1].text,
+                    "exampleZh": "这些系统从例子中学习，而不是只遵循固定规则。",
+                    "tip": "把 “learn from examples” 放回原句里跟读，注意连读和重音。",
+                }
+            ],
+            "shadowingTarget": OVERLAPPING_CAPTIONS[1].text,
+        }
+        with self.assertRaises(FeedError) as raised:
+            validate_clip_contract(clip)
+        self.assertIn("out of order", str(raised.exception))
+        self.assertEqual(raw_lines[0]["startMs"], 720)
+        self.assertEqual(raw_lines[1]["startMs"], 3599)
+
+    def test_overlapping_youtube_captions_stay_synchronized(self) -> None:
+        normalized = normalize_cues(OVERLAPPING_CAPTIONS)
+        self.assertEqual(
+            [round(cue.start, 3) for cue in normalized],
+            [round(cue.start, 3) for cue in OVERLAPPING_CAPTIONS],
+        )
+        for current, nxt in zip(normalized, normalized[1:]):
+            self.assertLessEqual(current.end, nxt.start + 1e-6)
+            self.assertGreater(current.start, -0.001)
+
+        with patch.object(generate_feed, "translate_lines", side_effect=fake_translate), patch.object(
+            generate_feed, "clip_source_name", return_value="YouTube"
+        ):
+            clip = build_clip(
+                "AI 与前沿科技",
+                make_candidate(
+                    "UjKOVjOGc8c",
+                    "Artificial Intelligence Explained in 5 Minutes | How AI Actually Works",
+                ),
+                OVERLAPPING_CAPTIONS,
+            )
+        self.assertIsNotNone(clip)
+        assert clip is not None
+        validate_clip_contract(clip)
+        self.assertEqual(clip["youtubeId"], "UjKOVjOGc8c")
+        self.assertIsInstance(clip["startSec"], int)
+        self.assertIsInstance(clip["shadowingTarget"], str)
+        original_by_text = {cue.text: cue for cue in OVERLAPPING_CAPTIONS}
+        previous_end = 0
+        for line in clip["transcript"]:
+            cue = original_by_text[line["en"]]
+            expected_start = max(0, int(round((cue.start - clip["startSec"]) * 1000)))
+            self.assertEqual(line["startMs"], expected_start)
+            self.assertGreaterEqual(line["startMs"] + 1500, previous_end)
+            self.assertGreaterEqual(line["endMs"], line["startMs"])
+            previous_end = line["endMs"]
+        for field in ("id", "phrase", "meaningZh", "exampleEn", "exampleZh", "tip"):
+            self.assertTrue(clip["expressions"][0][field])
+
+
+class FreshnessTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.published = json.loads((ROOT / "feed.json").read_text(encoding="utf-8"))
+        self.published_ids = previously_published_ids([self.published], empty_history())
+
+    def test_previous_feed_ids_are_blocked(self) -> None:
+        self.assertEqual(len(self.published_ids), 18)
+        self.assertIn("U4C3aJNQ1wI", self.published_ids)
+
+    def _install_catalog(self, catalog: dict[str, list[generate_feed.Candidate]]) -> None:
+        def search(query: str, day: date, limit: int = 15):
+            topic_id = None
+            for topic in generate_feed.TOPICS:
+                if query in generate_feed.topic_search_queries(topic, day) or any(
+                    query.startswith(base) for base in topic["queries"]
+                ):
+                    topic_id = generate_feed.normalize_topic(topic["label"])
+                    break
+            if topic_id is None:
+                # Fall back to the first unused topic bucket.
+                topic_id = "ai"
+            return list(catalog[topic_id])
+
+        def captions(video_id: str):
+            return sequential_cues(video_id)
+
+        self.search_patch = patch.object(generate_feed, "search_youtube_fresh", side_effect=search)
+        self.caption_patch = patch.object(generate_feed, "fetch_youtube_captions", side_effect=captions)
+        self.translate_patch = patch.object(generate_feed, "translate_lines", side_effect=fake_translate)
+        self.source_patch = patch.object(generate_feed, "clip_source_name", return_value="YouTube")
+        self.title_patch = patch.object(generate_feed, "youtube_oembed_title", return_value=None)
+        self.ted_patch = patch.object(generate_feed, "ted_talk_slugs", return_value=[])
+        for item in (
+            self.search_patch,
+            self.caption_patch,
+            self.translate_patch,
+            self.source_patch,
+            self.title_patch,
+            self.ted_patch,
+        ):
+            item.start()
+            self.addCleanup(item.stop)
+
+    def test_successive_days_prefer_fresh_videos(self) -> None:
+        prefixes = {
+            "ai": "AI",
+            "gadgets": "GD",
+            "culture": "CU",
+            "games": "GM",
+            "daily": "DY",
+            "sports": "SP",
+        }
+        catalog: dict[str, list[generate_feed.Candidate]] = {}
+        for topic in generate_feed.TOPICS:
+            topic_id = generate_feed.normalize_topic(topic["label"])
+            assert topic_id is not None
+            prefix = prefixes[topic_id]
+            catalog[topic_id] = [
+                make_candidate(f"{prefix}{index:09d}", f"{topic['label']} fresh clip {index}")
+                for index in range(1, 10)
+            ]
+        self._install_catalog(catalog)
+
+        day_one = date(2026, 12, 31)
+        feed_one = generate(
+            previous_feeds=[self.published],
+            history=empty_history(),
+            day=day_one,
+            skip_title_check=True,
+        )
+        validate_feed(feed_one, check_youtube_titles=False)
+        ids_one = {clip["youtubeId"] for clip in feed_one["clips"]}
+        self.assertTrue(ids_one)
+        self.assertFalse(ids_one & self.published_ids)
+
+        history = update_history(empty_history(), feed_one, today=day_one)
+        feed_two = generate(
+            previous_feeds=[feed_one, self.published],
+            history=history,
+            day=date(2027, 1, 1),
+            skip_title_check=True,
+        )
+        validate_feed(feed_two, check_youtube_titles=False)
+        ids_two = {clip["youtubeId"] for clip in feed_two["clips"]}
+        self.assertTrue(ids_two)
+        self.assertFalse(ids_two & ids_one)
+        self.assertFalse(ids_two & self.published_ids)
+
+    def test_ted_fallback_skips_previously_published_talks(self) -> None:
+        published_ids = list(self.published_ids)
+        unused = {
+            "ai": ["AAAAAAAAAA1", "AAAAAAAAAA2", "AAAAAAAAAA3"],
+            "gadgets": ["BBBBBBBBBB1", "BBBBBBBBBB2", "BBBBBBBBBB3"],
+            "culture": ["CCCCCCCCCC1", "CCCCCCCCCC2", "CCCCCCCCCC3"],
+            "games": ["DDDDDDDDDD1", "DDDDDDDDDD2", "DDDDDDDDDD3"],
+            "daily": ["EEEEEEEEEE1", "EEEEEEEEEE2", "EEEEEEEEEE3"],
+            "sports": ["FFFFFFFFFF1", "FFFFFFFFFF2", "FFFFFFFFFF3"],
+        }
+        ted_map: dict[str, tuple[generate_feed.Candidate, list[Cue]]] = {}
+        slug_lists: dict[str, list[str]] = {topic_id: [] for topic_id in unused}
+
+        for topic in generate_feed.TOPICS:
+            topic_id = generate_feed.normalize_topic(topic["label"])
+            assert topic_id is not None
+            reused = published_ids.pop(0)
+            reused_slug = f"/talks/reused_{topic_id}"
+            slug_lists[topic_id].append(reused_slug)
+            ted_map[reused_slug] = (
+                generate_feed.Candidate(
+                    video_id=reused,
+                    title=f"{topic['keywords'][0]} reused talk",
+                    source="ted-transcript",
+                ),
+                sequential_cues(reused),
+            )
+            for video_id in unused[topic_id]:
+                slug = f"/talks/{topic_id}_{video_id}"
+                slug_lists[topic_id].append(slug)
+                ted_map[slug] = (
+                    generate_feed.Candidate(
+                        video_id=video_id,
+                        title=f"{topic['keywords'][0]} {video_id} explained",
+                        source="ted-transcript",
+                    ),
+                    sequential_cues(video_id),
+                )
+
+        def slugs_for(topic_url: str, limit: int = 36):
+            for topic in generate_feed.TOPICS:
+                if topic_url in topic["ted_topics"]:
+                    topic_id = generate_feed.normalize_topic(topic["label"])
+                    return list(slug_lists[topic_id or "ai"])
+            return []
+
+        def fetch(slug: str):
+            return ted_map.get(slug)
+
+        with patch.object(
+            generate_feed, "search_youtube_fresh", side_effect=generate_feed.YouTubeBlocked("blocked")
+        ), patch.object(
+            generate_feed, "fetch_youtube_captions", side_effect=generate_feed.YouTubeBlocked("blocked")
+        ), patch.object(
+            generate_feed, "ted_talk_slugs", side_effect=slugs_for
+        ), patch.object(
+            generate_feed, "fetch_ted_talk", side_effect=fetch
+        ), patch.object(
+            generate_feed, "translate_lines", side_effect=fake_translate
+        ), patch.object(
+            generate_feed, "clip_source_name", return_value="TED"
+        ), patch.object(
+            generate_feed, "youtube_oembed_title", return_value=None
+        ):
+            feed = generate(
+                previous_feeds=[self.published],
+                history=empty_history(),
+                day=date(2026, 12, 31),
+                skip_title_check=True,
+            )
+        ids = {clip["youtubeId"] for clip in feed["clips"]}
+        self.assertFalse(ids & self.published_ids)
+        self.assertGreaterEqual(len(feed["clips"]), 12)
+
+    def test_history_round_trip(self) -> None:
+        history = update_history(empty_history(), self.published, today=date(2026, 12, 29))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "feed-history.json"
+            path.write_text(json.dumps(history), encoding="utf-8")
+            loaded = generate_feed.load_history(path)
+        blocked = previously_published_ids([], loaded, today=date(2026, 12, 31))
+        self.assertEqual(blocked, self.published_ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

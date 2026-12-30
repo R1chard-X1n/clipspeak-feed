@@ -23,3 +23,6 @@ jobs:
 
       - name: Check feed compatibility
         run: python scripts/check_feed.py feed.json
+
+      - name: Run generator regression tests
+        run: python scripts/test_feed_generation.py

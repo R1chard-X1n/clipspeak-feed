@@ -17,7 +17,7 @@ GitHub Actions 工作流 [`.github/workflows/daily-feed.yml`](.github/workflows/
 - 每天 **00:15（中国标准时间）** 自动运行一次
 - 也可以在 GitHub 上手动运行
 
-如果新内容生成成功，并且 `feed.json` 有变化，工作流会把更新提交回 `main`。生成结果必须通过 [`scripts/check_feed.py`](scripts/check_feed.py) 的兼容性检查，才会写回仓库。
+如果新内容生成成功，并且 `feed.json` 有变化，工作流会把更新后的 `feed.json` 和 [`feed-history.json`](feed-history.json) 一起提交回 `main`。`feed-history.json` 记录最近已经发布过的视频，避免连续几天重复同一批片段。生成结果必须通过 [`scripts/check_feed.py`](scripts/check_feed.py) 的兼容性检查，才会写回仓库。
 
 下一次自动更新时间是 **2026-12-31 00:15（中国标准时间）**。
 
@@ -121,6 +121,8 @@ python3 scripts/generate_feed.py --convert-existing
 
 字幕时间会按取整后的 `startSec` 重新计算：`(originalSeconds - startSec) * 1000`。这样应用从整数秒开始播放时，字幕仍能对齐。
 
+YouTube 自动字幕经常出现时间重叠：后一句已经开始，前一句还停留在屏幕上。生成脚本会保留每句原来的开始时间，并把前一句的结束时间收到下一句开始处，这样字幕仍与原视频同步，也不会因为重叠被判定为乱序。单条不合格片段会被跳过，不会让整天的更新失败。
+
 ## YouTube 限制
 
 脚本会先搜索公开英文 YouTube 视频，再下载字幕文本。YouTube 经常拦截云服务器和 GitHub Actions 运行器，返回 “Sign in to confirm you’re not a bot”。
@@ -134,3 +136,5 @@ python3 scripts/generate_feed.py --convert-existing
 - 如果 YouTube 字幕不可用，但能从对应视频的公开讲稿（例如 TED）拿到带时间戳的英文文本，脚本会用这些讲稿生成 feed，并在日志中说明。这些 fallback 片段也会写成同一套兼容字段
 
 如果某次运行既拿不到 YouTube 字幕，也凑不够每个主题的最少片段，任务会失败，旧 feed 继续可用。
+
+每日更新会优先选择尚未发布过的相关视频。YouTube 搜索会轮换查询并偏向较新的结果；如果字幕被拦截，脚本会从 TED 公开讲稿里继续挑选更新、且未出现在最近 feed 中的演讲，而不是重复固定的旧列表。
