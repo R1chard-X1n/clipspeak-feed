@@ -31,30 +31,41 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Convert existing feed if needed
+        run: |
+          python scripts/generate_feed.py --convert-existing --skip-title-check --output feed.json
+          python scripts/check_feed.py feed.json
+
       - name: Generate feed.json
         id: generate
+        continue-on-error: true
+        run: python scripts/generate_feed.py --output feed.json
+
+      - name: Keep a compatible fallback feed
+        if: steps.generate.outcome != 'success'
         run: |
-          set +e
-          python scripts/generate_feed.py --output feed.json
-          status=$?
-          set -e
-          echo "status=$status" >> "$GITHUB_OUTPUT"
-          if [ "$status" -ne 0 ]; then
-            echo "::error::Feed generation failed. The last good feed.json was left unchanged."
-            echo "YouTube often blocks caption downloads from GitHub-hosted runners."
-            echo "See the generator log above for the exact error."
-            exit "$status"
-          fi
+          echo "Feed generation failed. Converting the last good feed if needed."
+          python scripts/generate_feed.py --convert-existing --skip-title-check --output feed.json
+          echo "YouTube often blocks caption downloads from GitHub-hosted runners."
+          echo "See the generator log above for the exact error."
+
+      - name: Check feed contract
+        run: python scripts/check_feed.py feed.json
 
       - name: Commit updated feed.json
-        if: steps.generate.outputs.status == '0'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add feed.json
           if git diff --cached --quiet; then
             echo "feed.json is unchanged; nothing to commit."
-            exit 0
+          else
+            git commit -m "Update daily ClipSpeak feed"
+            git push origin HEAD:main
           fi
-          git commit -m "Update daily ClipSpeak feed"
-          git push origin HEAD:main
+
+      - name: Fail if generation failed
+        if: steps.generate.outcome != 'success'
+        run: |
+          echo "::error::Feed generation failed. A compatible last-good feed.json was kept."
+          exit 1

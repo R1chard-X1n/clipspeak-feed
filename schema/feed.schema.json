@@ -4,11 +4,20 @@
   "title": "ClipSpeak daily feed",
   "type": "object",
   "additionalProperties": false,
-  "required": ["updatedAt", "clips"],
+  "required": ["version", "generatedAt", "clips"],
   "properties": {
-    "updatedAt": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Feed contract version expected by the installed Android app."
+    },
+    "generatedAt": {
       "type": "string",
       "description": "UTC timestamp when this feed was generated, ISO-8601."
+    },
+    "updatedAt": {
+      "type": "string",
+      "description": "UTC timestamp kept for compatibility with earlier readers."
     },
     "clips": {
       "type": "array",
@@ -24,19 +33,28 @@
         "id",
         "topic",
         "title",
-        "youtubeVideoId",
+        "titleZh",
+        "youtubeId",
         "youtubeUrl",
-        "startSeconds",
-        "endSeconds",
+        "startSec",
+        "endSec",
+        "durationSec",
+        "source",
         "transcript",
         "expressions",
-        "shadowing"
+        "shadowingTarget"
       ],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "topic": {
           "type": "string",
           "enum": [
+            "ai",
+            "gadgets",
+            "culture",
+            "games",
+            "daily",
+            "sports",
             "AI 与前沿科技",
             "数码与效率工具",
             "音乐 / 影视 / 流行文化",
@@ -46,7 +64,8 @@
           ]
         },
         "title": { "type": "string", "minLength": 1 },
-        "youtubeVideoId": {
+        "titleZh": { "type": "string", "minLength": 1 },
+        "youtubeId": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_-]{11}$"
         },
@@ -54,8 +73,22 @@
           "type": "string",
           "pattern": "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$"
         },
-        "startSeconds": { "type": "number", "minimum": 0 },
-        "endSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "startSec": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Clip start in integer seconds of the original YouTube video."
+        },
+        "endSec": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Clip end in integer seconds of the original YouTube video."
+        },
+        "durationSec": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Clip length in seconds."
+        },
+        "source": { "type": "string", "minLength": 1 },
         "transcript": {
           "type": "array",
           "minItems": 3,
@@ -67,16 +100,28 @@
           "maxItems": 2,
           "items": { "$ref": "#/$defs/expression" }
         },
-        "shadowing": { "$ref": "#/$defs/expression" }
+        "shadowingTarget": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain English sentence selected for shadowing practice."
+        }
       }
     },
     "line": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["start", "end", "en", "zh"],
+      "required": ["startMs", "endMs", "en", "zh"],
       "properties": {
-        "start": { "type": "number", "minimum": 0 },
-        "end": { "type": "number", "minimum": 0 },
+        "startMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Milliseconds from the beginning of the selected clip."
+        },
+        "endMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Milliseconds from the beginning of the selected clip."
+        },
         "en": { "type": "string", "minLength": 1 },
         "zh": { "type": "string", "minLength": 1 }
       }
@@ -84,10 +129,14 @@
     "expression": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["en", "zh"],
+      "required": ["id", "phrase", "meaningZh", "exampleEn", "exampleZh", "tip"],
       "properties": {
-        "en": { "type": "string", "minLength": 1 },
-        "zh": { "type": "string", "minLength": 1 }
+        "id": { "type": "string", "minLength": 1 },
+        "phrase": { "type": "string", "minLength": 1 },
+        "meaningZh": { "type": "string", "minLength": 1 },
+        "exampleEn": { "type": "string", "minLength": 1 },
+        "exampleZh": { "type": "string", "minLength": 1 },
+        "tip": { "type": "string", "minLength": 1 }
       }
     }
   }
