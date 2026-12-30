@@ -1,1945 +1,1984 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T18:13:54Z",
-  "updatedAt": "2026-12-29T18:13:54Z",
+  "generatedAt": "2026-12-30T22:03:41Z",
+  "updatedAt": "2026-12-30T22:03:41Z",
   "clips": [
     {
-      "id": "U4C3aJNQ1wI-9",
+      "id": "Wm_ty0r23iU-10",
       "topic": "ai",
-      "title": "How AI agents could change online shopping",
-      "titleZh": "人工智能代理如何改变在线购物",
-      "youtubeId": "U4C3aJNQ1wI",
-      "youtubeUrl": "https://www.youtube.com/watch?v=U4C3aJNQ1wI",
-      "startSec": 9,
-      "endSec": 82,
-      "durationSec": 73,
+      "title": "I invented a philosopher with AI — and critics loved him",
+      "titleZh": "我用人工智能发明了一位哲学家——评论家很喜欢他",
+      "youtubeId": "Wm_ty0r23iU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Wm_ty0r23iU",
+      "startSec": 10,
+      "endSec": 84,
+      "durationSec": 74,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 280,
-          "endMs": 3880,
-          "en": "Siri worked only for you.",
-          "zh": "Siri 只为你工作。"
+          "startMs": 618,
+          "endMs": 2758,
+          "en": "Here are two definitions of it.",
+          "zh": "这是它的两个定义。"
         },
         {
-          "startMs": 3880,
-          "endMs": 12960,
-          "en": "It never tried to sell you anything, and it could be trusted with the personal information on your phone to do only things for your benefit.",
-          "zh": "它从未试图向您出售任何东西，并且可以信任您手机上的个人信息，它只会为您谋取利益。"
+          "startMs": 2758,
+          "endMs": 14358,
+          "en": "The first one: I call hypnocracy the regime that governs by inducing hypnosis and other altered states of consciousness.",
+          "zh": "第一个：我将催眠统治称为通过诱导催眠和其他改变意识状态进行统治的政权。"
         },
         {
-          "startMs": 12960,
-          "endMs": 14640,
-          "en": "And it still does.",
-          "zh": "现在仍然如此。"
+          "startMs": 14358,
+          "endMs": 26098,
+          "en": "Reality is produced faster than it can be lived, every version of a fact undoing the last, until the world wears thin, and none of us drift under,",
+          "zh": "现实的产生速度快于它的生活速度，事实的每一个版本都会推翻最后一个版本，直到世界变得稀薄，我们中没有人会沉沦下去，"
         },
         {
-          "startMs": 14640,
-          "endMs": 21000,
-          "en": "Now today, we're hearing about a whole new wave of AI agents that promise to do all sorts of wonderful things",
-          "zh": "今天，我们听到了全新的人工智能代理浪潮，它们承诺做各种奇妙的事情"
+          "startMs": 27398,
+          "endMs": 33298,
+          "en": "It is complete when we no longer look for what is true, and we no longer remember that we ever did.",
+          "zh": "当我们不再寻找真相，也不再记得我们曾经做过的事情时，一切就完成了。"
         },
         {
-          "startMs": 21000,
-          "endMs": 24560,
-          "en": "if you just let them into your personal life.",
-          "zh": "如果你只是让他们进入你的个人生活。"
+          "startMs": 33298,
+          "endMs": 41858,
+          "en": "Second one: In the era of information overload, hypnocracy represents a fundamental paradigm shift.",
+          "zh": "第二：在信息超载的时代，催眠统治代表了根本性的范式转变。"
         },
         {
-          "startMs": 24560,
-          "endMs": 31080,
-          "en": "What does it mean for an AI agent to have access to all of your personal information,",
-          "zh": "人工智能代理可以访问您的所有个人信息意味着什么？"
+          "startMs": 41858,
+          "endMs": 50618,
+          "en": "It does not control bodies, it controls perceptions modulating them, multiplying them, dissolving them.",
+          "zh": "它不控制身体，它控制感知，调节它们、繁殖它们、溶解它们。"
         },
         {
-          "startMs": 31080,
-          "endMs": 36160,
-          "en": "but to be aligned to your needs and to work only for you?",
-          "zh": "但要满足您的需求并只为您工作？"
+          "startMs": 50618,
+          "endMs": 59898,
+          "en": "And it's precisely in this invisibility silent, pervasive, elusive that its true power resides.",
+          "zh": "正是在这种隐形、沉默、无处不在、难以捉摸的状态下，它才具有真正的力量。"
         },
         {
-          "startMs": 36160,
-          "endMs": 39920,
-          "en": "Well remember what we learned from social media.",
-          "zh": "记住我们从社交媒体中学到的东西。"
+          "startMs": 59898,
+          "endMs": 62218,
+          "en": "Now I ask you ...",
+          "zh": "现在我问你..."
         },
         {
-          "startMs": 39920,
-          "endMs": 48680,
-          "en": "We learned from the experience of social media that the incentives of the business model drive the objectives of the AI.",
-          "zh": "我们从社交媒体的经验中了解到，商业模式的激励驱动着人工智能的目标。"
+          "startMs": 62218,
+          "endMs": 65718,
+          "en": "which of the two texts is better written?",
+          "zh": "这两篇文章哪个写得更好？"
         },
         {
-          "startMs": 48680,
-          "endMs": 55000,
-          "en": "If the objective is to sell you something, the AI will do whatever it can to get you to click that \"buy\" button.",
-          "zh": "如果目标是卖给你东西，人工智能会尽一切努力让你点击“购买”按钮。"
+          "startMs": 65718,
+          "endMs": 69938,
+          "en": "Hands up for the first one.",
+          "zh": "第一个举手。"
         },
         {
-          "startMs": 55000,
-          "endMs": 62880,
-          "en": "If the objective is to maximize engagement, the AI algorithm will put content in front of you that will keep you scrolling,",
-          "zh": "如果目标是最大限度地提高参与度，人工智能算法会将内容放在您面前，让您不断滚动，"
-        },
-        {
-          "startMs": 62880,
-          "endMs": 66880,
-          "en": "even if it harms society or your mental health.",
-          "zh": "即使它损害社会或您的心理健康。"
-        },
-        {
-          "startMs": 66880,
-          "endMs": 72960,
-          "en": "Well today we’re beginning to see the emergence of AI agents for e-commerce, for shopping online.",
-          "zh": "今天，我们开始看到用于电子商务、在线购物的人工智能代理的出现。"
+          "startMs": 69938,
+          "endMs": 73318,
+          "en": "OK, hands up for the second one.",
+          "zh": "好的，第二个请举手。"
         }
       ],
       "expressions": [
         {
-          "id": "U4C3aJNQ1wI-9-expr-1",
-          "phrase": "today we're hearing about",
-          "meaningZh": "今天我们听到的是",
-          "exampleEn": "Now today, we're hearing about a whole new wave of AI agents that promise to do all sorts of wonderful things",
-          "exampleZh": "今天，我们听到了全新的人工智能代理浪潮，它们承诺做各种奇妙的事情",
-          "tip": "把 “today we're hearing about” 放回原句里跟读，注意连读和重音。"
+          "id": "Wm_ty0r23iU-10-expr-1",
+          "phrase": "information overload hypnocracy represents",
+          "meaningZh": "信息超载催眠代表",
+          "exampleEn": "Second one: In the era of information overload, hypnocracy represents a fundamental paradigm shift.",
+          "exampleZh": "第二：在信息超载的时代，催眠统治代表了根本性的范式转变。",
+          "tip": "把 “information overload hypnocracy represents” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "U4C3aJNQ1wI-9-expr-2",
-          "phrase": "learned from social media",
-          "meaningZh": "从社交媒体了解到",
-          "exampleEn": "Well remember what we learned from social media.",
-          "exampleZh": "记住我们从社交媒体中学到的东西。",
-          "tip": "把 “learned from social media” 放回原句里跟读，注意连读和重音。"
+          "id": "Wm_ty0r23iU-10-expr-2",
+          "phrase": "perceptions modulating them multiplying",
+          "meaningZh": "感知调节它们成倍增加",
+          "exampleEn": "It does not control bodies, it controls perceptions modulating them, multiplying them, dissolving them.",
+          "exampleZh": "它不控制身体，它控制感知，调节它们、繁殖它们、溶解它们。",
+          "tip": "把 “perceptions modulating them multiplying” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "but to be aligned to your needs and to work only for you?"
+      "shadowingTarget": "Second one: In the era of information overload, hypnocracy represents a fundamental paradigm shift."
     },
     {
-      "id": "2zplQdnphJE-9",
+      "id": "jnPW7v75wEY-10",
       "topic": "ai",
-      "title": "Ethereum's cofounder on the future of crypto and AI",
-      "titleZh": "以太坊联合创始人谈加密货币和人工智能的未来",
-      "youtubeId": "2zplQdnphJE",
-      "youtubeUrl": "https://www.youtube.com/watch?v=2zplQdnphJE",
-      "startSec": 9,
+      "title": "Why government is slow — and how to fix it",
+      "titleZh": "政府为何行动迟缓——以及如何解决这个问题",
+      "youtubeId": "jnPW7v75wEY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=jnPW7v75wEY",
+      "startSec": 10,
       "endSec": 84,
-      "durationSec": 75,
+      "durationSec": 74,
       "source": "TED",
       "transcript": [
         {
           "startMs": 440,
-          "endMs": 4580,
-          "en": "We’re so excited to have you on the huge, truly very large screen.",
-          "zh": "我们很高兴您能在巨大的、真正非常大的屏幕上看到您。"
+          "endMs": 6179,
+          "en": "A website that didn't work, a form you had to fill in for the third time, some process you got stuck in for weeks",
+          "zh": "无法运行的网站、必须第三次填写的表格、陷入困境数周的流程"
         },
         {
-          "startMs": 4580,
-          "endMs": 9520,
-          "en": "Here's one way I, at least, think of the problem that Ethereum is trying to solve.",
-          "zh": "至少，这是我思考以太坊试图解决的问题的一种方式。"
+          "startMs": 6179,
+          "endMs": 10117,
+          "en": "because of some stupid rule that just didn't make sense.",
+          "zh": "因为一些愚蠢的规则毫无意义。"
         },
         {
-          "startMs": 9520,
-          "endMs": 15920,
-          "en": "In small societies and families, it's pretty easy to coordinate through trust and mutual obligation.",
-          "zh": "在小社会和家庭中，通过信任和相互义务进行协调是很容易的。"
+          "startMs": 10117,
+          "endMs": 18759,
+          "en": "You probably know somebody who swears they will never work in government, and without asking another question, you know exactly what they mean.",
+          "zh": "您可能认识一些人，他们发誓永远不会在政府工作，并且不用问其他问题，您就确切地知道他们的意思。"
         },
         {
-          "startMs": 15920,
-          "endMs": 22390,
-          "en": "When you want to coordinate at scale, you create these abstractions, things like money, so you can trade with people you don't know",
-          "zh": "当你想要大规模协调时，你可以创建这些抽象概念，比如金钱，这样你就可以与你不认识的人进行交易"
+          "startMs": 18759,
+          "endMs": 22396,
+          "en": "But what if it didn't have to be that way?",
+          "zh": "但如果事情不必如此呢？"
         },
         {
-          "startMs": 22390,
-          "endMs": 30270,
-          "en": "and therefore can't trust or won't see again, bureaucracy and government and big companies, so you can work with people across borders, across nations,",
-          "zh": "因此不能信任或不会再看到官僚机构、政府和大公司，这样你就可以与跨国界、跨国界的人们合作，"
+          "startMs": 22396,
+          "endMs": 25999,
+          "en": "A few years ago, I started an experimental team in the Singapore government.",
+          "zh": "几年前，我在新加坡政府组建了一个实验团队。"
         },
         {
-          "startMs": 30270,
-          "endMs": 32640,
-          "en": "and you can work with people you don't know.",
-          "zh": "您可以与不认识的人一起工作。"
+          "startMs": 25999,
+          "endMs": 27167,
+          "en": "The idea was simple.",
+          "zh": "这个想法很简单。"
         },
         {
-          "startMs": 32640,
-          "endMs": 35770,
-          "en": "These things help us coordinate and have built the modern world.",
-          "zh": "这些东西帮助我们协调并建设了现代世界。"
+          "startMs": 27167,
+          "endMs": 35676,
+          "en": "Instead of top-down decision-making, we built small teams of skilled practitioners and empowered them to seek out and solve problems all across the public sector.",
+          "zh": "我们没有采用自上而下的决策，而是建立了由熟练的从业人员组成的小团队，并授权他们寻找和解决整个公共部门的问题。"
         },
         {
-          "startMs": 35770,
-          "endMs": 40080,
-          "en": "And they also often lead to some people having tons of power over others.",
-          "zh": "它们也常常导致一些人对其他人拥有巨大的权力。"
+          "startMs": 35676,
+          "endMs": 40447,
+          "en": "The way this works is that every year, for the month of January, we put aside all noncritical work.",
+          "zh": "其运作方式是，每年一月份，我们都会搁置所有非关键工作。"
         },
         {
-          "startMs": 40080,
-          "endMs": 45280,
-          "en": "So these impersonal tools that let strangers cooperate are also the tools that let some people control others.",
-          "zh": "所以这些让陌生人合作的非人性工具也是让一些人控制其他人的工具。"
+          "startMs": 40447,
+          "endMs": 47187,
+          "en": "We go on field trips to schools, hospitals, meet social workers to understand their problems and prototype solutions.",
+          "zh": "我们前往学校、医院进行实地考察，与社会工作者会面，了解他们的问题和原型解决方案。"
         },
         {
-          "startMs": 45280,
-          "endMs": 49490,
-          "en": "And I think that's part of the problem you've been trying to solve with Ethereum.",
-          "zh": "我认为这是你一直试图用以太坊解决的问题的一部分。"
+          "startMs": 47187,
+          "endMs": 53493,
+          "en": "At the end of the month, we see which projects are most promising, and we spend the rest of the year bringing them to launch.",
+          "zh": "在月底，我们会看到哪些项目最有前途，然后我们用今年剩下的时间来启动它们。"
         },
         {
-          "startMs": 49490,
-          "endMs": 52020,
-          "en": "And it's kind of the problem we face with AI.",
-          "zh": "这就是我们在人工智能方面面临的问题。"
+          "startMs": 53493,
+          "endMs": 62469,
+          "en": "The problem to solve is that government is based on a military structure: top-down, central decision-making, optimized for command and control.",
+          "zh": "要解决的问题是政府是基于军事结构的：自上而下的中央决策，针对指挥和控制进行了优化。"
         },
         {
-          "startMs": 52020,
-          "endMs": 55160,
-          "en": "Is that right, and if so, have we made progress on this?",
-          "zh": "是这样吗？如果是，我们在这方面取得了进展吗？"
+          "startMs": 62469,
+          "endMs": 69276,
+          "en": "It's designed for a small group of people to set direction and for everyone else to align quickly and consistently.",
+          "zh": "它专为一小群人设定方向而设计，并让其他人快速一致地协调一致。"
         },
         {
-          "startMs": 55160,
-          "endMs": 56430,
-          "en": "Did Ethereum work?",
-          "zh": "以太坊有用吗？"
-        },
-        {
-          "startMs": 56430,
-          "endMs": 61370,
-          "en": "I think that's definitely a very good way of stating it.",
-          "zh": "我认为这绝对是一个很好的表述方式。"
-        },
-        {
-          "startMs": 61370,
-          "endMs": 74550,
-          "en": "I often think about Ethereum as being about enabling cooperation without domination, or cooperation without totalization or cooperation without single points of failure,",
-          "zh": "我经常认为以太坊是关于实现没有统治的合作，或者没有总体化的合作，或者没有单点故障的合作，"
+          "startMs": 69276,
+          "endMs": 73547,
+          "en": "This is great if you already know what you need to do and just need to execute.",
+          "zh": "如果您已经知道需要做什么并且只需要执行，那就太好了。"
         }
       ],
       "expressions": [
         {
-          "id": "2zplQdnphJE-9-expr-1",
-          "phrase": "enabling cooperation without domination",
-          "meaningZh": "促进合作而不受支配",
-          "exampleEn": "I often think about Ethereum as being about enabling cooperation without domination, or cooperation without totalization or cooperation without single points of failure,",
-          "exampleZh": "我经常认为以太坊是关于实现没有统治的合作，或者没有总体化的合作，或者没有单点故障的合作，",
-          "tip": "把 “enabling cooperation without domination” 放回原句里跟读，注意连读和重音。"
+          "id": "jnPW7v75wEY-10-expr-1",
+          "phrase": "central decision making optimized",
+          "meaningZh": "中央决策优化",
+          "exampleEn": "The problem to solve is that government is based on a military structure: top-down, central decision-making, optimized for command and control.",
+          "exampleZh": "要解决的问题是政府是基于军事结构的：自上而下的中央决策，针对指挥和控制进行了优化。",
+          "tip": "把 “central decision making optimized” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "2zplQdnphJE-9-expr-2",
-          "phrase": "about enabling cooperation without",
-          "meaningZh": "关于在没有",
-          "exampleEn": "I often think about Ethereum as being about enabling cooperation without domination, or cooperation without totalization or cooperation without single points of failure,",
-          "exampleZh": "我经常认为以太坊是关于实现没有统治的合作，或者没有总体化的合作，或者没有单点故障的合作，",
-          "tip": "把 “about enabling cooperation without” 放回原句里跟读，注意连读和重音。"
+          "id": "jnPW7v75wEY-10-expr-2",
+          "phrase": "without asking another question",
+          "meaningZh": "无需问其他问题",
+          "exampleEn": "You probably know somebody who swears they will never work in government, and without asking another question, you know exactly what they mean.",
+          "exampleZh": "您可能认识一些人，他们发誓永远不会在政府工作，并且不用问其他问题，您就确切地知道他们的意思。",
+          "tip": "把 “without asking another question” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "Is that right, and if so, have we made progress on this?"
+      "shadowingTarget": "A few years ago, I started an experimental team in the Singapore government."
     },
     {
-      "id": "rctEOVDSdYw-15",
+      "id": "HCFurDeBOIo-8",
       "topic": "ai",
-      "title": "Clean energy got 99% cheaper. Why aren't we using it more?",
-      "titleZh": "清洁能源便宜 99%。我们为什么不更多地使用它呢？",
-      "youtubeId": "rctEOVDSdYw",
-      "youtubeUrl": "https://www.youtube.com/watch?v=rctEOVDSdYw",
-      "startSec": 15,
-      "endSec": 91,
-      "durationSec": 76,
+      "title": "Who should profit when AI comes to town?",
+      "titleZh": "当人工智能到来时，谁应该受益？",
+      "youtubeId": "HCFurDeBOIo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HCFurDeBOIo",
+      "startSec": 8,
+      "endSec": 90,
+      "durationSec": 82,
+      "source": "everythingonrecord",
+      "transcript": [
+        {
+          "startMs": 38,
+          "endMs": 5777,
+          "en": "I was meeting with some county leaders, talking about the potential to put a data center in that region.",
+          "zh": "我正在与一些县领导会面，讨论在该地区建立数据中心的潜力。"
+        },
+        {
+          "startMs": 5777,
+          "endMs": 12617,
+          "en": "One of the gentlemen turned to me during lunch and said, “Monroe County is a rural county, and I intend for it to stay that way.",
+          "zh": "午餐时，一位先生转向我说：“门罗县是一个乡村县，我打算让它保持这种状态。"
+        },
+        {
+          "startMs": 12617,
+          "endMs": 15887,
+          "en": "That's why we want a data center here.\"",
+          "zh": "这就是我们想要在这里建立数据中心的原因。”"
+        },
+        {
+          "startMs": 15887,
+          "endMs": 21426,
+          "en": "Since that time, public sentiment towards data centers has soured considerably.",
+          "zh": "从那时起，公众对数据中心的看法大大恶化。"
+        },
+        {
+          "startMs": 21426,
+          "endMs": 26398,
+          "en": "And the fact that I'm even up here talking about data centers means you're probably skeptical.",
+          "zh": "事实上，我什至在这里谈论数据中心，这意味着您可能会持怀疑态度。"
+        },
+        {
+          "startMs": 26398,
+          "endMs": 29734,
+          "en": "Is this guy trying to convince me to put a data center in my town?",
+          "zh": "这家伙是想说服我在我的城镇建立一个数据中心吗？"
+        },
+        {
+          "startMs": 29734,
+          "endMs": 31670,
+          "en": "I'm not going to do that.",
+          "zh": "我不会那样做。"
+        },
+        {
+          "startMs": 31670,
+          "endMs": 38443,
+          "en": "Is this guy going to try to convince me that these data centers aren't going to make a bunch of wealthy tech companies that much more money?",
+          "zh": "这家伙会试图让我相信这些数据中心不会让一群富有的科技公司赚更多的钱吗？"
+        },
+        {
+          "startMs": 38443,
+          "endMs": 41079,
+          "en": "No, I'm not going to try to convince you of that either.",
+          "zh": "不，我也不会试图说服你这一点。"
+        },
+        {
+          "startMs": 41079,
+          "endMs": 46785,
+          "en": "And I'm not going to answer every concern you have about data centers, and certainly not every concern you have about AI.",
+          "zh": "我不会回答您对数据中心的所有担忧，当然也不会回答您对人工智能的所有担忧。"
+        },
+        {
+          "startMs": 46785,
+          "endMs": 53558,
+          "en": "But I do have an idea that I want to share, and it is rooted in the belief that communities are stewards",
+          "zh": "但我确实有一个想法想分享，它植根于社区是管家的信念"
+        },
+        {
+          "startMs": 53558,
+          "endMs": 56895,
+          "en": "and shareholders of the resources they possess.",
+          "zh": "以及他们所拥有资源的股东。"
+        },
+        {
+          "startMs": 56895,
+          "endMs": 63501,
+          "en": "As stewards, they are right to protect those resources from those who might exploit them.",
+          "zh": "作为管理者，他们保护这些资源免遭可能剥削的人的侵害是正确的。"
+        },
+        {
+          "startMs": 63501,
+          "endMs": 69240,
+          "en": "And as shareholders, they should benefit from the value those resources create.",
+          "zh": "作为股东，他们应该从这些资源创造的价值中受益。"
+        },
+        {
+          "startMs": 69240,
+          "endMs": 81519,
+          "en": "What I'm proposing is a digital community trust for every data center that goes into these communities, funded by the industry, administered by the communities.",
+          "zh": "我提议的是为进入这些社区的每个数据中心建立一个数字社区信任，由行业资助，由社区管理。"
+        }
+      ],
+      "expressions": [
+        {
+          "id": "HCFurDeBOIo-8-expr-1",
+          "phrase": "shareholders they should benefit",
+          "meaningZh": "他们应该受益的股东",
+          "exampleEn": "And as shareholders, they should benefit from the value those resources create.",
+          "exampleZh": "作为股东，他们应该从这些资源创造的价值中受益。",
+          "tip": "把 “shareholders they should benefit” 放回原句里跟读，注意连读和重音。"
+        },
+        {
+          "id": "HCFurDeBOIo-8-expr-2",
+          "phrase": "means you're probably skeptical",
+          "meaningZh": "意味着你可能持怀疑态度",
+          "exampleEn": "And the fact that I'm even up here talking about data centers means you're probably skeptical.",
+          "exampleZh": "事实上，我什至在这里谈论数据中心，这意味着您可能会持怀疑态度。",
+          "tip": "把 “means you're probably skeptical” 放回原句里跟读，注意连读和重音。"
+        }
+      ],
+      "shadowingTarget": "No, I'm not going to try to convince you of that either."
+    },
+    {
+      "id": "L8HdlknRkA4-8",
+      "topic": "gadgets",
+      "title": "The \"godfather of AI\" on the risks that worry him most",
+      "titleZh": "“人工智能教父”谈他最担心的风险",
+      "youtubeId": "L8HdlknRkA4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=L8HdlknRkA4",
+      "startSec": 8,
+      "endSec": 82,
+      "durationSec": 74,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 410,
-          "endMs": 7850,
-          "en": "So putting all those hats on: Why do you think it has been so difficult to make progress on climate change?",
-          "zh": "因此，请思考以下问题：您认为为什么在气候变化问题上取得进展如此困难？"
+          "startMs": 118,
+          "endMs": 6158,
+          "en": "So Geoff, as everybody knows, helped create the architecture of neural networks, which led very much to the moment we're in.",
+          "zh": "众所周知，杰夫帮助创建了神经网络的架构，这在很大程度上导致了我们所处的时刻。"
         },
         {
-          "startMs": 7850,
-          "endMs": 14190,
-          "en": "Tom Steyer: Over the time that I've been working on this, which is roughly 20 years, the facts on the ground have dramatically changed.",
-          "zh": "Tom Steyer：在我从事这项工作大约 20 年的时间里，实际情况发生了巨大的变化。"
+          "startMs": 6158,
+          "endMs": 8718,
+          "en": "He's been warning, quite presciently, about the risks.",
+          "zh": "他很有先见之明地就风险发出了警告。"
         },
         {
-          "startMs": 14190,
-          "endMs": 23500,
-          "en": "And originally, the issue was that renewable energy and the technology straight up didn't compete with fossil fuels.",
-          "zh": "最初的问题是可再生能源和技术无法与化石燃料竞争。"
+          "startMs": 8718,
+          "endMs": 10258,
+          "en": "Why don't we start here, Geoff?",
+          "zh": "我们为什么不从这里开始呢，杰夫？"
         },
         {
-          "startMs": 23500,
-          "endMs": 31140,
-          "en": "But I think what most people in the world don't know, but the markets do know, is that the costs of solar and wind and batteries",
-          "zh": "但我认为世界上大多数人不知道但市场确实知道的是太阳能、风能和电池的成本"
+          "startMs": 10258,
+          "endMs": 16138,
+          "en": "Of all the risks we face right now with AI, and you've been talking about that for some time, how would you put the hierarchy?",
+          "zh": "在我们现在面临的人工智能风险中，你已经谈论了一段时间了，你会如何排列层次结构？"
         },
         {
-          "startMs": 31140,
-          "endMs": 35210,
-          "en": "have all gone down by 99 percent since 2000.",
-          "zh": "自 2000 年以来全部下降了 99%。"
+          "startMs": 16138,
+          "endMs": 17718,
+          "en": "What are you most worried about?",
+          "zh": "你最担心什么？"
         },
         {
-          "startMs": 35210,
-          "endMs": 40850,
-          "en": "So the playing field, the competitive market, has completely changed.",
-          "zh": "因此，竞争环境、竞争市场已经完全改变。"
+          "startMs": 17718,
+          "endMs": 19198,
+          "en": "What can we do the most about?",
+          "zh": "我们最能做的是什么？"
         },
         {
-          "startMs": 40850,
-          "endMs": 50430,
-          "en": "So what was causing the adoption of renewables to be slower than people wanted has completely changed.",
-          "zh": "因此，导致可再生能源的采用速度慢于人们期望的原因已经完全改变。"
+          "startMs": 19198,
+          "endMs": 24818,
+          "en": "So I've talked the most about the existential threat of AI taking over from people.",
+          "zh": "所以我谈论最多的是人工智能取代人类的生存威胁。"
         },
         {
-          "startMs": 50430,
-          "endMs": 53970,
-          "en": "And in fact, the cost curves have crossed.",
-          "zh": "事实上，成本曲线已经交叉。"
+          "startMs": 24818,
+          "endMs": 26958,
+          "en": "I don't think that's the only major risk.",
+          "zh": "我认为这不是唯一的主要风险。"
         },
         {
-          "startMs": 53970,
-          "endMs": 61470,
-          "en": "And now we're in a position where the technology and the costs are on our side, they're more on our side every day,",
-          "zh": "现在我们处于技术和成本都在我们这边的位置，它们每天都在我们这边，"
+          "startMs": 26958,
+          "endMs": 29678,
+          "en": "And people think I just focus on that.",
+          "zh": "人们认为我只关注这一点。"
         },
         {
-          "startMs": 61470,
-          "endMs": 68580,
-          "en": "and the existing fossil-fuel interests are using government to subsidize them so they can continue to compete.",
-          "zh": "现有的化石燃料利益集团正在利用政府补贴它们，以便它们能够继续竞争。"
+          "startMs": 29678,
+          "endMs": 41818,
+          "en": "There are many shorter-term risks that are very serious, like risk from bad actors doing cyberattacks, creating biological viruses, corrupting elections with fake videos.",
+          "zh": "有许多非常严重的短期风险，例如不良行为者进行网络攻击、制造生物病毒、用虚假视频破坏选举的风险。"
         },
         {
-          "startMs": 68580,
-          "endMs": 75890,
-          "en": "Now, Tom, you ran your campaign for governor on affordability, and you didn't actually mention climate change very much at all.",
-          "zh": "现在，汤姆，你在竞选州长时就以负担能力为主题，但实际上你根本没有太多提及气候变化。"
+          "startMs": 41818,
+          "endMs": 50718,
+          "en": "There are also risks that are sort of not people doing deliberate bad things, but bad side effects, like encouraging teenagers to commit suicide",
+          "zh": "还存在一些风险，这些风险不是人们故意做坏事，而是产生不良副作用，例如鼓励青少年自杀"
+        },
+        {
+          "startMs": 50718,
+          "endMs": 56758,
+          "en": "by not checking carefully enough that the chatbot won't do that, but also the risk of massive unemployment.",
+          "zh": "由于没有足够仔细地检查，聊天机器人不会这样做，而且还有大规模失业的风险。"
+        },
+        {
+          "startMs": 56758,
+          "endMs": 60438,
+          "en": "I mean, I don't think the AI leaders intend to cause massive unemployment.",
+          "zh": "我的意思是，我不认为人工智能领导者打算造成大规模失业。"
+        },
+        {
+          "startMs": 60438,
+          "endMs": 63698,
+          "en": "I think it's a side effect of them trying to make lots of money.",
+          "zh": "我认为这是他们试图赚很多钱的副作用。"
+        },
+        {
+          "startMs": 63698,
+          "endMs": 66338,
+          "en": "Well, that was a cheerful way to begin here, Geoff.",
+          "zh": "嗯，这是一个令人愉快的开始方式，杰夫。"
+        },
+        {
+          "startMs": 66338,
+          "endMs": 73938,
+          "en": "(Laughter) Let me ask you about the existential risk, because it was something that you started talking about quite some time ago,",
+          "zh": "（笑声）让我问你关于存在风险的问题，因为这是你很久以前就开始谈论的事情，"
         }
       ],
       "expressions": [
         {
-          "id": "rctEOVDSdYw-15-expr-1",
-          "phrase": "ground have dramatically changed",
-          "meaningZh": "地面发生了巨大的变化",
-          "exampleEn": "Tom Steyer: Over the time that I've been working on this, which is roughly 20 years, the facts on the ground have dramatically changed.",
-          "exampleZh": "Tom Steyer：在我从事这项工作大约 20 年的时间里，实际情况发生了巨大的变化。",
-          "tip": "把 “ground have dramatically changed” 放回原句里跟读，注意连读和重音。"
+          "id": "L8HdlknRkA4-8-expr-1",
+          "phrase": "cyberattacks creating biological viruses",
+          "meaningZh": "网络攻击创造生物病毒",
+          "exampleEn": "There are many shorter-term risks that are very serious, like risk from bad actors doing cyberattacks, creating biological viruses, corrupting elections with fake videos.",
+          "exampleZh": "有许多非常严重的短期风险，例如不良行为者进行网络攻击、制造生物病毒、用虚假视频破坏选举的风险。",
+          "tip": "把 “cyberattacks creating biological viruses” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "rctEOVDSdYw-15-expr-2",
-          "phrase": "didn't actually mention climate",
-          "meaningZh": "实际上没有提到气候",
-          "exampleEn": "Now, Tom, you ran your campaign for governor on affordability, and you didn't actually mention climate change very much at all.",
-          "exampleZh": "现在，汤姆，你在竞选州长时就以负担能力为主题，但实际上你根本没有太多提及气候变化。",
-          "tip": "把 “didn't actually mention climate” 放回原句里跟读，注意连读和重音。"
+          "id": "L8HdlknRkA4-8-expr-2",
+          "phrase": "biological viruses corrupting elections",
+          "meaningZh": "生物病毒破坏选举",
+          "exampleEn": "There are many shorter-term risks that are very serious, like risk from bad actors doing cyberattacks, creating biological viruses, corrupting elections with fake videos.",
+          "exampleZh": "有许多非常严重的短期风险，例如不良行为者进行网络攻击、制造生物病毒、用虚假视频破坏选举的风险。",
+          "tip": "把 “biological viruses corrupting elections” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "So the playing field, the competitive market, has completely changed."
+      "shadowingTarget": "I mean, I don't think the AI leaders intend to cause massive unemployment."
     },
     {
-      "id": "qGISrbDdL_g-9",
+      "id": "HSxytYCWVow-8",
       "topic": "gadgets",
-      "title": "What happens when your dog uses the internet",
-      "titleZh": "当你的狗使用互联网时会发生什么",
-      "youtubeId": "qGISrbDdL_g",
-      "youtubeUrl": "https://www.youtube.com/watch?v=qGISrbDdL_g",
-      "startSec": 9,
-      "endSec": 86,
+      "title": "The path to mathematical superintelligence",
+      "titleZh": "数学超级智能之路",
+      "youtubeId": "HSxytYCWVow",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HSxytYCWVow",
+      "startSec": 8,
+      "endSec": 85,
       "durationSec": 77,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 80,
-          "endMs": 4920,
-          "en": "We as people have managed to bridge this divide just with a quick swipe of our phone,",
-          "zh": "作为人们，我们只需快速滑动手机就可以弥合这一鸿沟，"
+          "startMs": 71,
+          "endMs": 7178,
+          "en": "It’s a 4,000-year-old message in a bottle from ancient Babylon a precursor to the quadratic equation.",
+          "zh": "这是来自古巴比伦的一个有着 4000 年历史的瓶子里的信息，是二次方程的前身。"
         },
         {
-          "startMs": 4920,
-          "endMs": 10760,
-          "en": "able to contact a loved one with video call or a telephone call.",
-          "zh": "能够通过视频通话或电话联系亲人。"
+          "startMs": 7178,
+          "endMs": 12183,
+          "en": "And for four millennia, people have been doing math basically the same way.",
+          "zh": "四千年来，人们做数学的方式基本上都是一样的。"
         },
         {
-          "startMs": 10760,
-          "endMs": 15280,
-          "en": "My research asks: What if we do the same for animals?",
-          "zh": "我的研究提出这样的问题：如果我们对动物做同样的事情会怎样？"
+          "startMs": 12183,
+          "endMs": 18757,
+          "en": "Someone will have a brilliant idea, they’ll write it down, and their peers will discuss and check it.",
+          "zh": "有人会有一个绝妙的想法，他们会把它写下来，然后他们的同事会讨论和检查它。"
         },
         {
-          "startMs": 15280,
-          "endMs": 21840,
-          "en": "What if we allow animals to use the internet and connect online?",
-          "zh": "如果我们允许动物使用互联网并进行在线连接会怎么样？"
+          "startMs": 18757,
+          "endMs": 26331,
+          "en": "It’s a process built on creativity, communication and, most importantly, trust between people.",
+          "zh": "这是一个建立在创造力、沟通以及最重要的人与人之间信任基础​​上的过程。"
         },
         {
-          "startMs": 21840,
-          "endMs": 29080,
-          "en": "Now you may be laughing and think this is a really strange idea, but many of us already use technology with our pets.",
-          "zh": "现在您可能会笑并认为这是一个非常奇怪的想法，但我们中的许多人已经在我们的宠物身上使用了技术。"
+          "startMs": 26331,
+          "endMs": 31202,
+          "en": "And what might seem like a humble or simple process is anything but.",
+          "zh": "这个过程看似不起眼或简单，但事实并非如此。"
         },
         {
-          "startMs": 29080,
-          "endMs": 36160,
-          "en": "Many people here will have collars which have trackers on able to detect where their dog or cat is at any point.",
-          "zh": "这里的许多人都会佩戴带有追踪器的项圈，能够随时检测他们的狗或猫的位置。"
+          "startMs": 31202,
+          "endMs": 33071,
+          "en": "It's not just been successful.",
+          "zh": "这不仅是成功的。"
         },
         {
-          "startMs": 36160,
-          "endMs": 46200,
-          "en": "And we, as researchers, often use screen technologies and various different sorts of technologies to monitor and measure animals' cognition and behavior.",
-          "zh": "作为研究人员，我们经常使用屏幕技术和各种不同类型的技术来监测和测量动物的认知和行为。"
+          "startMs": 33071,
+          "endMs": 39144,
+          "en": "It's been, as the physicist Eugene Wigner famously put it, unreasonably effective.",
+          "zh": "正如物理学家尤金·维格纳（Eugene Wigner）所说的那样，它的效果非常好。"
         },
         {
-          "startMs": 46200,
-          "endMs": 51600,
-          "en": "When we start to think about it, we actually control a lot of our animals' lives.",
-          "zh": "当我们开始思考这一点时，我们实际上控制着很多动物的生活。"
+          "startMs": 39144,
+          "endMs": 43081,
+          "en": "Wigner was pondering and trying to unravel a deep mystery.",
+          "zh": "维格纳正在思考并试图解开一个深刻的谜团。"
         },
         {
-          "startMs": 51600,
-          "endMs": 61920,
-          "en": "We control what they eat, we control where they go, we control what activities they do, and we even control their friends and who they see.",
-          "zh": "我们控制他们吃什么，我们控制他们去哪里，我们控制他们做什么活动，我们甚至控制他们的朋友和他们见到的人。"
+          "startMs": 43081,
+          "endMs": 54826,
+          "en": "Why should the abstract, creative, and often bizarre ideas that spring from a mathematician's imagination so often be the perfect language with which we understand the universe?",
+          "zh": "为什么数学家想象中产生的抽象的、创造性的、常常是奇异的想法常常成为我们理解宇宙的完美语言？"
         },
         {
-          "startMs": 61920,
-          "endMs": 66760,
-          "en": "What if we could instead use technology to flip this script?",
-          "zh": "如果我们可以使用技术来翻转这个脚本呢？"
+          "startMs": 54826,
+          "endMs": 63835,
+          "en": "Why should the strange laws of non-Euclidean geometry, which were originally conceived of as a thought experiment in the 19th century, turn out to be the exact mathematics",
+          "zh": "为什么最初被认为是 19 世纪思想实验的非欧几里得几何的奇怪定律会成为精确的数学"
         },
         {
-          "startMs": 66760,
-          "endMs": 76880,
-          "en": "What if we could use technologies to enable animals to have choice over their lives and control, including their social life?",
-          "zh": "如果我们可以利用技术让动物能够选择和控制自己的生活，包括他们的社交生活，结果会怎样呢？"
+          "startMs": 63835,
+          "endMs": 66204,
+          "en": "that Einstein needed for general relativity?",
+          "zh": "爱因斯坦需要广义相对论吗？"
+        },
+        {
+          "startMs": 66204,
+          "endMs": 76781,
+          "en": "Why should the esoteric math of group theory, which was originally designed to study the abstract nature of symmetry, be fundamental to understanding everything from particle physics",
+          "zh": "为什么群论的深奥数学最初是为了研究对称性的抽象本质而成为理解粒子物理学一切的基础"
         }
       ],
       "expressions": [
         {
-          "id": "qGISrbDdL_g-9-expr-1",
-          "phrase": "control including their social",
-          "meaningZh": "控制，包括他们的社交",
-          "exampleEn": "What if we could use technologies to enable animals to have choice over their lives and control, including their social life?",
-          "exampleZh": "如果我们可以利用技术让动物能够选择和控制自己的生活，包括他们的社交生活，结果会怎样呢？",
-          "tip": "把 “control including their social” 放回原句里跟读，注意连读和重音。"
+          "id": "HSxytYCWVow-8-expr-1",
+          "phrase": "understanding everything from particle",
+          "meaningZh": "从粒子理解一切",
+          "exampleEn": "Why should the esoteric math of group theory, which was originally designed to study the abstract nature of symmetry, be fundamental to understanding everything from particle physics",
+          "exampleZh": "为什么群论的深奥数学最初是为了研究对称性的抽象本质而成为理解粒子物理学一切的基础",
+          "tip": "把 “understanding everything from particle” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "qGISrbDdL_g-9-expr-2",
-          "phrase": "collars which have trackers",
-          "meaningZh": "有追踪器的项圈",
-          "exampleEn": "Many people here will have collars which have trackers on able to detect where their dog or cat is at any point.",
-          "exampleZh": "这里的许多人都会佩戴带有追踪器的项圈，能够随时检测他们的狗或猫的位置。",
-          "tip": "把 “collars which have trackers” 放回原句里跟读，注意连读和重音。"
+          "id": "HSxytYCWVow-8-expr-2",
+          "phrase": "physicist Eugene Wigner famously",
+          "meaningZh": "著名物理学家尤金·维格纳",
+          "exampleEn": "It's been, as the physicist Eugene Wigner famously put it, unreasonably effective.",
+          "exampleZh": "正如物理学家尤金·维格纳（Eugene Wigner）所说的那样，它的效果非常好。",
+          "tip": "把 “physicist Eugene Wigner famously” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "What if we allow animals to use the internet and connect online?"
+      "shadowingTarget": "It's been, as the physicist Eugene Wigner famously put it, unreasonably effective."
     },
     {
-      "id": "W23KEEcFqTk-11",
+      "id": "6YNOQTqNfgQ-8",
       "topic": "gadgets",
-      "title": "How Community Notes reduce viral misinformation",
-      "titleZh": "社区笔记如何减少病毒式错误信息",
-      "youtubeId": "W23KEEcFqTk",
-      "youtubeUrl": "https://www.youtube.com/watch?v=W23KEEcFqTk",
+      "title": "Save it to your desktop!",
+      "titleZh": "将其保存到桌面！",
+      "youtubeId": "6YNOQTqNfgQ",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6YNOQTqNfgQ",
+      "startSec": 8,
+      "endSec": 83,
+      "durationSec": 75,
+      "source": "TED",
+      "transcript": [
+        {
+          "startMs": 939,
+          "endMs": 3441,
+          "en": "(Cheers) Let's take a look. Thank you.",
+          "zh": "（干杯）我们来看一下。谢谢。"
+        },
+        {
+          "startMs": 3441,
+          "endMs": 24930,
+          "en": "(Soothing music) (Screaming) (Laughter) Did that scare you?",
+          "zh": "（舒缓的音乐）（尖叫）（笑声）这吓到你了吗？"
+        },
+        {
+          "startMs": 24930,
+          "endMs": 30835,
+          "en": "(Laughter) I think that's because computers actually are kind of scary, aren't they?",
+          "zh": "（笑声）我认为这是因为计算机实际上有点可怕，不是吗？"
+        },
+        {
+          "startMs": 30835,
+          "endMs": 37909,
+          "en": "Hi, my name is Alan Resnick, and if you don’t know me, I’m a bit of a “tech-head.” What does that mean?",
+          "zh": "大家好，我叫艾伦·雷斯尼克，如果你不认识我，我是一个“技术头脑”。这意味着什么？"
+        },
+        {
+          "startMs": 37909,
+          "endMs": 43715,
+          "en": "It means an average day for me is spent surfing the web, checking my emails and just clicking on links.",
+          "zh": "这意味着我平均每天都花在上网、检查电子邮件和点击链接上。"
+        },
+        {
+          "startMs": 43715,
+          "endMs": 45617,
+          "en": "That's sort of me in a nutshell.",
+          "zh": "简而言之，这就是我。"
+        },
+        {
+          "startMs": 45617,
+          "endMs": 51456,
+          "en": "And when I'm not doing that, I tour the country, and I teach people how to use computers.",
+          "zh": "当我不这样做时，我会环游全国，教人们如何使用计算机。"
+        },
+        {
+          "startMs": 51456,
+          "endMs": 57329,
+          "en": "And the number one thing I've noticed all over is that people are afraid of computers.",
+          "zh": "我注意到的第一件事是人们害怕计算机。"
+        },
+        {
+          "startMs": 57329,
+          "endMs": 58930,
+          "en": "They're scared.",
+          "zh": "他们很害怕。"
+        },
+        {
+          "startMs": 58930,
+          "endMs": 62634,
+          "en": "And don't get me started on the internet, you guys.",
+          "zh": "你们别让我开始上网。"
+        },
+        {
+          "startMs": 62634,
+          "endMs": 64536,
+          "en": "Has anyone here ever been online?",
+          "zh": "这里有人上网过吗？"
+        },
+        {
+          "startMs": 64536,
+          "endMs": 67906,
+          "en": "(Laughter) Two, three hands.",
+          "zh": "（笑声） 两只、三只手。"
+        },
+        {
+          "startMs": 67906,
+          "endMs": 69574,
+          "en": "You guys gotta get online.",
+          "zh": "你们一定要上网。"
+        },
+        {
+          "startMs": 69574,
+          "endMs": 74879,
+          "en": "It's incre I'm telling you, there's some crazy stuff online, you guys.",
+          "zh": "我告诉你们，网上有一些疯狂的东西，你们。"
+        }
+      ],
+      "expressions": [
+        {
+          "id": "6YNOQTqNfgQ-8-expr-1",
+          "phrase": "Soothing music Screaming Laughter",
+          "meaningZh": "舒缓的音乐 尖叫的笑声",
+          "exampleEn": "(Soothing music) (Screaming) (Laughter) Did that scare you?",
+          "exampleZh": "（舒缓的音乐）（尖叫）（笑声）这吓到你了吗？",
+          "tip": "把 “Soothing music Screaming Laughter” 放回原句里跟读，注意连读和重音。"
+        },
+        {
+          "id": "6YNOQTqNfgQ-8-expr-2",
+          "phrase": "that's because computers actually",
+          "meaningZh": "那是因为计算机实际上",
+          "exampleEn": "(Laughter) I think that's because computers actually are kind of scary, aren't they?",
+          "exampleZh": "（笑声）我认为这是因为计算机实际上有点可怕，不是吗？",
+          "tip": "把 “that's because computers actually” 放回原句里跟读，注意连读和重音。"
+        }
+      ],
+      "shadowingTarget": "It's incre I'm telling you, there's some crazy stuff online, you guys."
+    },
+    {
+      "id": "C1TqBmezv20-12",
+      "topic": "culture",
+      "title": "What if you could talk to your favorite character in a movie?",
+      "titleZh": "如果您可以与电影中您最喜欢的角色交谈怎么办？",
+      "youtubeId": "C1TqBmezv20",
+      "youtubeUrl": "https://www.youtube.com/watch?v=C1TqBmezv20",
+      "startSec": 12,
+      "endSec": 86,
+      "durationSec": 74,
+      "source": "TED",
+      "transcript": [
+        {
+          "startMs": 778,
+          "endMs": 3158,
+          "en": "What do they have in common?",
+          "zh": "他们有什么共同点？"
+        },
+        {
+          "startMs": 3158,
+          "endMs": 7058,
+          "en": "They weren't created by humans in the traditional sense.",
+          "zh": "它们不是传统意义上的人类创造的。"
+        },
+        {
+          "startMs": 7058,
+          "endMs": 9778,
+          "en": "They were generated by AI.",
+          "zh": "它们是由人工智能生成的。"
+        },
+        {
+          "startMs": 9778,
+          "endMs": 14658,
+          "en": "That is the very beginning of what I call content 3.0.",
+          "zh": "这就是我所说的内容 3.0 的开始。"
+        },
+        {
+          "startMs": 14658,
+          "endMs": 18438,
+          "en": "It opens up possibilities we've never had before.",
+          "zh": "它开启了我们以前从未有过的可能性。"
+        },
+        {
+          "startMs": 18438,
+          "endMs": 28678,
+          "en": "Co-creating content together between storytellers, artists, creators, and us viewers.",
+          "zh": "故事讲述者、艺术家、创作者和我们观众共同创作内容。"
+        },
+        {
+          "startMs": 28678,
+          "endMs": 41738,
+          "en": "Interacting with their creations, talking with their characters, exploring their worlds and each and every one of us leaning into what we enjoy most in their creations.",
+          "zh": "与他们的创作互动，与他们的角色交谈，探索他们的世界，我们每个人都倾向于他们的创作中我们最喜欢的东西。"
+        },
+        {
+          "startMs": 41738,
+          "endMs": 51478,
+          "en": "I expect this to have as profound an impact on the media and entertainment landscape as the shift from scheduled broadcasting to on-demand streaming.",
+          "zh": "我预计这将对媒体和娱乐领域产生与从预定广播到点播流媒体的转变一样深远的影响。"
+        },
+        {
+          "startMs": 51478,
+          "endMs": 57638,
+          "en": "A true paradigm shift that will make experiences more engaging than ever.",
+          "zh": "真正的范式转变将使体验比以往更具吸引力。"
+        },
+        {
+          "startMs": 57638,
+          "endMs": 62878,
+          "en": "Let's unpack what this could look like.",
+          "zh": "让我们来看看它是什么样子的。"
+        },
+        {
+          "startMs": 62878,
+          "endMs": 67798,
+          "en": "To do so, we'll use a taxonomy of digital content.",
+          "zh": "为此，我们将使用数字内容分类法。"
+        },
+        {
+          "startMs": 67798,
+          "endMs": 73218,
+          "en": "Content 1.0 is content that is just viewed by you.",
+          "zh": "内容 1.0 是您刚刚查看的内容。"
+        }
+      ],
+      "expressions": [
+        {
+          "id": "C1TqBmezv20-12-expr-1",
+          "phrase": "content together between storytellers",
+          "meaningZh": "讲故事的人之间一起分享内容",
+          "exampleEn": "Co-creating content together between storytellers, artists, creators, and us viewers.",
+          "exampleZh": "故事讲述者、艺术家、创作者和我们观众共同创作内容。",
+          "tip": "把 “content together between storytellers” 放回原句里跟读，注意连读和重音。"
+        },
+        {
+          "id": "C1TqBmezv20-12-expr-2",
+          "phrase": "together between storytellers artists",
+          "meaningZh": "讲故事的艺术家之间在一起",
+          "exampleEn": "Co-creating content together between storytellers, artists, creators, and us viewers.",
+          "exampleZh": "故事讲述者、艺术家、创作者和我们观众共同创作内容。",
+          "tip": "把 “together between storytellers artists” 放回原句里跟读，注意连读和重音。"
+        }
+      ],
+      "shadowingTarget": "A true paradigm shift that will make experiences more engaging than ever."
+    },
+    {
+      "id": "5GVqOpLDA8c-17",
+      "topic": "culture",
+      "title": "How to turn AI prompts into movie magic",
+      "titleZh": "如何将AI提示变成电影魔法",
+      "youtubeId": "5GVqOpLDA8c",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5GVqOpLDA8c",
+      "startSec": 17,
+      "endSec": 89,
+      "durationSec": 72,
+      "source": "TED",
+      "transcript": [
+        {
+          "startMs": 214,
+          "endMs": 6854,
+          "en": "(Laughter) I was responsible for putting your face on a dancing elf during the holidays.",
+          "zh": "（笑声）我负责在假期里把你的脸放在跳舞的精灵身上。"
+        },
+        {
+          "startMs": 6854,
+          "endMs": 16430,
+          "en": "(Applause) I am also very proud to have given you your own personal stalker with \"Take This Lollipop.\"",
+          "zh": "（掌声）我也很自豪能够为您提供“拿走这个棒棒糖”作为您自己的私人跟踪者。"
+        },
+        {
+          "startMs": 16430,
+          "endMs": 18165,
+          "en": "No applause for that one? Come on.",
+          "zh": "没有人给他鼓掌吗？快点。"
+        },
+        {
+          "startMs": 18165,
+          "endMs": 28242,
+          "en": "(Laughter) And I also transported people all over the world to Melbourne, Australia, where I let you control tourists.",
+          "zh": "（笑声）而且我还把全世界的人都运送到了澳大利亚墨尔本，在那里我让你控制游客。"
+        },
+        {
+          "startMs": 28242,
+          "endMs": 37818,
+          "en": "Then, during the pandemic, I put you into a Zoom-like interactive horror film showing you the dangers of deepfake technology.",
+          "zh": "然后，在大流行期间，我让你进入一部类似 Zoom 的互动恐怖电影，向你展示深度造假技术的危险。"
+        },
+        {
+          "startMs": 37818,
+          "endMs": 42656,
+          "en": "But I created something recently that wasn't interactive, it wasn't personalized.",
+          "zh": "但我最近创建了一些非交互式、非个性化的东西。"
+        },
+        {
+          "startMs": 42656,
+          "endMs": 44725,
+          "en": "It was a short film.",
+          "zh": "这是一部短片。"
+        },
+        {
+          "startMs": 44725,
+          "endMs": 53434,
+          "en": "It was set in gritty 1970s New York City, and this blaxploitation film featured a kung fu warrior out for revenge.",
+          "zh": "这部黑人剥削电影以 20 世纪 70 年代的纽约为背景，讲述了一位功夫战士外出复仇的故事。"
+        },
+        {
+          "startMs": 53434,
+          "endMs": 63644,
+          "en": "And it featured big set pieces, loads of special effects, and it also featured one of the most iconic hip hop bands of all time, the Wu-Tang Clan.",
+          "zh": "它以大型场景、大量特效为特色，还以有史以来最具标志性的嘻哈乐队之一——武当派为特色。"
+        },
+        {
+          "startMs": 63644,
+          "endMs": 71619,
+          "en": "Now traditionally, this would have cost millions of dollars to produce and taken months and months of time, but it was created by just a few people",
+          "zh": "传统上，这需要花费数百万美元来制作，并且需要数月的时间，但它是由少数人创建的"
+        }
+      ],
+      "expressions": [
+        {
+          "id": "5GVqOpLDA8c-17-expr-1",
+          "phrase": "recently that wasn't interactive",
+          "meaningZh": "最近没有互动",
+          "exampleEn": "But I created something recently that wasn't interactive, it wasn't personalized.",
+          "exampleZh": "但我最近创建了一些非交互式、非个性化的东西。",
+          "tip": "把 “recently that wasn't interactive” 放回原句里跟读，注意连读和重音。"
+        },
+        {
+          "id": "5GVqOpLDA8c-17-expr-2",
+          "phrase": "something recently that wasn't",
+          "meaningZh": "最近不是的事情",
+          "exampleEn": "But I created something recently that wasn't interactive, it wasn't personalized.",
+          "exampleZh": "但我最近创建了一些非交互式、非个性化的东西。",
+          "tip": "把 “something recently that wasn't” 放回原句里跟读，注意连读和重音。"
+        }
+      ],
+      "shadowingTarget": "But I created something recently that wasn't interactive, it wasn't personalized."
+    },
+    {
+      "id": "E3Yo7PULlPs-11",
+      "topic": "culture",
+      "title": "The artist-driven innovation behind the films we love",
+      "titleZh": "我们喜爱的电影背后由艺术家驱动的创新",
+      "youtubeId": "E3Yo7PULlPs",
+      "youtubeUrl": "https://www.youtube.com/watch?v=E3Yo7PULlPs",
       "startSec": 11,
       "endSec": 83,
       "durationSec": 72,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 510,
-          "endMs": 1710,
-          "en": "So yeah, it's awesome.",
-          "zh": "所以是的，这太棒了。"
+          "startMs": 875,
+          "endMs": 3711,
+          "en": "Plus, it's just like, perfectly designed.",
+          "zh": "另外，它的设计就像是完美的。"
         },
         {
-          "startMs": 1710,
-          "endMs": 4580,
-          "en": "Audrey Tang: Great, so let’s look at a Community Note.",
-          "zh": "Audrey Tang：太好了，让我们看一下社区笔记。"
+          "startMs": 3711,
+          "endMs": 7715,
+          "en": "Now behind the scenes, you may or may not know, this was the camera rig.",
+          "zh": "现在，在幕后，您可能知道，也可能不知道，这是相机装置。"
         },
         {
-          "startMs": 4580,
-          "endMs": 5780,
-          "en": "That's a note.",
-          "zh": "这是一个注释。"
+          "startMs": 7715,
+          "endMs": 8950,
+          "en": "This is the Dykstraflex.",
+          "zh": "这是 Dykstraflex。"
         },
         {
-          "startMs": 5780,
-          "endMs": 6950,
-          "en": "So what is it?",
-          "zh": "那么它是什么？"
+          "startMs": 8950,
+          "endMs": 11319,
+          "en": "It's a computerized, motion-controlled camera rig.",
+          "zh": "这是一个计算机化、运动控制的摄像机装置。"
         },
         {
-          "startMs": 6950,
-          "endMs": 10480,
-          "en": "Jay Baxter: So this is a real example of a Community Note we're looking at.",
-          "zh": "Jay Baxter：这是我们正在研究的社区说明的真实示例。"
+          "startMs": 11319,
+          "endMs": 12520,
+          "en": "It was innovative.",
+          "zh": "这是创新的。"
         },
         {
-          "startMs": 10480,
-          "endMs": 16760,
-          "en": "So basically here, the post on the left is about Iran, and it’s saying the USS Lincoln has been damaged and there are casualties.",
-          "zh": "所以基本上，左边的帖子是关于伊朗的，说林肯号航空母舰被损坏，有人员伤亡。"
+          "startMs": 12520,
+          "endMs": 19260,
+          "en": "It could be moved from stage to stage, it enabled these new, dynamic camera moves on models and miniatures, for the very first time.",
+          "zh": "它可以从一个舞台移动到另一个舞台，它首次使这些新的、动态的摄像机在模型和微缩模型上移动。"
         },
         {
-          "startMs": 16760,
-          "endMs": 18760,
-          "en": "But actually the image is AI-generated.",
-          "zh": "但实际上该图像是人工智能生成的。"
+          "startMs": 19260,
+          "endMs": 22230,
+          "en": "Again, redefining that era of filmmaking.",
+          "zh": "再次重新定义了那个电影制作时代。"
         },
         {
-          "startMs": 18760,
-          "endMs": 24970,
-          "en": "So this thing on the right here that says “readers added context they thought people might want to know” that’s a Community Note.",
-          "zh": "所以右边的这个东西说“读者添加了他们认为人们可能想知道的上下文”，这是一个社区注释。"
+          "startMs": 22230,
+          "endMs": 25700,
+          "en": "Today, we’re entering a new era of technology.",
+          "zh": "今天，我们正在进入一个新的技术时代。"
         },
         {
-          "startMs": 24970,
-          "endMs": 30100,
-          "en": "And what it's doing there is it's actually giving a lot of specific details about what's wrong in the image.",
-          "zh": "它所做的实际上是提供了许多有关图像中问题的具体细节。"
+          "startMs": 25700,
+          "endMs": 32941,
+          "en": "But instead of being introduced to it with a spectacular opening shot of a movie, we're reading about it in the press.",
+          "zh": "但我们不是通过电影的精彩开场镜头来了解它，而是通过媒体阅读它。"
         },
         {
-          "startMs": 30100,
-          "endMs": 36080,
-          "en": "And it turns out that that level of detail it goes into is a big reason why people on both sides of the political spectrum",
-          "zh": "事实证明，它所涉及的细节程度是政治光谱双方的一个重要原因"
+          "startMs": 32941,
+          "endMs": 39447,
+          "en": "And as someone who's been a visual effects artist for over 35 years, some of these headlines are pretty disappointing.",
+          "zh": "作为一名拥有超过 35 年视觉效果艺术家经验的人，其中一些头条新闻令人相当失望。"
         },
         {
-          "startMs": 36080,
-          "endMs": 39510,
-          "en": "actually trust Community Notes more than a generic misinfo warning.",
-          "zh": "实际上，比一般的错误信息警告更信任社区注释。"
+          "startMs": 39447,
+          "endMs": 43918,
+          "en": "They seem to say \"AI is coming, and it's coming for our jobs.\"",
+          "zh": "他们似乎在说“人工智能即将到来，它即将取代我们的工作。”"
         },
         {
-          "startMs": 39510,
-          "endMs": 45150,
-          "en": "The way these get here in the first place is they're actually written by a regular user, a Community Notes contributor,",
-          "zh": "首先，它们实际上是由普通用户、社区笔记贡献者编写的，"
+          "startMs": 43918,
+          "endMs": 46421,
+          "en": "And the tools, they're getting pretty good, too.",
+          "zh": "工具也变得非常好。"
         },
         {
-          "startMs": 45150,
-          "endMs": 51590,
-          "en": "and before they show on the platform to everyone and attach on the post, they are rated helpful by people from different perspectives.",
-          "zh": "在他们在平台上展示给所有人并附在帖子上之前，他们会被来自不同角度的人们评价为有帮助。"
+          "startMs": 46421,
+          "endMs": 49891,
+          "en": "These photographs from a TED conference, it never happened.",
+          "zh": "这些照片来自 TED 会议，这从未发生过。"
         },
         {
-          "startMs": 51590,
-          "endMs": 53960,
-          "en": "So they’re not shown unless that happens.",
-          "zh": "因此，除非发生这种情况，否则它们不会显示。"
+          "startMs": 49891,
+          "endMs": 53061,
+          "en": "Of course, these are simple text prompts, image generation systems.",
+          "zh": "当然，这些都是简单的文字提示、图像生成系统。"
         },
         {
-          "startMs": 53960,
-          "endMs": 58570,
-          "en": "Another quick thing to call out is actually a lot of the best notes are not just fact-checks.",
-          "zh": "另一件需要指出的事情是，实际上很多最好的笔记不仅仅是事实核查。"
+          "startMs": 53061,
+          "endMs": 55296,
+          "en": "Look at some of the details it's getting right.",
+          "zh": "看看一些细节，它正在变得正确。"
         },
         {
-          "startMs": 58570,
-          "endMs": 64000,
-          "en": "They can add context to posts that are correct but otherwise misleading.",
-          "zh": "他们可以为正确但具有误导性的帖子添加上下文。"
+          "startMs": 55296,
+          "endMs": 61035,
+          "en": "Look at the shadows under her chin, It even knows that there’s a red bounce card below, to get that lighting just right.",
+          "zh": "看看她下巴下面的阴影，它甚至知道下面有一张红色的弹跳卡，以使光线恰到好处。"
         },
         {
-          "startMs": 64000,
-          "endMs": 71110,
-          "en": "OK, so it’s a context-engine for news, but is it also for official accounts or ads or any kind of post?",
-          "zh": "好的，所以它是新闻的上下文引擎，但它也适用于官方帐户或广告或任何类型的帖子吗？"
+          "startMs": 61035,
+          "endMs": 62937,
+          "en": "Her hand notably, exactly five fingers.",
+          "zh": "值得注意的是她的手，正好有五个手指。"
+        },
+        {
+          "startMs": 62937,
+          "endMs": 64706,
+          "en": "That used to be hard for AI.",
+          "zh": "这对于人工智能来说曾经是很困难的。"
+        },
+        {
+          "startMs": 64706,
+          "endMs": 69277,
+          "en": "If you look at her hand, it's subtly motion blurred, like she's making an important point.",
+          "zh": "如果你看她的手，你会发现它的动作有些模糊，就像她在表达一个重要的观点一样。"
+        },
+        {
+          "startMs": 69277,
+          "endMs": 71045,
+          "en": "It's getting a lot of details right.",
+          "zh": "很多细节都是正确的。"
         }
       ],
       "expressions": [
         {
-          "id": "W23KEEcFqTk-11-expr-1",
-          "phrase": "people from different perspectives",
-          "meaningZh": "人们从不同的角度",
-          "exampleEn": "and before they show on the platform to everyone and attach on the post, they are rated helpful by people from different perspectives.",
-          "exampleZh": "在他们在平台上展示给所有人并附在帖子上之前，他们会被来自不同角度的人们评价为有帮助。",
-          "tip": "把 “people from different perspectives” 放回原句里跟读，注意连读和重音。"
+          "id": "E3Yo7PULlPs-11-expr-1",
+          "phrase": "computerized motion controlled camera",
+          "meaningZh": "计算机运动控制相机",
+          "exampleEn": "It's a computerized, motion-controlled camera rig.",
+          "exampleZh": "这是一个计算机化、运动控制的摄像机装置。",
+          "tip": "把 “computerized motion controlled camera” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "W23KEEcFqTk-11-expr-2",
-          "phrase": "political spectrum actually trust",
-          "meaningZh": "政治派别实际上信任",
-          "exampleEn": "And it turns out that that level of detail it goes into is a big reason why people on both sides of the political spectrum actually trust Community Notes more than a generic misinfo warning.",
-          "exampleZh": "事实证明，它所涉及的细节程度是政治光谱双方的一个重要原因 实际上，比一般的错误信息警告更信任社区注释。",
-          "tip": "把 “political spectrum actually trust” 放回原句里跟读，注意连读和重音。"
+          "id": "E3Yo7PULlPs-11-expr-2",
+          "phrase": "prompts image generation systems",
+          "meaningZh": "提示图像生成系统",
+          "exampleEn": "Of course, these are simple text prompts, image generation systems.",
+          "exampleZh": "当然，这些都是简单的文字提示、图像生成系统。",
+          "tip": "把 “prompts image generation systems” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "They can add context to posts that are correct but otherwise misleading."
+      "shadowingTarget": "They seem to say \"AI is coming, and it's coming for our jobs.\""
     },
     {
-      "id": "YCldrsmxi_s-15",
-      "topic": "gadgets",
-      "title": "How AI is breaking the internet (and what to do about it)",
-      "titleZh": "人工智能如何打破互联网（以及如何应对）",
-      "youtubeId": "YCldrsmxi_s",
-      "youtubeUrl": "https://www.youtube.com/watch?v=YCldrsmxi_s",
-      "startSec": 15,
-      "endSec": 89,
-      "durationSec": 74,
+      "id": "p7u1n54_yQc-10",
+      "topic": "games",
+      "title": "The power of gaming together in a lonely world",
+      "titleZh": "在孤独的世界里一起玩游戏的力量",
+      "youtubeId": "p7u1n54_yQc",
+      "youtubeUrl": "https://www.youtube.com/watch?v=p7u1n54_yQc",
+      "startSec": 10,
+      "endSec": 82,
+      "durationSec": 72,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 40,
-          "endMs": 2750,
-          "en": "and everything not so amazing as well.",
-          "zh": "一切也不那么令人惊奇。"
+          "startMs": 173,
+          "endMs": 3176,
+          "en": "I was very young, by the way, back then.",
+          "zh": "顺便说一句，那时我还很年轻。"
         },
         {
-          "startMs": 2750,
-          "endMs": 8990,
-          "en": "I run a company that provides a lot of the internet's infrastructure and as a result, means three things.",
-          "zh": "我经营一家提供大量互联网基础设施的公司，因此，这意味着三件事。"
+          "startMs": 3176,
+          "endMs": 10808,
+          "en": "Now if you look at these comparisons here, our characters looked more like 8-bit Laura, OK?",
+          "zh": "现在，如果你看看这些比较，我们的角色看起来更像 8 位劳拉，好吗？"
         },
         {
-          "startMs": 8990,
-          "endMs": 16090,
-          "en": "One, we've had this unique view into what is going on online.",
-          "zh": "第一，我们对网上发生的事情有独特的看法。"
+          "startMs": 10808,
+          "endMs": 14270,
+          "en": "Today, they look more like 8K Laura.",
+          "zh": "如今，它们看起来更像 8K 劳拉。"
         },
         {
-          "startMs": 16090,
-          "endMs": 21200,
-          "en": "Two, we care enormously about the success of the internet.",
-          "zh": "第二，我们非常关心互联网的成功。"
+          "startMs": 14270,
+          "endMs": 17356,
+          "en": "And I must say, I kind of wish I looked more like 8K Laura.",
+          "zh": "我必须说，我有点希望自己看起来更像 8K 劳拉。"
         },
         {
-          "startMs": 21200,
-          "endMs": 28570,
-          "en": "And three, I can share with you some of how that underlying business model is changing and why it's important.",
-          "zh": "第三，我可以与您分享一些基本业务模式正在如何变化以及它为何如此重要。"
+          "startMs": 17356,
+          "endMs": 20485,
+          "en": "But that's not the point I'm trying to make here right now.",
+          "zh": "但这不是我现在要阐述的重点。"
         },
         {
-          "startMs": 28570,
-          "endMs": 38150,
-          "en": "Because as that business model changes, it's going to have a dramatic impact on what the internet is, but beyond that, on what content is created,",
-          "zh": "因为随着商业模式的变化，它将对互联网产生巨大的影响，但除此之外，还会对内容的创建产生巨大的影响，"
+          "startMs": 20485,
+          "endMs": 29452,
+          "en": "The point really is, is that graphic fidelity is one of the most visible revolutions in games, but there have been so many others.",
+          "zh": "真正的要点是，图形保真度是游戏中最明显的革命之一，但还有很多其他革命。"
         },
         {
-          "startMs": 38150,
-          "endMs": 42790,
-          "en": "on what journalists get compensated for, on how researchers are able to do their research.",
-          "zh": "关于记者获得什么报酬，关于研究人员如何能够进行研究。"
+          "startMs": 29452,
+          "endMs": 35666,
+          "en": "Games have become social connection hubs, and games are now synonymous with pop culture.",
+          "zh": "游戏已成为社交联系中心，游戏现在已成为流行文化的代名词。"
         },
         {
-          "startMs": 42790,
-          "endMs": 50530,
-          "en": "And so it's up to all of us as that business model of the internet changes, to make sure it changes for something we want",
-          "zh": "因此，随着互联网商业模式的变化，我们所有人都有责任确保它改变为我们想要的东西"
+          "startMs": 35666,
+          "endMs": 38002,
+          "en": "I mean, take \"Star Wars\" as an example.",
+          "zh": "我的意思是，以“星球大战”为例。"
         },
         {
-          "startMs": 50530,
-          "endMs": 53560,
-          "en": "and can learn from the mistakes that we had in the past.",
-          "zh": "并可以从我们过去的错误中吸取教训。"
+          "startMs": 38002,
+          "endMs": 43132,
+          "en": "They have completely evolved their narrative universe based on over 10 games.",
+          "zh": "他们基于 10 多款游戏彻底发展了自己的叙事宇宙。"
         },
         {
-          "startMs": 53560,
-          "endMs": 56900,
-          "en": "So to review the past, let's look at what that business model was.",
-          "zh": "因此，回顾过去，让我们看看这种商业模式是什么。"
+          "startMs": 43132,
+          "endMs": 47929,
+          "en": "TV adaptations like \"The Last of Us\" are winning Emmys for HBO.",
+          "zh": "HBO 的《最后生还者》等电视剧改编作品赢得了艾美奖。"
         },
         {
-          "startMs": 56900,
-          "endMs": 63280,
-          "en": "And we all know it basically, which was: the internet was built on we took an idea, and we put it online,",
-          "zh": "我们基本上都知道，那就是：互联网是建立在我们提出一个想法的基础上，然后我们把它放到网上，"
+          "startMs": 47929,
+          "endMs": 55311,
+          "en": "And our own awards show, The Game Awards, had over 120 million viewers last year.",
+          "zh": "我们自己的颁奖典礼“游戏大奖”去年拥有超过 1.2 亿观众。"
         },
         {
-          "startMs": 63280,
-          "endMs": 67210,
-          "en": "and then we drove traffic to that idea.",
-          "zh": "然后我们就为这个想法带来了流量。"
+          "startMs": 55311,
+          "endMs": 63444,
+          "en": "Now for some context, if you take the Grammys, the Oscars and the Emmys, times three,",
+          "zh": "现在，为了一些背景，如果你把格莱美奖、奥斯卡奖和艾美奖乘以三，"
         },
         {
-          "startMs": 67210,
-          "endMs": 73020,
-          "en": "And then from that traffic, we either sold things, subscriptions or ads.",
-          "zh": "然后，根据这些流量，我们要么出售商品、订阅或广告。"
+          "startMs": 63444,
+          "endMs": 66531,
+          "en": "it doesn't add up to how many viewers we have in the Game Awards.",
+          "zh": "它并没有算出我们在游戏奖中拥有的观众数量。"
+        },
+        {
+          "startMs": 66531,
+          "endMs": 67740,
+          "en": "That's incredible.",
+          "zh": "那真是难以置信。"
+        },
+        {
+          "startMs": 67740,
+          "endMs": 71160,
+          "en": "(Applause) Thank you, yes, good for gaming.",
+          "zh": "（鼓掌）谢谢，是的，对游戏很有好处。"
         }
       ],
       "expressions": [
         {
-          "id": "YCldrsmxi_s-15-expr-1",
-          "phrase": "either sold things subscriptions",
-          "meaningZh": "要么卖东西订阅",
-          "exampleEn": "And then from that traffic, we either sold things, subscriptions or ads.",
-          "exampleZh": "然后，根据这些流量，我们要么出售商品、订阅或广告。",
-          "tip": "把 “either sold things subscriptions” 放回原句里跟读，注意连读和重音。"
+          "id": "p7u1n54_yQc-10-expr-1",
+          "phrase": "completely evolved their narrative",
+          "meaningZh": "完全发展了他们的叙述",
+          "exampleEn": "They have completely evolved their narrative universe based on over 10 games.",
+          "exampleZh": "他们基于 10 多款游戏彻底发展了自己的叙事宇宙。",
+          "tip": "把 “completely evolved their narrative” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "YCldrsmxi_s-15-expr-2",
-          "phrase": "business model changes it's",
-          "meaningZh": "商业模式改变了",
-          "exampleEn": "Because as that business model changes, it's going to have a dramatic impact on what the internet is, but beyond that, on what content is created,",
-          "exampleZh": "因为随着商业模式的变化，它将对互联网产生巨大的影响，但除此之外，还会对内容的创建产生巨大的影响，",
-          "tip": "把 “business model changes it's” 放回原句里跟读，注意连读和重音。"
+          "id": "p7u1n54_yQc-10-expr-2",
+          "phrase": "Awards That's incredible Applause",
+          "meaningZh": "奖项 令人难以置信 掌声",
+          "exampleEn": "it doesn't add up to how many viewers we have in the Game Awards. That's incredible.",
+          "exampleZh": "它并没有算出我们在游戏奖中拥有的观众数量。 那真是难以置信。",
+          "tip": "把 “Awards That's incredible Applause” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "One, we've had this unique view into what is going on online."
+      "shadowingTarget": "But that's not the point I'm trying to make here right now."
     },
     {
-      "id": "yUzvXA5HmtE-9",
-      "topic": "culture",
-      "title": "The problem with streaming — and the case for physical media",
-      "titleZh": "流媒体的问题以及物理媒体的情况",
-      "youtubeId": "yUzvXA5HmtE",
-      "youtubeUrl": "https://www.youtube.com/watch?v=yUzvXA5HmtE",
-      "startSec": 9,
-      "endSec": 84,
-      "durationSec": 75,
-      "source": "TED",
-      "transcript": [
-        {
-          "startMs": 920,
-          "endMs": 10560,
-          "en": "A time when the governments of the Soviet Union restricted access to American music like jazz and rock ‘n’ roll so tightly that in many cases,",
-          "zh": "当时苏联政府严格限制人们接触爵士乐和摇滚乐等美国音乐，以至于在很多情况下，"
-        },
-        {
-          "startMs": 10560,
-          "endMs": 14480,
-          "en": "they wouldn't even let their citizens own or listen to this music.",
-          "zh": "他们甚至不让他们的公民拥有或聆听这种音乐。"
-        },
-        {
-          "startMs": 14480,
-          "endMs": 22610,
-          "en": "Now the young people of the Soviet Union wanted to hear this music so badly that they figured out they could actually bootleg American records",
-          "zh": "现在苏联的年轻人非常想听这种音乐，以至于他们发现他们实际上可以盗版美国唱片"
-        },
-        {
-          "startMs": 22610,
-          "endMs": 30120,
-          "en": "by cutting sound grooves into discarded X-ray plates, in many cases preserving the original image of the X-ray.",
-          "zh": "通过在废弃的 X 射线板上切割声音凹槽，在许多情况下保留了 X 射线的原始图像。"
-        },
-        {
-          "startMs": 30120,
-          "endMs": 36710,
-          "en": "Now these records, if you want to call them that, looked awesome.",
-          "zh": "现在这些唱片，如果你想这样称呼的话，看起来棒极了。"
-        },
-        {
-          "startMs": 36710,
-          "endMs": 37960,
-          "en": "They didn't sound so good.",
-          "zh": "他们听起来不太好。"
-        },
-        {
-          "startMs": 37960,
-          "endMs": 41880,
-          "en": "I don't think you're particularly surprised to hear that, but they look cool.",
-          "zh": "我认为你听到这个消息不会特别惊讶，但它们看起来很酷。"
-        },
-        {
-          "startMs": 41880,
-          "endMs": 43090,
-          "en": "And that's important.",
-          "zh": "这很重要。"
-        },
-        {
-          "startMs": 43090,
-          "endMs": 51890,
-          "en": "And even more importantly, it allowed these young Soviets to hear this music and to own it and to distribute it to the people around them.",
-          "zh": "更重要的是，它让这些年轻的苏联人能够听到这种音乐并拥有它并将其传播给周围的人。"
-        },
-        {
-          "startMs": 51890,
-          "endMs": 61980,
-          "en": "Now if you’ve heard about bone music before today, you probably heard of it as like a historical curiosity, or maybe even a symbol of defiance",
-          "zh": "现在，如果您在今天之前听说过骨音乐，您可能会认为它是一种历史好奇心，甚至可能是一种反抗的象征"
-        },
-        {
-          "startMs": 61980,
-          "endMs": 64690,
-          "en": "against the censorship of the Soviet Union.",
-          "zh": "反对苏联的审查制度。"
-        },
-        {
-          "startMs": 64690,
-          "endMs": 67780,
-          "en": "And the truth is, bone music is both of those things.",
-          "zh": "事实上，骨音乐就是这两件事。"
-        },
-        {
-          "startMs": 67780,
-          "endMs": 74830,
-          "en": "But in the age that we're living in right now, I think that the story of bone music gives us some things to think about",
-          "zh": "但在我们现在生活的时代，我认为骨音乐的故事给了我们一些思考"
-        }
-      ],
-      "expressions": [
-        {
-          "id": "yUzvXA5HmtE-9-expr-1",
-          "phrase": "think you're particularly surprised",
-          "meaningZh": "认为你特别惊讶",
-          "exampleEn": "I don't think you're particularly surprised to hear that, but they look cool.",
-          "exampleZh": "我认为你听到这个消息不会特别惊讶，但它们看起来很酷。",
-          "tip": "把 “think you're particularly surprised” 放回原句里跟读，注意连读和重音。"
-        },
-        {
-          "id": "yUzvXA5HmtE-9-expr-2",
-          "phrase": "actually bootleg American records",
-          "meaningZh": "实际上是盗版美国唱片",
-          "exampleEn": "Now the young people of the Soviet Union wanted to hear this music so badly that they figured out they could actually bootleg American records",
-          "exampleZh": "现在苏联的年轻人非常想听这种音乐，以至于他们发现他们实际上可以盗版美国唱片",
-          "tip": "把 “actually bootleg American records” 放回原句里跟读，注意连读和重音。"
-        }
-      ],
-      "shadowingTarget": "they wouldn't even let their citizens own or listen to this music."
-    },
-    {
-      "id": "81slns4Dte8-16",
-      "topic": "culture",
-      "title": "This movie changes every time you watch it",
-      "titleZh": "这部电影每次看都会有变化",
-      "youtubeId": "81slns4Dte8",
-      "youtubeUrl": "https://www.youtube.com/watch?v=81slns4Dte8",
-      "startSec": 16,
-      "endSec": 90,
-      "durationSec": 74,
-      "source": "TED",
-      "transcript": [
-        {
-          "startMs": 880,
-          "endMs": 11090,
-          "en": "Hi, I'm an independent filmmaker, and for the past 20 years, I've been making documentaries about design, art and music, but they're really about people.",
-          "zh": "大家好，我是一名独立电影制片人，在过去的 20 年里，我一直在制作有关设计、艺术和音乐的纪录片，但它们实际上是关于人的。"
-        },
-        {
-          "startMs": 11090,
-          "endMs": 15630,
-          "en": "And over the years, I started to question the limitations of documentary filmmaking.",
-          "zh": "多年来，我开始质疑纪录片制作的局限性。"
-        },
-        {
-          "startMs": 15630,
-          "endMs": 18100,
-          "en": "Because human beings are multidimensional.",
-          "zh": "因为人类是多维的。"
-        },
-        {
-          "startMs": 18100,
-          "endMs": 20930,
-          "en": "There's never just one story about any of us.",
-          "zh": "关于我们每个人的故事从来都不只有一个。"
-        },
-        {
-          "startMs": 20930,
-          "endMs": 24340,
-          "en": "The documentary film is, by its nature, reductive.",
-          "zh": "纪录片本质上是还原性的。"
-        },
-        {
-          "startMs": 24340,
-          "endMs": 30040,
-          "en": "Any documentary you've ever seen is just a tiny sliver of the actual story.",
-          "zh": "你看过的任何纪录片都只是真实故事的一小部分。"
-        },
-        {
-          "startMs": 30040,
-          "endMs": 33850,
-          "en": "But what if a film could tell more than one story?",
-          "zh": "但如果一部电影可以讲述多个故事呢？"
-        },
-        {
-          "startMs": 33850,
-          "endMs": 38220,
-          "en": "Or what if one film could tell thousands of stories about its subject?",
-          "zh": "或者，如果一部电影可以讲述有关其主题的数千个故事怎么办？"
-        },
-        {
-          "startMs": 38220,
-          "endMs": 45060,
-          "en": "How could we reenvision documentaries so that they were as multifaceted as human beings are?",
-          "zh": "我们如何才能重新构想纪录片，使其像人类一样具有多面性？"
-        },
-        {
-          "startMs": 45060,
-          "endMs": 47560,
-          "en": "Well that’s what my team and I have been working on.",
-          "zh": "嗯，这就是我和我的团队一直在努力的方向。"
-        },
-        {
-          "startMs": 47560,
-          "endMs": 51000,
-          "en": "And last year, we released a film called \"Eno.\"",
-          "zh": "去年，我们发行了一部名为“Eno”的电影。"
-        },
-        {
-          "startMs": 51000,
-          "endMs": 56570,
-          "en": "It's a documentary about the musician and artist Brian Eno that changes every time it's shown.",
-          "zh": "这是一部关于音乐家和艺术家布莱恩·伊诺的纪录片，每次放映都会发生变化。"
-        },
-        {
-          "startMs": 56570,
-          "endMs": 62540,
-          "en": "It's the world's first generative feature film, and there are billions of possible variations of it.",
-          "zh": "这是世界上第一部生成故事片，并且有数十亿种可能的变体。"
-        },
-        {
-          "startMs": 62540,
-          "endMs": 68310,
-          "en": "It's always a story about Brian Eno, it's just a different story every time you watch it.",
-          "zh": "这始终是关于布莱恩·伊诺的故事，只是每次观看时都会有不同的故事。"
-        },
-        {
-          "startMs": 68310,
-          "endMs": 73220,
-          "en": "So you probably have some questions, like \"How does the film change?\"",
-          "zh": "所以你可能有一些问题，比如“这部电影有什么变化？”"
-        }
-      ],
-      "expressions": [
-        {
-          "id": "81slns4Dte8-16-expr-1",
-          "phrase": "documentary filmmaking Because human",
-          "meaningZh": "纪录片制作 因为人类",
-          "exampleEn": "And over the years, I started to question the limitations of documentary filmmaking. Because human beings are multidimensional.",
-          "exampleZh": "多年来，我开始质疑纪录片制作的局限性。 因为人类是多维的。",
-          "tip": "把 “documentary filmmaking Because human” 放回原句里跟读，注意连读和重音。"
-        },
-        {
-          "id": "81slns4Dte8-16-expr-2",
-          "phrase": "multidimensional There's never just",
-          "meaningZh": "多维的 从来不只是",
-          "exampleEn": "Because human beings are multidimensional. There's never just one story about any of us.",
-          "exampleZh": "因为人类是多维的。 关于我们每个人的故事从来都不只有一个。",
-          "tip": "把 “multidimensional There's never just” 放回原句里跟读，注意连读和重音。"
-        }
-      ],
-      "shadowingTarget": "So you probably have some questions, like \"How does the film change?\""
-    },
-    {
-      "id": "BZflSdA4Q44-9",
-      "topic": "culture",
-      "title": "Wicked's costume designer on how to tell stories with clothes",
-      "titleZh": "《魔法坏女巫》的服装设计师讲述如何用衣服讲故事",
-      "youtubeId": "BZflSdA4Q44",
-      "youtubeUrl": "https://www.youtube.com/watch?v=BZflSdA4Q44",
+      "id": "9mfir8F2lpE-9",
+      "topic": "games",
+      "title": "The board game getting kids excited about school",
+      "titleZh": "让孩子们对上学感到兴奋的棋盘游戏",
+      "youtubeId": "9mfir8F2lpE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9mfir8F2lpE",
       "startSec": 9,
       "endSec": 80,
       "durationSec": 71,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 570,
-          "endMs": 3480,
-          "en": "Or is it what they wear?",
-          "zh": "或者说这就是他们穿的衣服？"
+          "startMs": 5,
+          "endMs": 2507,
+          "en": "As a result, my family was forced to flee.",
+          "zh": "结果，我的家人被迫逃离。"
         },
         {
-          "startMs": 3480,
-          "endMs": 5980,
-          "en": "How do we make those judgments?",
-          "zh": "我们如何做出这些判断？"
+          "startMs": 2507,
+          "endMs": 10682,
+          "en": "And as luck would have it, we found safety in Kyangwali refugee camp, located in western Uganda, where I grew up from and have learned to call home",
+          "zh": "幸运的是，我们在位于乌干达西部的 Kyangwali 难民营找到了安全的地方，我就是在那里长大的，并学会了打电话给家"
         },
         {
-          "startMs": 5980,
-          "endMs": 8480,
-          "en": "What clues do we rely on?",
-          "zh": "我们依靠什么线索？"
+          "startMs": 10682,
+          "endMs": 12601,
+          "en": "for the past 24 years.",
+          "zh": "过去24年。"
         },
         {
-          "startMs": 8480,
-          "endMs": 13490,
-          "en": "What assumptions do we carry, sometimes without even realizing it?",
-          "zh": "我们有哪些假设，有时甚至没有意识到？"
+          "startMs": 12601,
+          "endMs": 19191,
+          "en": "Every morning, my two parents would wake up at 5am and leave for the fields where they went to cultivate our small garden,",
+          "zh": "每天早上，我的两个父母都会在凌晨 5 点起床，前往他们去耕种我们的小花园的田地，"
         },
         {
-          "startMs": 13490,
-          "endMs": 20730,
-          "en": "As a costume designer, it's my job to use those assumptions, for better or for worse.",
-          "zh": "作为一名服装设计师，我的工作就是使用这些假设，无论好坏。"
+          "startMs": 19191,
+          "endMs": 22110,
+          "en": "to plant maize and beans to feed the family.",
+          "zh": "种植玉米和豆类来养活一家人。"
         },
         {
-          "startMs": 20730,
-          "endMs": 29530,
-          "en": "People often assume my job is all fabric and sequins, dresses, buttons, maybe a good hat.",
-          "zh": "人们常常认为我的工作就是布料、亮片、连衣裙、纽扣，也许还有一顶好帽子。"
+          "startMs": 22110,
+          "endMs": 26573,
+          "en": "And every evening when they came back home, they would end the night in the same way.",
+          "zh": "每天晚上，当他们回到家时，他们都会以同样的方式结束这一夜。"
         },
         {
-          "startMs": 29530,
-          "endMs": 33970,
-          "en": "In truth, my job is about perception.",
-          "zh": "事实上，我的工作就是关于感知。"
+          "startMs": 26573,
+          "endMs": 30077,
+          "en": "Usually, they would gather me and my siblings and would give us a pep talk",
+          "zh": "通常，他们会聚集我和我的兄弟姐妹，给我们进行鼓舞士气的演讲"
         },
         {
-          "startMs": 33970,
-          "endMs": 41080,
-          "en": "I am a storyteller, and my medium, my language, is clothing.",
-          "zh": "我是一个讲故事的人，我的媒介、我的语言就是服装。"
+          "startMs": 30077,
+          "endMs": 34081,
+          "en": "on how much they desired for us to go to school and be educated.",
+          "zh": "他们多么希望我们上学并接受教育。"
         },
         {
-          "startMs": 41080,
-          "endMs": 43850,
-          "en": "Through silhouette, color and texture.",
-          "zh": "通过轮廓、颜色和纹理。"
+          "startMs": 34081,
+          "endMs": 37000,
+          "en": "Surprisingly, none of my parents actually had gone to school.",
+          "zh": "令人惊讶的是，我的父母实际上都没有上过学。"
         },
         {
-          "startMs": 43850,
-          "endMs": 47890,
-          "en": "I shape how you see someone before they speak a word.",
-          "zh": "在某人开口说话之前，我就塑造了你对他们的看法。"
+          "startMs": 37000,
+          "endMs": 41671,
+          "en": "But to them, education meant securing a well-paying job at some point in the future.",
+          "zh": "但对他们来说，教育意味着在未来某个时候找到一份高薪工作。"
         },
         {
-          "startMs": 47890,
-          "endMs": 54130,
-          "en": "I decide whether you lean forward with curiosity or pull back with suspicion.",
-          "zh": "我决定你是好奇地向前倾，还是怀疑地后退。"
+          "startMs": 41671,
+          "endMs": 44800,
+          "en": "And with this, we [could] afford the three meals a day.",
+          "zh": "有了这个，我们就可以负担一日三餐了。"
         },
         {
-          "startMs": 54130,
-          "endMs": 61700,
-          "en": "When I put a character in a shade of scarlet, or wrap them in velvet, or cut them up in sharp black lines,",
-          "zh": "当我把一个角色涂成猩红色，或者用天鹅绒包裹它们，或者用尖锐的黑色线条把它们剪下来时，"
+          "startMs": 44800,
+          "endMs": 52349,
+          "en": "We perhaps could build a nice-looking house for our family or even decide to take our family from the refugee camp to the city.",
+          "zh": "我们也许可以为我们的家人建造一栋漂亮的房子，甚至决定将我们的家人从难民营带到城市。"
         },
         {
-          "startMs": 61700,
-          "endMs": 68770,
-          "en": "I'm asking you to feel something about them, instantly, silently.",
-          "zh": "我要求你立刻、默默地对他们有一些感觉。"
+          "startMs": 52349,
+          "endMs": 58772,
+          "en": "And so when I started going to school, I took this [to] heart and I took school seriously.",
+          "zh": "因此，当我开始上学时，我牢记这一点并认真对待学校。"
         },
         {
-          "startMs": 68770,
-          "endMs": 70910,
-          "en": "That's what fascinates me.",
-          "zh": "这就是让我着迷的地方。"
+          "startMs": 58772,
+          "endMs": 64444,
+          "en": "Even though I was just a little kid, I managed to wake myself out of bed, take all three goats to graze",
+          "zh": "尽管我只是个小孩子，我还是设法把自己从床上叫醒，带着三只山羊去吃草"
+        },
+        {
+          "startMs": 64444,
+          "endMs": 68406,
+          "en": "and be back on time to dress up and go to school.",
+          "zh": "并准时回来穿好衣服去上学。"
+        },
+        {
+          "startMs": 68406,
+          "endMs": 70951,
+          "en": "Classes in the refugee camp can be overcrowded.",
+          "zh": "难民营里的班级可能人满为患。"
         }
       ],
       "expressions": [
         {
-          "id": "BZflSdA4Q44-9-expr-1",
-          "phrase": "clothing Through silhouette color",
-          "meaningZh": "服装通过轮廓颜色",
-          "exampleEn": "I am a storyteller, and my medium, my language, is clothing. Through silhouette, color and texture.",
-          "exampleZh": "我是一个讲故事的人，我的媒介、我的语言就是服装。 通过轮廓、颜色和纹理。",
-          "tip": "把 “clothing Through silhouette color” 放回原句里跟读，注意连读和重音。"
+          "id": "9mfir8F2lpE-9-expr-1",
+          "phrase": "Kyangwali refugee camp located",
+          "meaningZh": "Kyangwali 难民营位于",
+          "exampleEn": "And as luck would have it, we found safety in Kyangwali refugee camp, located in western Uganda, where I grew up from and have learned to call home",
+          "exampleZh": "幸运的是，我们在位于乌干达西部的 Kyangwali 难民营找到了安全的地方，我就是在那里长大的，并学会了打电话给家",
+          "tip": "把 “Kyangwali refugee camp located” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "BZflSdA4Q44-9-expr-2",
-          "phrase": "sometimes without even realizing",
-          "meaningZh": "有时甚至没有意识到",
-          "exampleEn": "What assumptions do we carry, sometimes without even realizing it?",
-          "exampleZh": "我们有哪些假设，有时甚至没有意识到？",
-          "tip": "把 “sometimes without even realizing” 放回原句里跟读，注意连读和重音。"
+          "id": "9mfir8F2lpE-9-expr-2",
+          "phrase": "them education meant securing",
+          "meaningZh": "他们的教育意味着确保",
+          "exampleEn": "But to them, education meant securing a well-paying job at some point in the future.",
+          "exampleZh": "但对他们来说，教育意味着在未来某个时候找到一份高薪工作。",
+          "tip": "把 “them education meant securing” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "I am a storyteller, and my medium, my language, is clothing."
+      "shadowingTarget": "and be back on time to dress up and go to school."
     },
     {
-      "id": "YQRt9TfpetM-9",
+      "id": "DVO0KOHA614-8",
       "topic": "games",
-      "title": "How video games can power up your parenting",
-      "titleZh": "视频游戏如何增强您的育儿能力",
-      "youtubeId": "YQRt9TfpetM",
-      "youtubeUrl": "https://www.youtube.com/watch?v=YQRt9TfpetM",
-      "startSec": 9,
-      "endSec": 83,
+      "title": "Esports, virtual Formula 1 and the new era of play",
+      "titleZh": "电子竞技、虚拟一级方程式赛车和新的比赛时代",
+      "youtubeId": "DVO0KOHA614",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DVO0KOHA614",
+      "startSec": 8,
+      "endSec": 82,
       "durationSec": 74,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 760,
-          "endMs": 6050,
-          "en": "I just want to know, has the experience been for you the same as it's been for me?",
-          "zh": "我只是想知道，你的经历和我的经历一样吗？"
+          "startMs": 4,
+          "endMs": 7303,
+          "en": "He rushed into my room and in there my father had left his IBM ThinkPad and a note.",
+          "zh": "他冲进我的房间，我父亲把他的 IBM ThinkPad 和一张纸条留在了里面。"
         },
         {
-          "startMs": 6050,
-          "endMs": 16270,
-          "en": "And by that I mean very connective, the communication is always very clear, there's never any conflict, definitely no sneakiness.",
-          "zh": "我的意思是非常有联系，沟通总是非常清晰，从来没有任何冲突，绝对没有偷偷摸摸。"
+          "startMs": 7303,
+          "endMs": 13517,
+          "en": "\"This is so you don't wake up your mother and me early.",
+          "zh": "“这样你就不会太早吵醒我和你妈妈了。"
         },
         {
-          "startMs": 17810,
-          "endMs": 19360,
-          "en": "OK, great, good good, good.",
-          "zh": "好的，太好了，很好很好，很好。"
+          "startMs": 13517,
+          "endMs": 14727,
+          "en": "Merry Christmas.\"",
+          "zh": "圣诞快乐。”"
         },
         {
-          "startMs": 19360,
-          "endMs": 22070,
-          "en": "I'm glad we can start all on the same page.",
-          "zh": "我很高兴我们可以在同一页面上开始一切。"
+          "startMs": 14727,
+          "endMs": 16896,
+          "en": "Next to it was a present.",
+          "zh": "旁边放着一份礼物。"
         },
         {
-          "startMs": 22070,
-          "endMs": 23320,
-          "en": "But it's wild, isn't it?",
-          "zh": "但它很狂野，不是吗？"
+          "startMs": 16896,
+          "endMs": 20691,
+          "en": "It was a video game, a football game, FIFA '96.",
+          "zh": "这是一款电子游戏，一款足球游戏，《FIFA '96》。"
         },
         {
-          "startMs": 23320,
-          "endMs": 26110,
-          "en": "How quickly our children are growing.",
-          "zh": "我们的孩子长得多快啊。"
+          "startMs": 20691,
+          "endMs": 27490,
+          "en": "We tore it open, put it into that laptop and we huddled around and played the match to end all matches.",
+          "zh": "我们把它撕开，放入笔记本电脑中，然后我们挤在一起，进行比赛以结束所有比赛。"
         },
         {
-          "startMs": 26110,
-          "endMs": 34080,
-          "en": "I began thinking a little while ago, how do I find a way to stay connected with my children when they're in this stage?",
-          "zh": "不久前我开始思考，当孩子处于这个阶段时，我该如何找到与他们保持联系的方法？"
+          "startMs": 27490,
+          "endMs": 34371,
+          "en": "We played so many more matches after that, but neither of us became professional footballers.",
+          "zh": "之后我们又踢了很多比赛，但我们都没有成为职业足球运动员。"
         },
         {
-          "startMs": 34080,
-          "endMs": 40500,
-          "en": "When they were little, they would climb up onto my lap and ask me to sing them lullabies and read them stories.",
-          "zh": "当他们还小的时候，他们会爬到我的腿上，让我给他们唱摇篮曲，给他们读故事。"
+          "startMs": 35831,
+          "endMs": 36999,
+          "en": "He's a lawyer.",
+          "zh": "他是一名律师。"
         },
         {
-          "startMs": 40500,
-          "endMs": 45260,
-          "en": "And now I feel the time that we have together just slipping through my fingers.",
-          "zh": "现在我感觉我们在一起的时光正在从我的指缝中溜走。"
+          "startMs": 36999,
+          "endMs": 44465,
+          "en": "Me, I work with data to go and help organizations get that competitive edge and win.",
+          "zh": "而我，则利用数据来帮助组织获得竞争优势并取得胜利。"
         },
         {
-          "startMs": 45260,
-          "endMs": 54310,
-          "en": "My kids are digital native youth, and that means the entire time they've been around so have video games and smartphones",
-          "zh": "我的孩子是数字原生青少年，这意味着他们一直都在玩电子游戏和智能手机"
+          "startMs": 44465,
+          "endMs": 49095,
+          "en": "Back in '95, that game was just a video game.",
+          "zh": "早在 95 年，那款游戏还只是一款电子游戏。"
         },
         {
-          "startMs": 54310,
-          "endMs": 57560,
-          "en": "and the internet and all of the technology.",
-          "zh": "以及互联网和所有技术。"
+          "startMs": 49095,
+          "endMs": 50679,
+          "en": "Nothing more.",
+          "zh": "而已。"
         },
         {
-          "startMs": 57560,
-          "endMs": 67910,
-          "en": "So I've been watching my kids play video games for a while now, but I had no interest myself until I had this genius idea.",
-          "zh": "我已经看我的孩子们玩电子游戏有一段时间了，但我自己并没有兴趣，直到我有了这个天才的想法。"
+          "startMs": 50679,
+          "endMs": 56977,
+          "en": "Little did we know that in the years to come you’d be able to compete in massive online competitions.",
+          "zh": "我们几乎不知道，在未来的几年里，您将能够参加大规模的在线比赛。"
         },
         {
-          "startMs": 67910,
-          "endMs": 73790,
-          "en": "I wondered, what if instead of trying to pull my kids into my world with me,",
-          "zh": "我想知道，如果不是试图把我的孩子带入我的世界，"
+          "startMs": 56977,
+          "endMs": 65778,
+          "en": "More importantly, you’d be able to go and connect with people around the world that you've never met before and have a shared experience.",
+          "zh": "更重要的是，您将能够与世界各地以前从未见过的人建立联系并拥有共同的经历。"
+        },
+        {
+          "startMs": 65778,
+          "endMs": 68739,
+          "en": "And that's exactly what is happening.",
+          "zh": "这正是正在发生的事情。"
+        },
+        {
+          "startMs": 68739,
+          "endMs": 73285,
+          "en": "The lines between the physical and the digital world are blurring.",
+          "zh": "物理世界和数字世界之间的界限正在变得模糊。"
         }
       ],
       "expressions": [
         {
-          "id": "YQRt9TfpetM-9-expr-1",
-          "phrase": "together just slipping through",
-          "meaningZh": "一起只是滑过",
-          "exampleEn": "And now I feel the time that we have together just slipping through my fingers.",
-          "exampleZh": "现在我感觉我们在一起的时光正在从我的指缝中溜走。",
-          "tip": "把 “together just slipping through” 放回原句里跟读，注意连读和重音。"
+          "id": "DVO0KOHA614-8-expr-1",
+          "phrase": "became professional footballers He's",
+          "meaningZh": "成为职业足球运动员 他",
+          "exampleEn": "We played so many more matches after that, but neither of us became professional footballers. He's a lawyer.",
+          "exampleZh": "之后我们又踢了很多比赛，但我们都没有成为职业足球运动员。 他是一名律师。",
+          "tip": "把 “became professional footballers He's” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "YQRt9TfpetM-9-expr-2",
-          "phrase": "always very clear there's",
-          "meaningZh": "总是很清楚有",
-          "exampleEn": "And by that I mean very connective, the communication is always very clear, there's never any conflict, definitely no sneakiness.",
-          "exampleZh": "我的意思是非常有联系，沟通总是非常清晰，从来没有任何冲突，绝对没有偷偷摸摸。",
-          "tip": "把 “always very clear there's” 放回原句里跟读，注意连读和重音。"
+          "id": "DVO0KOHA614-8-expr-2",
+          "phrase": "online competitions More importantly",
+          "meaningZh": "线上比赛更重要",
+          "exampleEn": "Little did we know that in the years to come you’d be able to compete in massive online competitions. More importantly, you’d be able to go and connect with people around the world that you've never met before and have a shared experience.",
+          "exampleZh": "我们几乎不知道，在未来的几年里，您将能够参加大规模的在线比赛。 更重要的是，您将能够与世界各地以前从未见过的人建立联系并拥有共同的经历。",
+          "tip": "把 “online competitions More importantly” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "I'm glad we can start all on the same page."
+      "shadowingTarget": "\"This is so you don't wake up your mother and me early."
     },
     {
-      "id": "CkFnqGHZ5tA-10",
-      "topic": "games",
-      "title": "How video games can level up the way you learn",
-      "titleZh": "视频游戏如何提升你的学习方式",
-      "youtubeId": "CkFnqGHZ5tA",
-      "youtubeUrl": "https://www.youtube.com/watch?v=CkFnqGHZ5tA",
-      "startSec": 10,
-      "endSec": 83,
+      "id": "ejRUjfyCYrA-9",
+      "topic": "daily",
+      "title": "Meet the chemists saving endangered animals",
+      "titleZh": "认识拯救濒危动物的化学家",
+      "youtubeId": "ejRUjfyCYrA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ejRUjfyCYrA",
+      "startSec": 9,
+      "endSec": 82,
       "durationSec": 73,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 920,
-          "endMs": 2760,
-          "en": "as part of a three-hour lecture.",
-          "zh": "作为三小时讲座的一部分。"
+          "startMs": 740,
+          "endMs": 9282,
+          "en": "Here we are, living in the greatest era of medicine in human history, but we're also living through a biodiversity crisis.",
+          "zh": "我们生活在人类历史上最伟大的医学时代，但我们也面临着生物多样性危机。"
         },
         {
-          "startMs": 3930,
-          "endMs": 5930,
-          "en": "Oh, you all know what I'm talking about?",
-          "zh": "哦，你们都知道我在说什么吗？"
+          "startMs": 9282,
+          "endMs": 16589,
+          "en": "I'm here today to talk about a new field called conservation chemistry, where we imagine we could make medicines so fast",
+          "zh": "我今天在这里谈论一个叫做保护化学的新领域，我们想象我们可以如此快速地制造药物"
         },
         {
-          "startMs": 5930,
-          "endMs": 12480,
-          "en": "(Laughter) I ended up doing alright in the class by catering to my own learning style.",
-          "zh": "（笑声）通过适应我自己的学习风格，我最终在课堂上表现得很好。"
+          "startMs": 16589,
+          "endMs": 20493,
+          "en": "as to prevent the extinction of endangered species.",
+          "zh": "以防止濒临灭绝的物种灭绝。"
         },
         {
-          "startMs": 12480,
-          "endMs": 20530,
-          "en": "After a little bit of experimentation, I found that playing a video game during this lecture, a game like Tetris, or in this particular case,",
-          "zh": "经过一些实验，我发现在本次讲座中玩电子游戏，比如俄罗斯方块，或者在这个特殊情况下，"
+          "startMs": 20493,
+          "endMs": 22929,
+          "en": "Well I am a chemist.",
+          "zh": "嗯，我是一名化学家。"
         },
         {
-          "startMs": 20530,
-          "endMs": 28200,
-          "en": "\"Zelda: The Minish Cap,\" helped me pay attention because the primary way I engage with information is by listening.",
-          "zh": "《塞尔达传说：迷你帽》帮助我集中注意力，因为我接触信息的主要方式是倾听。"
+          "startMs": 22929,
+          "endMs": 26198,
+          "en": "When I got to organic chemistry in college, I was like, “That’s it.",
+          "zh": "当我在大学学习有机化学时，我想，“就是这样。"
         },
         {
-          "startMs": 28200,
-          "endMs": 33000,
-          "en": "And this meant that the teacher's voice with matching text were a distraction for me.",
-          "zh": "这意味着老师的声音和匹配的文字会分散我的注意力。"
+          "startMs": 26198,
+          "endMs": 34974,
+          "en": "I just want to draw these hexagons for the rest of my life.” (Laughter) And since then, I've enjoyed a career in Big Pharma, biotech and academia,",
+          "zh": "我只想用我的余生来画这些六边形。” （笑声）从那时起，我在大型制药公司、生物技术和学术界享受了职业生涯，"
         },
         {
-          "startMs": 33000,
-          "endMs": 37790,
-          "en": "Anyway, I was at the back listening and participating, mind you.",
-          "zh": "不管怎样，请注意，我在后面倾听和参与。"
+          "startMs": 34974,
+          "endMs": 38911,
+          "en": "worked in Alzheimer's, infectious diseases, heart failure and cancer.",
+          "zh": "致力于治疗阿尔茨海默氏症、传染病、心力衰竭和癌症。"
         },
         {
-          "startMs": 37790,
-          "endMs": 42380,
-          "en": "But one day, this teacher decided to call me out.",
-          "zh": "但有一天，这位老师决定叫我出去。"
+          "startMs": 38911,
+          "endMs": 47019,
+          "en": "I've seen a transformation of the speed with which we invent medicines, spurred on first by genomics, then by robotics, today by artificial intelligence.",
+          "zh": "我看到了我们发明药物的速度发生了转变，首先是基因组学，然后是机器人技术，今天是人工智能。"
         },
         {
-          "startMs": 42380,
-          "endMs": 44930,
-          "en": "He stopped the class and said, \"Excuse me.",
-          "zh": "他停下了课，说道：“对不起。"
+          "startMs": 47019,
+          "endMs": 53025,
+          "en": "We live in a golden era of medicine.",
+          "zh": "我们生活在医学的黄金时代。"
         },
         {
-          "startMs": 44930,
-          "endMs": 47720,
-          "en": "Are you playing video games in my class?\"",
-          "zh": "你在我的课上玩电子游戏吗？”"
+          "startMs": 53025,
+          "endMs": 62735,
+          "en": "So when I learned that cancer is the primary reason sea turtles get stranded on the beach in America today, I was shocked.",
+          "zh": "因此，当我得知癌症是今天海龟搁浅在美国海滩上的主要原因时，我感到震惊。"
         },
         {
-          "startMs": 47720,
-          "endMs": 54270,
-          "en": "And then I said, \"I am, sir, but this is the way that I learn.\"",
-          "zh": "然后我说：“我是，先生，但这就是我学习的方式。”"
+          "startMs": 62735,
+          "endMs": 67673,
+          "en": "Two years ago I met Bellatrix, a sea turtle just riddled in tumors.",
+          "zh": "两年前，我遇到了贝​​拉特里克斯，一只刚刚长满肿瘤的海龟。"
         },
         {
-          "startMs": 54270,
-          "endMs": 58520,
-          "en": "And then he said, \"There's no way that you're learning anything.\"",
-          "zh": "然后他说：“你根本学不到任何东西。”"
-        },
-        {
-          "startMs": 58520,
-          "endMs": 63900,
-          "en": "And then I said, \"Sir, I'm not interrupting.",
-          "zh": "然后我说：“先生，我不会打扰你。"
-        },
-        {
-          "startMs": 63900,
-          "endMs": 73000,
-          "en": "I am learning, and I’m even participating.” And then he said, \"No, I don't want you playing video games in my class.\"",
-          "zh": "我正在学习，我什至正在参与。”然后他说：“不，我不想让你在我的课堂上玩电子游戏。”"
+          "startMs": 67673,
+          "endMs": 72244,
+          "en": "For a creature in this condition, there are really few options other than surgery.",
+          "zh": "对于这种情况的生物来说，除了手术之外，真的没有什么选择。"
         }
       ],
       "expressions": [
         {
-          "id": "CkFnqGHZ5tA-10-expr-1",
-          "phrase": "teacher's voice with matching",
-          "meaningZh": "老师的声音匹配",
-          "exampleEn": "And this meant that the teacher's voice with matching text were a distraction for me.",
-          "exampleZh": "这意味着老师的声音和匹配的文字会分散我的注意力。",
-          "tip": "把 “teacher's voice with matching” 放回原句里跟读，注意连读和重音。"
+          "id": "ejRUjfyCYrA-9-expr-1",
+          "phrase": "Alzheimer's infectious diseases heart",
+          "meaningZh": "阿尔茨海默氏症 传染病 心脏",
+          "exampleEn": "worked in Alzheimer's, infectious diseases, heart failure and cancer.",
+          "exampleZh": "致力于治疗阿尔茨海默氏症、传染病、心力衰竭和癌症。",
+          "tip": "把 “Alzheimer's infectious diseases heart” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "CkFnqGHZ5tA-10-expr-2",
-          "phrase": "game during this lecture",
-          "meaningZh": "本次讲座中的游戏",
-          "exampleEn": "After a little bit of experimentation, I found that playing a video game during this lecture, a game like Tetris, or in this particular case,",
-          "exampleZh": "经过一些实验，我发现在本次讲座中玩电子游戏，比如俄罗斯方块，或者在这个特殊情况下，",
-          "tip": "把 “game during this lecture” 放回原句里跟读，注意连读和重音。"
+          "id": "ejRUjfyCYrA-9-expr-2",
+          "phrase": "field called conservation chemistry",
+          "meaningZh": "称为守恒化学的领域",
+          "exampleEn": "I'm here today to talk about a new field called conservation chemistry, where we imagine we could make medicines so fast",
+          "exampleZh": "我今天在这里谈论一个叫做保护化学的新领域，我们想象我们可以如此快速地制造药物",
+          "tip": "把 “field called conservation chemistry” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "Anyway, I was at the back listening and participating, mind you."
+      "shadowingTarget": "When I got to organic chemistry in college, I was like, “That’s it."
     },
     {
-      "id": "XdqV66m7Los-10",
-      "topic": "games",
-      "title": "The real-world influence of video gamecults",
-      "titleZh": "电子游戏狂热对现实世界的影响",
-      "youtubeId": "XdqV66m7Los",
-      "youtubeUrl": "https://www.youtube.com/watch?v=XdqV66m7Los",
-      "startSec": 10,
-      "endSec": 87,
-      "durationSec": 77,
+      "id": "K3XG7ndEq74-11",
+      "topic": "daily",
+      "title": "Can the sun power your entire life?",
+      "titleZh": "太阳能为你的一生提供能量吗？",
+      "youtubeId": "K3XG7ndEq74",
+      "youtubeUrl": "https://www.youtube.com/watch?v=K3XG7ndEq74",
+      "startSec": 11,
+      "endSec": 82,
+      "durationSec": 71,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 420,
-          "endMs": 6010,
-          "en": "Do you think the government is actually run by a secret cabal of demon-worshiping perverts?",
-          "zh": "你认为政府实际上是由一群崇拜恶魔的变态者秘密集团管理的吗？"
+          "startMs": 674,
+          "endMs": 3135,
+          "en": "Masai: Yeah, it could also hurt my hands a lot.",
+          "zh": "马西：是的，它也会伤害我的手。"
         },
         {
-          "startMs": 6010,
-          "endMs": 7930,
-          "en": "About 50 million people do.",
-          "zh": "大约有 5000 万人这样做。"
+          "startMs": 3135,
+          "endMs": 7806,
+          "en": "[TED Actually Possible! Our Solar Future] Kira: What’s your name?",
+          "zh": "[TED实际上有可能！我们的太阳能未来] Kira：你叫什么名字？"
         },
         {
-          "startMs": 7930,
-          "endMs": 11310,
-          "en": "(Laughter) These numbers sound crazy to you?",
-          "zh": "（笑声）这些数字对你来说听起来很疯狂吗？"
+          "startMs": 7806,
+          "endMs": 9349,
+          "en": "Bill. How old are you guys?",
+          "zh": "账单。你们几岁了？"
         },
         {
-          "startMs": 11310,
-          "endMs": 15940,
-          "en": "It's because they are, but they're also a sign of things to come.",
-          "zh": "因为它们确实如此，但它们也是未来事物的征兆。"
+          "startMs": 13103,
+          "endMs": 14313,
+          "en": "Kira: They're both five.",
+          "zh": "Kira：他们都是五岁。"
         },
         {
-          "startMs": 15940,
-          "endMs": 19230,
-          "en": "The world feels like a pretty insane place right now.",
-          "zh": "现在的世界感觉就像一个非常疯狂的地方。"
+          "startMs": 15522,
+          "endMs": 16690,
+          "en": "Kai: What do you do?",
+          "zh": "凯：你做什么？"
         },
         {
-          "startMs": 19230,
-          "endMs": 26660,
-          "en": "And if you spend any time on the internet at all, you can probably tell that people think it's going to get a lot worse.",
-          "zh": "如果你花时间上网，你可能会发现人们认为情况会变得更糟。"
+          "startMs": 16690,
+          "endMs": 18650,
+          "en": "I write books like that one there.",
+          "zh": "我在那里写那样的书。"
         },
         {
-          "startMs": 26660,
-          "endMs": 34370,
-          "en": "Now, that may be the case, but this feeling is why I believe that we're going to see a rise in social unrest in the coming decades,",
-          "zh": "现在，情况可能是这样，但这种感觉就是为什么我相信我们将在未来几十年看到社会动荡加剧，"
+          "startMs": 18650,
+          "endMs": 23322,
+          "en": "And I spend a lot of time working to get more solar panels out.",
+          "zh": "我花了很多时间努力取出更多的太阳能电池板。"
         },
         {
-          "startMs": 34370,
-          "endMs": 38250,
-          "en": "and that is going to come from a surprising place.",
-          "zh": "这将来自一个令人惊讶的地方。"
+          "startMs": 23322,
+          "endMs": 25324,
+          "en": "I’m Bill McKibben.",
+          "zh": "我是比尔·麦基本。"
         },
         {
-          "startMs": 40670,
-          "endMs": 44880,
-          "en": "Now before you think, \"Is this going to be another talk linking video game to violence?\"",
-          "zh": "现在，在您思考“这是否会成为另一场将电子游戏与暴力联系起来的谈话之前？”"
+          "startMs": 25324,
+          "endMs": 34291,
+          "en": "I’m an author and environmentalist, and I've come to think that power from the sun could take a big bite out of the climate crisis",
+          "zh": "我是一名作家和环保主义者，我开始认为来自太阳的能量可以在很大程度上缓解气候危机"
         },
         {
-          "startMs": 44880,
-          "endMs": 50140,
-          "en": "Sorry to disappoint you, that’s been proven conclusively wrong, and that is really old thinking.",
-          "zh": "很抱歉让您失望了，这已被证明是完全错误的，而且这确实是一种古老的想法。"
+          "startMs": 34291,
+          "endMs": 39338,
+          "en": "and out of the oligarchs and warlords who run our planet at the moment too.",
+          "zh": "以及目前统治我们星球的寡头和军阀。"
         },
         {
-          "startMs": 50140,
-          "endMs": 56560,
-          "en": "But what I am going to argue is that video games are going to become the platform through which tomorrow's social battles will be fought",
-          "zh": "但我要说的是，电子游戏将成为明天社交斗争的平台"
+          "startMs": 39338,
+          "endMs": 45427,
+          "en": "The sun might make a slightly cooler, somewhat safer world actually possible.",
+          "zh": "太阳可能会让一个稍微凉爽、更安全的世界实际上成为可能。"
         },
         {
-          "startMs": 56560,
-          "endMs": 64530,
-          "en": "and the source of recruitment for some of the strangest and possibly most impactful social movements of the future.",
-          "zh": "以及未来一些最奇怪、可能最具影响力的社会运动的招募来源。"
+          "startMs": 45427,
+          "endMs": 50307,
+          "en": "[What if the sun powered everything?] Masai: Is the sun powerful?",
+          "zh": "[如果太阳为一切提供动力怎么办？] 马赛：太阳强大吗？"
         },
         {
-          "startMs": 64530,
-          "endMs": 67700,
-          "en": "I like to call these video gamecults.",
-          "zh": "我喜欢称这些为电子游戏狂热分子。"
+          "startMs": 50307,
+          "endMs": 51975,
+          "en": "The sun is powerful.",
+          "zh": "太阳的力量很强大。"
         },
         {
-          "startMs": 67700,
-          "endMs": 76120,
-          "en": "Sounds kind of scary, I admit, but I hope to show how they might also be used as a tool to cause some serious hope.",
-          "zh": "我承认，听起来有点可怕，但我希望展示它们如何也可以被用作一种工具，带来一些严肃的希望。"
+          "startMs": 51975,
+          "endMs": 54436,
+          "en": "Do you have any idea how far away it is from us?",
+          "zh": "你知道它离我们有多远吗？"
+        },
+        {
+          "startMs": 54436,
+          "endMs": 55646,
+          "en": "Masai: I don't know.",
+          "zh": "马赛：我不知道。"
+        },
+        {
+          "startMs": 55646,
+          "endMs": 59483,
+          "en": "Ninety-three million miles away.",
+          "zh": "九千三百万英里之外。"
+        },
+        {
+          "startMs": 59483,
+          "endMs": 62444,
+          "en": "And yet, it can warm you up.",
+          "zh": "然而，它可以让你温暖起来。"
+        },
+        {
+          "startMs": 62444,
+          "endMs": 67908,
+          "en": "Do you ever notice when the sun comes out from behind a cloud and it gets warmer all of a sudden?",
+          "zh": "你有没有注意到，当太阳从云层后面出来时，天气突然变得温暖起来？"
+        },
+        {
+          "startMs": 69368,
+          "endMs": 70869,
+          "en": "Sometime you might.",
+          "zh": "有时你可能会。"
         }
       ],
       "expressions": [
         {
-          "id": "XdqV66m7Los-10-expr-1",
-          "phrase": "worshiping perverts About million",
-          "meaningZh": "崇拜变态 约百万",
-          "exampleEn": "Do you think the government is actually run by a secret cabal of demon-worshiping perverts? About 50 million people do.",
-          "exampleZh": "你认为政府实际上是由一群崇拜恶魔的变态者秘密集团管理的吗？ 大约有 5000 万人这样做。",
-          "tip": "把 “worshiping perverts About million” 放回原句里跟读，注意连读和重音。"
+          "id": "K3XG7ndEq74-11-expr-1",
+          "phrase": "somewhat safer world actually",
+          "meaningZh": "实际上世界更安全",
+          "exampleEn": "The sun might make a slightly cooler, somewhat safer world actually possible.",
+          "exampleZh": "太阳可能会让一个稍微凉爽、更安全的世界实际上成为可能。",
+          "tip": "把 “somewhat safer world actually” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "XdqV66m7Los-10-expr-2",
-          "phrase": "platform through which tomorrow's",
-          "meaningZh": "明天的平台",
-          "exampleEn": "But what I am going to argue is that video games are going to become the platform through which tomorrow's social battles will be fought",
-          "exampleZh": "但我要说的是，电子游戏将成为明天社交斗争的平台",
-          "tip": "把 “platform through which tomorrow's” 放回原句里跟读，注意连读和重音。"
+          "id": "K3XG7ndEq74-11-expr-2",
+          "phrase": "safer world actually possible",
+          "meaningZh": "更安全的世界实际上是可能的",
+          "exampleEn": "The sun might make a slightly cooler, somewhat safer world actually possible.",
+          "exampleZh": "太阳可能会让一个稍微凉爽、更安全的世界实际上成为可能。",
+          "tip": "把 “safer world actually possible” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "It's because they are, but they're also a sign of things to come."
+      "shadowingTarget": "The sun might make a slightly cooler, somewhat safer world actually possible."
     },
     {
-      "id": "oVWem9yjsLY-15",
+      "id": "Zsc9B3-1kTI-8",
       "topic": "daily",
-      "title": "Your phone is disgusting. Here's how to clean it",
-      "titleZh": "你的手机太恶心了以下是如何清洁它",
-      "youtubeId": "oVWem9yjsLY",
-      "youtubeUrl": "https://www.youtube.com/watch?v=oVWem9yjsLY",
-      "startSec": 15,
-      "endSec": 87,
+      "title": "The surprising beauty of mosquitos",
+      "titleZh": "蚊子的惊人美丽",
+      "youtubeId": "Zsc9B3-1kTI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Zsc9B3-1kTI",
+      "startSec": 8,
+      "endSec": 80,
       "durationSec": 72,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 960,
-          "endMs": 7360,
-          "en": "The medical team identified that the baby had placed herself in a breech position, and in an act of stubborn determination",
-          "zh": "医疗小组确认婴儿处于臀位，这是一种顽固的决心。"
+          "startMs": 963,
+          "endMs": 7928,
+          "en": "And then you zoom in more you get to the eyes -- they have all these little facets, and it's just really beautiful how those are arranged.",
+          "zh": "然后你放大更多，你就会看到眼睛——它们有所有这些小方面，它们的排列方式真的很漂亮。"
         },
         {
-          "startMs": 7360,
-          "endMs": 11040,
-          "en": "that we would come to know and love in her, she wouldn't be moved.",
-          "zh": "我们会逐渐了解并爱上她，但她不会被感动。"
+          "startMs": 7928,
+          "endMs": 13142,
+          "en": "And then, you can zoom in even more on the mouthparts, and you see all the scales and the hair sticking out.",
+          "zh": "然后，你可以进一步放大口器，你会看到所有的鳞片和伸出的毛发。"
         },
         {
-          "startMs": 11040,
-          "endMs": 17920,
-          "en": "(Laughter) Within minutes, an emergency C-section was called.",
-          "zh": "（笑声）几分钟之内，紧急剖腹产就被叫来了。"
+          "startMs": 13142,
+          "endMs": 15853,
+          "en": "I think that just looks amazing.",
+          "zh": "我认为这看起来棒极了。"
         },
         {
-          "startMs": 17920,
-          "endMs": 21440,
-          "en": "My wife was calm and brave.",
-          "zh": "我的妻子冷静而勇敢。"
+          "startMs": 15853,
+          "endMs": 18522,
+          "en": "You know, it's a slender, beautiful insect.",
+          "zh": "你知道，这是一种细长、美丽的昆虫。"
         },
         {
-          "startMs": 21440,
-          "endMs": 25720,
-          "en": "I felt like someone had just swept my legs out from under me.",
-          "zh": "我感觉好像有人刚刚把我的腿从我身下扫了出来。"
+          "startMs": 18522,
+          "endMs": 23152,
+          "en": "(Music) My name is Felix Hol, and I’m a mosquito biotechnologist.",
+          "zh": "（音乐）我叫菲利克斯·霍尔，是一名蚊子生物技术学家。"
         },
         {
-          "startMs": 25720,
-          "endMs": 31520,
-          "en": "A few moments later, I entered the surgical theater to hold my wife's hand during the birth of our daughter.",
-          "zh": "几分钟后，我走进手术室，在女儿出生时握住妻子的手。"
+          "startMs": 23152,
+          "endMs": 27406,
+          "en": "(Music) Everybody, like, has some relation to mosquitoes, right?",
+          "zh": "（音乐）每个人都与蚊子有某种关系，对吗？"
         },
         {
-          "startMs": 31520,
-          "endMs": 40600,
-          "en": "Geared up in the full suit of protective equipment, from the very sexy bonnet on my head to the shoe booties on my feet,",
-          "zh": "配备了全套防护装备，从头上非常性感的帽子到脚上的靴子，"
+          "startMs": 27406,
+          "endMs": 28741,
+          "en": "Most people hate them.",
+          "zh": "大多数人讨厌他们。"
         },
         {
-          "startMs": 40600,
-          "endMs": 45800,
-          "en": "all in the name of keeping germs out and the surgical theater sterile.",
-          "zh": "所有这些都是以防止细菌进入和手术室无菌的名义。"
+          "startMs": 28741,
+          "endMs": 30659,
+          "en": "In a way, they are scary and dangerous.",
+          "zh": "在某种程度上，它们既可怕又危险。"
         },
         {
-          "startMs": 45800,
-          "endMs": 53640,
-          "en": "I was nervous and wanted my entire focus to be on my wife, but I could not help but be distracted",
-          "zh": "我很紧张，希望我的全部注意力都集中在我的妻子身上，但我忍不住分心"
+          "startMs": 30659,
+          "endMs": 37625,
+          "en": "Not the animal itself, but when a mosquito takes a blood meal from a person, and that person would be carrying a particular disease,",
+          "zh": "不是动物本身，而是当蚊子吸食人的血时，而那个人会携带某种特定的疾病，"
         },
         {
-          "startMs": 53640,
-          "endMs": 62960,
-          "en": "when I noticed healthcare workers using their smartphones in the theater, gloves on, in a supposedly sterile environment.",
-          "zh": "当我注意到医护人员在剧院里戴着手套、在一个所谓的无菌环境中使用智能手机时。"
+          "startMs": 37625,
+          "endMs": 42213,
+          "en": "then a mosquito can get infected by that pathogen, and it could transmit it to another human.",
+          "zh": "然后蚊子就会被这种病原体感染，并可能将其传播给另一个人。"
         },
         {
-          "startMs": 62960,
-          "endMs": 71360,
-          "en": "In my defense, and I couldn't help it, as a molecular biologist, I knew about all the germs that had just hitched a ride on those phones",
-          "zh": "在我的辩护中，我情不自禁，作为一名分子生物学家，我知道所有刚刚搭上这些手机顺风车的细菌"
+          "startMs": 42213,
+          "endMs": 47635,
+          "en": "So that aspect of the mosquito, yeah, of course can be dangerous, [and] can also be a bit scary.",
+          "zh": "所以蚊子的这一方面，是的，当然可能是危险的，[并且]也可能有点可怕。"
+        },
+        {
+          "startMs": 47635,
+          "endMs": 59563,
+          "en": "(Ominous music) They have this humongous impact on society, on humans, but while they're omnipresent, there [are] a lot of things that we really don’t understand about them.",
+          "zh": "（不祥的音乐）它们对社会、对人类有着巨大的影响，但虽然它们无处不在，但有很多事情我们真的不了解它们。"
+        },
+        {
+          "startMs": 59563,
+          "endMs": 66570,
+          "en": "In order to actually understand the animal well, you cannot just think, like, \"Oh, it's a superannoying animal that I hate,\" right?",
+          "zh": "为了真正了解这种动物，你不能只是想，“哦，这是一种我讨厌的超级烦人的动物，”对吗？"
+        },
+        {
+          "startMs": 66570,
+          "endMs": 71867,
+          "en": "You kind of have to crawl inside the skin of the subject that you're trying to understand.",
+          "zh": "你必须深入到你想要理解的主题的内部。"
         }
       ],
       "expressions": [
         {
-          "id": "oVWem9yjsLY-15-expr-1",
-          "phrase": "noticed healthcare workers using",
-          "meaningZh": "注意到医护人员使用",
-          "exampleEn": "when I noticed healthcare workers using their smartphones in the theater, gloves on, in a supposedly sterile environment.",
-          "exampleZh": "当我注意到医护人员在剧院里戴着手套、在一个所谓的无菌环境中使用智能手机时。",
-          "tip": "把 “noticed healthcare workers using” 放回原句里跟读，注意连读和重音。"
+          "id": "Zsc9B3-1kTI-8-expr-1",
+          "phrase": "mosquito biotechnologist Music Everybody",
+          "meaningZh": "蚊子生物技术专家 音乐",
+          "exampleEn": "(Music) My name is Felix Hol, and I’m a mosquito biotechnologist. (Music) Everybody, like, has some relation to mosquitoes, right?",
+          "exampleZh": "（音乐）我叫菲利克斯·霍尔，是一名蚊子生物技术学家。 （音乐）每个人都与蚊子有某种关系，对吗？",
+          "tip": "把 “mosquito biotechnologist Music Everybody” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "oVWem9yjsLY-15-expr-2",
-          "phrase": "workers using their smartphones",
-          "meaningZh": "使用智能手机的工人",
-          "exampleEn": "when I noticed healthcare workers using their smartphones in the theater, gloves on, in a supposedly sterile environment.",
-          "exampleZh": "当我注意到医护人员在剧院里戴着手套、在一个所谓的无菌环境中使用智能手机时。",
-          "tip": "把 “workers using their smartphones” 放回原句里跟读，注意连读和重音。"
+          "id": "Zsc9B3-1kTI-8-expr-2",
+          "phrase": "biotechnologist Music Everybody like",
+          "meaningZh": "生物技术专家 音乐 大家都喜欢",
+          "exampleEn": "(Music) My name is Felix Hol, and I’m a mosquito biotechnologist. (Music) Everybody, like, has some relation to mosquitoes, right?",
+          "exampleZh": "（音乐）我叫菲利克斯·霍尔，是一名蚊子生物技术学家。 （音乐）每个人都与蚊子有某种关系，对吗？",
+          "tip": "把 “biotechnologist Music Everybody like” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "I felt like someone had just swept my legs out from under me."
+      "shadowingTarget": "(Music) My name is Felix Hol, and I’m a mosquito biotechnologist."
     },
     {
-      "id": "ngjMB3Cq8tk-14",
-      "topic": "daily",
-      "title": "Why does it sometimes feel impossible to wake up?",
-      "titleZh": "为什么有时感觉无法醒来？",
-      "youtubeId": "ngjMB3Cq8tk",
-      "youtubeUrl": "https://www.youtube.com/watch?v=ngjMB3Cq8tk",
-      "startSec": 14,
-      "endSec": 89,
-      "durationSec": 75,
-      "source": "TED-Ed",
-      "transcript": [
-        {
-          "startMs": 380,
-          "endMs": 7100,
-          "en": "The noise is coming from your strict companion: your alarm clock.",
-          "zh": "噪音来自于你的严格伙伴：你的闹钟。"
-        },
-        {
-          "startMs": 7100,
-          "endMs": 18530,
-          "en": "You’re the one who set it; and you know what you have to do— you’ve done it thousands of times— but waking up today feels especially hard.",
-          "zh": "你是设定它的人；你知道自己必须做什么——你已经做过数千次了——但今天醒来感觉特别困难。"
-        },
-        {
-          "startMs": 18530,
-          "endMs": 22450,
-          "en": "This is due to a phenomenon called sleep inertia.",
-          "zh": "这是由于一种称为睡眠惯性的现象造成的。"
-        },
-        {
-          "startMs": 22450,
-          "endMs": 32290,
-          "en": "In physics, inertia refers to matter’s tendency to resist changes in its state of motion until being acted upon by a sufficient external force.",
-          "zh": "在物理学中，惯性是指物质抵抗其运动状态变化的倾向，直到受到足够的外力作用。"
-        },
-        {
-          "startMs": 32290,
-          "endMs": 39380,
-          "en": "In other words, a body at rest tends to stay at rest, and the same can be said for us.",
-          "zh": "换句话说，静止的身体往往会保持静止状态，我们也是如此。"
-        },
-        {
-          "startMs": 39380,
-          "endMs": 47520,
-          "en": "These transitions we regularly make between wakefulness and sleep are complex, highly-coordinated physiological feats.",
-          "zh": "我们经常在清醒和睡眠之间进行的这些转变是复杂的、高度协调的生理活动。"
-        },
-        {
-          "startMs": 47520,
-          "endMs": 54610,
-          "en": "Sometimes, they’re remarkably seamless; but other times glitches and holdovers arise.",
-          "zh": "有时，它们是非常无缝的；有时，它们是非常无缝的。但有时也会出现故障和遗留问题。"
-        },
-        {
-          "startMs": 54610,
-          "endMs": 63200,
-          "en": "Researchers are still trying to understand how exactly our brains achieve these dramatic daily switches between states of consciousness.",
-          "zh": "研究人员仍在试图了解我们的大脑究竟是如何实现日常意识状态之间戏剧性的切换的。"
-        },
-        {
-          "startMs": 63200,
-          "endMs": 74500,
-          "en": "But we do know that they’re mediated by the ebb and flow of many different neurotransmitters, variably acting on the arousal and sleep promoting-systems within the hypothalamus,",
-          "zh": "但我们确实知道它们是由许多不同神经递质的潮起和流动介导的，这些递质对下丘脑内的唤醒和睡眠促进系统产生不同的作用，"
-        }
-      ],
-      "expressions": [
-        {
-          "id": "ngjMB3Cq8tk-14-expr-1",
-          "phrase": "different neurotransmitters variably acting",
-          "meaningZh": "不同的神经递质作用不同",
-          "exampleEn": "But we do know that they’re mediated by the ebb and flow of many different neurotransmitters, variably acting on the arousal and sleep promoting-systems within the hypothalamus,",
-          "exampleZh": "但我们确实知道它们是由许多不同神经递质的潮起和流动介导的，这些递质对下丘脑内的唤醒和睡眠促进系统产生不同的作用，",
-          "tip": "把 “different neurotransmitters variably acting” 放回原句里跟读，注意连读和重音。"
-        },
-        {
-          "id": "ngjMB3Cq8tk-14-expr-2",
-          "phrase": "coordinated physiological feats Sometimes",
-          "meaningZh": "协调的生理功能有时",
-          "exampleEn": "These transitions we regularly make between wakefulness and sleep are complex, highly-coordinated physiological feats. Sometimes, they’re remarkably seamless; but other times glitches and holdovers arise.",
-          "exampleZh": "我们经常在清醒和睡眠之间进行的这些转变是复杂的、高度协调的生理活动。 有时，它们是非常无缝的；有时，它们是非常无缝的。但有时也会出现故障和遗留问题。",
-          "tip": "把 “coordinated physiological feats Sometimes” 放回原句里跟读，注意连读和重音。"
-        }
-      ],
-      "shadowingTarget": "The noise is coming from your strict companion: your alarm clock."
-    },
-    {
-      "id": "bOYrhStFEAA-9",
-      "topic": "daily",
-      "title": "Why your best investment choice is to go clean",
-      "titleZh": "为什么你最好的投资选择是干净的",
-      "youtubeId": "bOYrhStFEAA",
-      "youtubeUrl": "https://www.youtube.com/watch?v=bOYrhStFEAA",
-      "startSec": 9,
-      "endSec": 85,
-      "durationSec": 76,
+      "id": "6ZqqJZJ8WH4-10",
+      "topic": "sports",
+      "title": "The 6 eras of NBA fashion — from restrained to radical",
+      "titleZh": "NBA时尚的6个时代——从内敛到激进",
+      "youtubeId": "6ZqqJZJ8WH4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6ZqqJZJ8WH4",
+      "startSec": 10,
+      "endSec": 88,
+      "durationSec": 78,
       "source": "TED",
       "transcript": [
         {
-          "startMs": 740,
-          "endMs": 4180,
-          "en": "There's a lot this community can be proud of.",
-          "zh": "这个社区有很多值得骄傲的地方。"
+          "startMs": 140,
+          "endMs": 5712,
+          "en": "I happen to think our fashion choices should be deeper than just because we like something.",
+          "zh": "我碰巧认为我们的时尚选择应该更深入，而不仅仅是因为我们喜欢某样东西。"
         },
         {
-          "startMs": 4180,
-          "endMs": 13020,
-          "en": "Yet there is one piece of conventional wisdom I still cannot accept: The idea that solving climate change comes at a cost.",
-          "zh": "然而，有一个传统观念我仍然无法接受：解决气候变化需要付出代价的想法。"
+          "startMs": 6880,
+          "endMs": 8382,
+          "en": "I’m a long-ago hooper.",
+          "zh": "我是一个很久以前的篮球运动员了。"
         },
         {
-          "startMs": 13020,
-          "endMs": 22500,
-          "en": "We've been conditioned to believe that going green means paying a green premium, losing comfort, trading away convenience.",
-          "zh": "我们习惯性地认为，走向绿色意味着支付绿色溢价、失去舒适度、牺牲便利性。"
+          "startMs": 8382,
+          "endMs": 10517,
+          "en": "that jumper was wet, too.",
+          "zh": "那件毛衣也湿了。"
         },
         {
-          "startMs": 22500,
-          "endMs": 30170,
-          "en": "With that type of green-premium mindset, you can sometimes end up with really strange things, like paper straws.",
-          "zh": "凭借这种绿色优质心态，有时您可能会得到非常奇怪的东西，例如纸吸管。"
+          "startMs": 10517,
+          "endMs": 14988,
+          "en": "Lifelong basketball fan, and long-aspiring fashionisto.",
+          "zh": "终生的篮球迷，以及长期有抱负的时尚达人。"
         },
         {
-          "startMs": 30170,
-          "endMs": 39450,
-          "en": "(Laughter) Oh yes, they're highly symbolic, but are they really meaningfully contributing to solving the microplastics crisis?",
-          "zh": "（笑声）哦，是的，它们具有很强的象征意义，但它们真的对解决微塑料危机做出了有意义的贡献吗？"
+          "startMs": 14988,
+          "endMs": 19560,
+          "en": "But most importantly, I wrote the book on NBA fashion.",
+          "zh": "但最重要的是，我写了一本关于 NBA 时尚的书。"
         },
         {
-          "startMs": 39450,
-          "endMs": 43320,
-          "en": "And people hate them, secretly.",
-          "zh": "人们暗地里讨厌他们。"
+          "startMs": 21028,
+          "endMs": 28302,
+          "en": "A project that taught me that the story of NBA fashion is the story of Black people dating back to the 1940s,",
+          "zh": "这个项目让我明白 NBA 时尚的故事就是 20 世纪 40 年代黑人的故事，"
         },
         {
-          "startMs": 43320,
-          "endMs": 50990,
-          "en": "And for sure, they have become a political football, feeding the culture wars on both sides of the climate argument.",
-          "zh": "可以肯定的是，它们已经成为一个政治足球，助长了气候争论双方的文化战争。"
+          "startMs": 28302,
+          "endMs": 32873,
+          "en": "which is also to say it's the history of America.",
+          "zh": "也就是说，这是美国的历史。"
         },
         {
-          "startMs": 50990,
-          "endMs": 59060,
-          "en": "So why aren't we spending more time focusing on creating tangible value for consumers, businesses and investors?",
-          "zh": "那么，我们为什么不花更多时间专注于为消费者、企业和投资者创造有形价值呢？"
+          "startMs": 32873,
+          "endMs": 41648,
+          "en": "And I plan to show you how players' fashion choices have been both a reflection of the times and a catalyst for changing them.",
+          "zh": "我计划向您展示玩家的时尚选择如何既是时代的反映，又是改变时代的催化剂。"
         },
         {
-          "startMs": 59060,
-          "endMs": 69510,
-          "en": "Why don't we adopt a value-creation mindset to make things better, cheaper, faster and greener from the get-go?",
-          "zh": "为什么我们不采取价值创造的思维方式，从一开始就让事情变得更好、更便宜、更快、更环保呢？"
+          "startMs": 41648,
+          "endMs": 51725,
+          "en": "And furthermore, how, for those who think these times are indeed troubling, they serve as a model for styling ourselves into resistance.",
+          "zh": "此外，对于那些认为现在确实令人不安的人来说，他们如何成为我们抵制的榜样。"
         },
         {
-          "startMs": 69510,
-          "endMs": 70680,
-          "en": "And it's possible.",
-          "zh": "这是可能的。"
+          "startMs": 51725,
+          "endMs": 54595,
+          "en": "The NBA was founded in 1946.",
+          "zh": "NBA成立于1946年。"
         },
         {
-          "startMs": 70680,
-          "endMs": 75810,
-          "en": "I've been in the business of aligning sustainability and capitalism for the last 20 years.",
-          "zh": "过去 20 年来，我一直致力于协调可持续发展和资本主义。"
+          "startMs": 54595,
+          "endMs": 63070,
+          "en": "There aren't many off-the-court photos of its first fashion era, but the ones that exist show men who adhere to the status quo.",
+          "zh": "第一个时尚时代的场外照片并不多，但现存的照片展示了坚守现状的男人。"
+        },
+        {
+          "startMs": 63070,
+          "endMs": 68609,
+          "en": "Dress influenced by the conservation mandates of World War II.",
+          "zh": "着装受到第二次世界大战保护指令的影响。"
+        },
+        {
+          "startMs": 68609,
+          "endMs": 77784,
+          "en": "It's important to note that early NBA fashion extends from pre-civil rights into the heart of the movement.",
+          "zh": "值得注意的是，早期的 NBA 时尚从民权运动之前延伸到了运动的核心。"
         }
       ],
       "expressions": [
         {
-          "id": "bOYrhStFEAA-9-expr-1",
-          "phrase": "comfort trading away convenience",
-          "meaningZh": "舒适交易远离便利",
-          "exampleEn": "We've been conditioned to believe that going green means paying a green premium, losing comfort, trading away convenience.",
-          "exampleZh": "我们习惯性地认为，走向绿色意味着支付绿色溢价、失去舒适度、牺牲便利性。",
-          "tip": "把 “comfort trading away convenience” 放回原句里跟读，注意连读和重音。"
+          "id": "6ZqqJZJ8WH4-10-expr-1",
+          "phrase": "styling ourselves into resistance",
+          "meaningZh": "把自己塑造成抵抗者",
+          "exampleEn": "And furthermore, how, for those who think these times are indeed troubling, they serve as a model for styling ourselves into resistance.",
+          "exampleZh": "此外，对于那些认为现在确实令人不安的人来说，他们如何成为我们抵制的榜样。",
+          "tip": "把 “styling ourselves into resistance” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "bOYrhStFEAA-9-expr-2",
-          "phrase": "premium losing comfort trading",
-          "meaningZh": "溢价失去舒适交易",
-          "exampleEn": "We've been conditioned to believe that going green means paying a green premium, losing comfort, trading away convenience.",
-          "exampleZh": "我们习惯性地认为，走向绿色意味着支付绿色溢价、失去舒适度、牺牲便利性。",
-          "tip": "把 “premium losing comfort trading” 放回原句里跟读，注意连读和重音。"
+          "id": "6ZqqJZJ8WH4-10-expr-2",
+          "phrase": "indeed troubling they serve",
+          "meaningZh": "他们的服务确实令人不安",
+          "exampleEn": "And furthermore, how, for those who think these times are indeed troubling, they serve as a model for styling ourselves into resistance.",
+          "exampleZh": "此外，对于那些认为现在确实令人不安的人来说，他们如何成为我们抵制的榜样。",
+          "tip": "把 “indeed troubling they serve” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "There's a lot this community can be proud of."
+      "shadowingTarget": "But most importantly, I wrote the book on NBA fashion."
     },
     {
-      "id": "m57cimnJ7fc-17",
+      "id": "_V6C0SFEUO8-16",
       "topic": "sports",
-      "title": "Football physics: The \"impossible\" free kick",
-      "titleZh": "足球物理学：“不可能”的任意球",
-      "youtubeId": "m57cimnJ7fc",
-      "youtubeUrl": "https://www.youtube.com/watch?v=m57cimnJ7fc",
-      "startSec": 17,
-      "endSec": 91,
-      "durationSec": 74,
-      "source": "TED-Ed",
-      "transcript": [
-        {
-          "startMs": 500,
-          "endMs": 6860,
-          "en": "With no direct line to the goal, Carlos decided to attempt the seemingly impossible.",
-          "zh": "由于没有直接到达球门的路线，卡洛斯决定尝试看似不可能的事情。"
-        },
-        {
-          "startMs": 6860,
-          "endMs": 16080,
-          "en": "His kick sent the ball flying wide of the players, but just before going out of bounds, it hooked to the left and soared into the goal.",
-          "zh": "他的一脚射门，球飞出了球员的边线，但就在出界之前，皮球从左侧勾起，飞入球门。"
-        },
-        {
-          "startMs": 16080,
-          "endMs": 25080,
-          "en": "According to Newton's first law of motion, an object will move in the same direction and velocity until a force is applied on it.",
-          "zh": "根据牛顿第一运动定律，物体将以相同的方向和速度移动，直到对其施加力。"
-        },
-        {
-          "startMs": 25080,
-          "endMs": 31700,
-          "en": "When Carlos kicked the ball, he gave it direction and velocity, but what force made the ball swerve",
-          "zh": "当卡洛斯踢球时，他给出了球的方向和速度，但是是什么力量使球转向"
-        },
-        {
-          "startMs": 31700,
-          "endMs": 36580,
-          "en": "and score one of the most magnificent goals in the history of the sport?",
-          "zh": "并打进这项运动历史上最宏伟的进球之一？"
-        },
-        {
-          "startMs": 36580,
-          "endMs": 38830,
-          "en": "The trick was in the spin.",
-          "zh": "诀窍在于旋转。"
-        },
-        {
-          "startMs": 38830,
-          "endMs": 48140,
-          "en": "Carlos placed his kick at the lower right corner of the ball, sending it high and to the right, but also rotating around its axis.",
-          "zh": "卡洛斯将球踢在球的右下角，将球踢向右侧，但也绕球轴旋转。"
-        },
-        {
-          "startMs": 48140,
-          "endMs": 55050,
-          "en": "The ball started its flight in an apparently direct route, with air flowing on both sides and slowing it down.",
-          "zh": "球开始沿着一条明显直接的路线飞行，两侧都有空气流动并减慢了速度。"
-        },
-        {
-          "startMs": 55050,
-          "endMs": 61890,
-          "en": "On one side, the air moved in the opposite direction to the ball's spin, causing increased pressure,",
-          "zh": "一方面，空气以与球旋转相反的方向移动，导致压力增加，"
-        },
-        {
-          "startMs": 61890,
-          "endMs": 69110,
-          "en": "while on the other side, the air moved in the same direction as the spin, creating an area of lower pressure.",
-          "zh": "而在另一侧，空气以与旋转相同的方向移动，形成一个低压区域。"
-        },
-        {
-          "startMs": 69110,
-          "endMs": 73930,
-          "en": "That difference made the ball curve towards the lower pressure zone.",
-          "zh": "这种差异使球向低压区弯曲。"
-        }
-      ],
-      "expressions": [
-        {
-          "id": "m57cimnJ7fc-17-expr-1",
-          "phrase": "causing increased pressure while",
-          "meaningZh": "导致压力增加，同时",
-          "exampleEn": "On one side, the air moved in the opposite direction to the ball's spin, causing increased pressure, while on the other side, the air moved in the same direction as the spin, creating an area of lower pressure.",
-          "exampleZh": "一方面，空气以与球旋转相反的方向移动，导致压力增加， 而在另一侧，空气以与旋转相同的方向移动，形成一个低压区域。",
-          "tip": "把 “causing increased pressure while” 放回原句里跟读，注意连读和重音。"
-        },
-        {
-          "id": "m57cimnJ7fc-17-expr-2",
-          "phrase": "spin causing increased pressure",
-          "meaningZh": "旋转导致压力增加",
-          "exampleEn": "On one side, the air moved in the opposite direction to the ball's spin, causing increased pressure,",
-          "exampleZh": "一方面，空气以与球旋转相反的方向移动，导致压力增加，",
-          "tip": "把 “spin causing increased pressure” 放回原句里跟读，注意连读和重音。"
-        }
-      ],
-      "shadowingTarget": "That difference made the ball curve towards the lower pressure zone."
-    },
-    {
-      "id": "aa2Fmr7sKIA-16",
-      "topic": "sports",
-      "title": "Can you solve the basketball riddle?",
-      "titleZh": "你能解开篮球谜语吗？",
-      "youtubeId": "aa2Fmr7sKIA",
-      "youtubeUrl": "https://www.youtube.com/watch?v=aa2Fmr7sKIA",
+      "title": "Touchdown! The flag football movement is here",
+      "titleZh": "接地！腰旗橄榄球运动就在这里",
+      "youtubeId": "_V6C0SFEUO8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_V6C0SFEUO8",
       "startSec": 16,
-      "endSec": 87,
-      "durationSec": 71,
-      "source": "TED-Ed",
+      "endSec": 94,
+      "durationSec": 78,
+      "source": "TED",
       "transcript": [
         {
-          "startMs": 680,
-          "endMs": 11610,
-          "en": "Until you read an advertisement: “See the Dunk-O-Matic face human players and automatically adjust its skill to create a fair game for every opponent!”",
-          "zh": "直到你看到一则广告：“看到 Dunk-O-Matic 面对人类玩家，并自动调整其技能，为每个对手创造公平的游戏！”"
+          "startMs": 79,
+          "endMs": 5485,
+          "en": "What if a sport your child loved ...",
+          "zh": "如果您的孩子喜欢一项运动怎么办..."
         },
         {
-          "startMs": 11610,
-          "endMs": 14320,
-          "en": "That's not what you were told to create.",
-          "zh": "那不是你被告知要创建的。"
+          "startMs": 5485,
+          "endMs": 12525,
+          "en": "denied her the ability to play because of her gender?",
+          "zh": "因为她的性别而剥夺了她打球的能力？"
         },
         {
-          "startMs": 14320,
-          "endMs": 22490,
-          "en": "You designed a robot that shoots baskets, sometimes successfully and sometimes not, taking turns with a human opponent.",
-          "zh": "您设计了一个可以与人类对手轮流投篮的机器人，有时成功，有时失败。"
+          "startMs": 12525,
+          "endMs": 20800,
+          "en": "Let's imagine your granddaughter, your sister, your niece.",
+          "zh": "让我们想象一下你的孙女、你的妹妹、你的侄女。"
         },
         {
-          "startMs": 22490,
-          "endMs": 26290,
-          "en": "No one said anything about teaching it to adjust its performance.",
-          "zh": "没有人说要教它调整性能。"
+          "startMs": 20800,
+          "endMs": 32045,
+          "en": "Let's imagine a world where she had every opportunity that exists for a young boy.",
+          "zh": "让我们想象一个她拥有小男孩所拥有的一切机会的世界。"
         },
         {
-          "startMs": 26290,
-          "endMs": 33630,
-          "en": "Maybe the CEO skimmed an article about AI and overpromised, setting you up for public embarrassment.",
-          "zh": "也许首席执行官浏览了一篇有关人工智能的文章并做出了过多的承诺，让你在公众面前陷入尴尬境地。"
+          "startMs": 32045,
+          "endMs": 40587,
+          "en": "Where the playing field wasn't just metaphorically level, it was literally accessible to her.",
+          "zh": "这里的竞争环境不仅仅是隐喻上的公平，而且对她来说实际上是可以接近的。"
         },
         {
-          "startMs": 33630,
-          "endMs": 43680,
-          "en": "Luckily, you installed a feature where given any probability q, you can adjust the robot to have that probability of success on each attempt.",
-          "zh": "幸运的是，您安装了一个功能，在给定任何概率 q 的情况下，您可以调整机器人，使其每次尝试都有成功的概率。"
+          "startMs": 40587,
+          "endMs": 45024,
+          "en": "Let's think about ...",
+          "zh": "让我们想一想..."
         },
         {
-          "startMs": 43680,
-          "endMs": 56230,
-          "en": "You swiftly gather information, and jackpot: your team has a dossier on all potential demo participants, including the probability each has of making baskets.",
-          "zh": "您可以迅速收集信息并赢得大奖：您的团队拥有所有潜在演示参与者的档案，包括每个人投篮的概率。"
+          "startMs": 45024,
+          "endMs": 53232,
+          "en": "A world where every locker room door opened with the same ease for everyone.",
+          "zh": "在这个世界里，每个更衣室的门对每个人来说都是同样容易打开的。"
         },
         {
-          "startMs": 56230,
-          "endMs": 66080,
-          "en": "In each match, the human shoots first, then the robot, then the human again, and so on until someone makes the first successful basket and wins.",
-          "zh": "在每场比赛中，人类先投篮，然后是机器人，然后是人类，依此类推，直到有人投进第一个成功的篮筐并获胜。"
+          "startMs": 53232,
+          "endMs": 66012,
+          "en": "That question has stayed with me for years and is really the reason why I'm standing here today.",
+          "zh": "这个问题多年来一直困扰着我，这也是我今天站在这里的真正原因。"
         },
         {
-          "startMs": 66080,
-          "endMs": 70920,
-          "en": "You can remotely adjust the Dunk-O-Matic’s probability between opponents.",
-          "zh": "您可以远程调整 Dunk-O-Matic 在对手之间的概率。"
+          "startMs": 66012,
+          "endMs": 77757,
+          "en": "I played in the NFL for 15 years, was an all-star, and now serve as executive vice president of football operations for the NFL.",
+          "zh": "我在 NFL 效力了 15 年，是一名全明星球员，现在担任 NFL 橄榄球运营执行副总裁。"
         }
       ],
       "expressions": [
         {
-          "id": "aa2Fmr7sKIA-16-expr-1",
-          "phrase": "shoots baskets sometimes successfully",
-          "meaningZh": "有时投篮成功",
-          "exampleEn": "You designed a robot that shoots baskets, sometimes successfully and sometimes not, taking turns with a human opponent.",
-          "exampleZh": "您设计了一个可以与人类对手轮流投篮的机器人，有时成功，有时失败。",
-          "tip": "把 “shoots baskets sometimes successfully” 放回原句里跟读，注意连读和重音。"
+          "id": "_V6C0SFEUO8-16-expr-1",
+          "phrase": "Let's imagine your granddaughter",
+          "meaningZh": "让我们想象一下你的孙女",
+          "exampleEn": "Let's imagine your granddaughter, your sister, your niece.",
+          "exampleZh": "让我们想象一下你的孙女、你的妹妹、你的侄女。",
+          "tip": "把 “Let's imagine your granddaughter” 放回原句里跟读，注意连读和重音。"
         },
         {
-          "id": "aa2Fmr7sKIA-16-expr-2",
-          "phrase": "potential demo participants including",
-          "meaningZh": "潜在的演示参与者包括",
-          "exampleEn": "You swiftly gather information, and jackpot: your team has a dossier on all potential demo participants, including the probability each has of making baskets.",
-          "exampleZh": "您可以迅速收集信息并赢得大奖：您的团队拥有所有潜在演示参与者的档案，包括每个人投篮的概率。",
-          "tip": "把 “potential demo participants including” 放回原句里跟读，注意连读和重音。"
+          "id": "_V6C0SFEUO8-16-expr-2",
+          "phrase": "field wasn't just metaphorically",
+          "meaningZh": "场不仅仅是隐喻",
+          "exampleEn": "Where the playing field wasn't just metaphorically level, it was literally accessible to her.",
+          "exampleZh": "这里的竞争环境不仅仅是隐喻上的公平，而且对她来说实际上是可以接近的。",
+          "tip": "把 “field wasn't just metaphorically” 放回原句里跟读，注意连读和重音。"
         }
       ],
-      "shadowingTarget": "No one said anything about teaching it to adjust its performance."
-    },
-    {
-      "id": "sDbmcPnzwy4-12",
-      "topic": "sports",
-      "title": "The math behind Michael Jordan's legendary hang time",
-      "titleZh": "迈克尔乔丹传奇悬空时间背后的数学",
-      "youtubeId": "sDbmcPnzwy4",
-      "youtubeUrl": "https://www.youtube.com/watch?v=sDbmcPnzwy4",
-      "startSec": 12,
-      "endSec": 86,
-      "durationSec": 74,
-      "source": "TED-Ed",
-      "transcript": [
-        {
-          "startMs": 970,
-          "endMs": 4430,
-          "en": "Michael Jordan once said, \"I don't know whether I'll fly or not.",
-          "zh": "迈克尔乔丹曾经说过：“我不知道我是否会飞。"
-        },
-        {
-          "startMs": 4430,
-          "endMs": 9390,
-          "en": "I know that when I'm in the air sometimes I feel like I don't ever have to come down.\"",
-          "zh": "我知道，当我在空中时，有时我觉得我永远不必下来。”"
-        },
-        {
-          "startMs": 9390,
-          "endMs": 14810,
-          "en": "But thanks to Isaac Newton, we know that what goes up must eventually come down.",
-          "zh": "但感谢艾萨克·牛顿，我们知道上涨的东西最终一定会下跌。"
-        },
-        {
-          "startMs": 14810,
-          "endMs": 24280,
-          "en": "In fact, the human limit on a flat surface for hang time, or the time from when your feet leave the ground to when they touch down again,",
-          "zh": "事实上，人类在平坦表面上的悬挂时间限制，或者说从双脚离开地面到再次落地的时间，"
-        },
-        {
-          "startMs": 24280,
-          "endMs": 36170,
-          "en": "is only about one second, and, yes, that even includes his airness, whose infamous dunk from the free throw line has been calculated at .92 seconds.",
-          "zh": "大约只有一秒，是的，这甚至包括他的空虚，他臭名昭著的罚球线扣篮经计算为 0.92 秒。"
-        },
-        {
-          "startMs": 36170,
-          "endMs": 41630,
-          "en": "And, of course, gravity is what’s making it so hard to stay in the air longer.",
-          "zh": "当然，重力也是导致人们很难在空中停留更长时间的原因。"
-        },
-        {
-          "startMs": 41630,
-          "endMs": 51600,
-          "en": "Earth's gravity pulls all nearby objects towards the planet's surface, accelerating them at 9.8 meters per second squared.",
-          "zh": "地球引力将所有附近的物体拉向地球表面，以每秒 9.8 米的速度加速它们。"
-        },
-        {
-          "startMs": 51600,
-          "endMs": 56520,
-          "en": "As soon as you jump, gravity is already pulling you back down.",
-          "zh": "一旦你跳跃，重力就已经把你拉回来了。"
-        },
-        {
-          "startMs": 56520,
-          "endMs": 63030,
-          "en": "Using what we know about gravity, we can derive a fairly simple equation that models hang time.",
-          "zh": "利用我们对重力的了解，我们可以推导出一个相当简单的方程来模拟悬挂时间。"
-        },
-        {
-          "startMs": 63030,
-          "endMs": 73210,
-          "en": "This equation states that the height of a falling object above a surface is equal to the object's initial height from the surface plus its initial velocity",
-          "zh": "该方程表明，物体在表面上方下落的高度等于物体距表面的初始高度加上其初始速度"
-        }
-      ],
-      "expressions": [
-        {
-          "id": "sDbmcPnzwy4-12-expr-1",
-          "phrase": "planet's surface accelerating them",
-          "meaningZh": "行星表面加速它们",
-          "exampleEn": "Earth's gravity pulls all nearby objects towards the planet's surface, accelerating them at 9.8 meters per second squared.",
-          "exampleZh": "地球引力将所有附近的物体拉向地球表面，以每秒 9.8 米的速度加速它们。",
-          "tip": "把 “planet's surface accelerating them” 放回原句里跟读，注意连读和重音。"
-        },
-        {
-          "id": "sDbmcPnzwy4-12-expr-2",
-          "phrase": "Michael Jordan once said",
-          "meaningZh": "迈克尔乔丹曾经说过",
-          "exampleEn": "Michael Jordan once said, \"I don't know whether I'll fly or not.",
-          "exampleZh": "迈克尔乔丹曾经说过：“我不知道我是否会飞。",
-          "tip": "把 “Michael Jordan once said” 放回原句里跟读，注意连读和重音。"
-        }
-      ],
-      "shadowingTarget": "Michael Jordan once said, \"I don't know whether I'll fly or not."
+      "shadowingTarget": "denied her the ability to play because of her gender?"
     }
   ]
 }
