@@ -37,6 +37,8 @@ FEED_VERSION = 1
 HISTORY_KEEP_DAYS = 45
 YOUTUBE_SEARCH_LIMIT = 15
 TED_TALKS_PER_TOPIC = 36
+TED_NORMAL_ATTEMPTS = 18
+TED_RECOVERY_ATTEMPTS = 54
 TED_GRAPHQL_URL = "https://www.ted.com/graphql"
 CHINA_TZ = timezone(timedelta(hours=8))
 # YouTube search filters: this week, then this month.
@@ -1396,6 +1398,25 @@ def try_build_clip(
         return None
 
 
+def interleaved_ted_slugs(topic_urls: Iterable[str]) -> list[str]:
+    """Keep each source's recency order without starving later sources."""
+    pools: list[list[str]] = []
+    for topic_url in topic_urls:
+        try:
+            pools.append(ted_talk_slugs(topic_url))
+        except Exception as exc:  # noqa: BLE001
+            log(f"  TED listing warning: {topic_url} ({exc})")
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for index in range(max((len(pool) for pool in pools), default=0)):
+        for pool in pools:
+            if index < len(pool) and pool[index] not in seen:
+                slug = pool[index]
+                seen.add(slug)
+                ordered.append(slug)
+    return ordered
+
+
 def collect_topic_clips(
     topic: dict[str, Any],
     used_ids: set[str],
@@ -1446,26 +1467,31 @@ def collect_topic_clips(
 
     if len(clips) < CLIPS_PER_TOPIC:
         log("  Falling back to public TED transcripts linked to YouTube videos.")
-        slugs: list[str] = []
-        for topic_url in topic["ted_topics"]:
-            for slug in ted_talk_slugs(topic_url):
-                if slug not in slugs:
-                    slugs.append(slug)
+        slugs = interleaved_ted_slugs(topic["ted_topics"])
         fetched_talks: list[tuple[int, Candidate, list[Cue]]] = []
+        seen_ted_video_ids: set[str] = set()
         strict_topics = {"sports", "games_anime", "pop_culture", "digital_tools"}
-        ted_attempts = 0
-        max_ted_attempts = 18
-        for slug in slugs:
-            if len(clips) >= CLIPS_PER_TOPIC or ted_attempts >= max_ted_attempts:
+        for attempt, slug in enumerate(slugs, start=1):
+            if len(clips) >= CLIPS_PER_TOPIC or attempt > TED_RECOVERY_ATTEMPTS:
                 break
-            ted_attempts += 1
-            fetched = fetch_ted_talk(slug)
+            if attempt > TED_NORMAL_ATTEMPTS and len(clips) >= MIN_CLIPS_PER_TOPIC:
+                break
+            if attempt == TED_NORMAL_ATTEMPTS + 1:
+                log("  Below minimum; continuing bounded TED recovery scan.")
+            try:
+                fetched = fetch_ted_talk(slug)
+            except Exception as exc:  # noqa: BLE001
+                log(f"  TED candidate warning: {slug} ({exc})")
+                continue
             if not fetched:
                 continue
             candidate, cues = fetched
             if candidate.video_id in used_ids:
                 log(f"  Skipping previously published TED video: {candidate.video_id}")
                 continue
+            if candidate.video_id in seen_ted_video_ids:
+                continue
+            seen_ted_video_ids.add(candidate.video_id)
             score = topic_score(topic, candidate.title)
             fetched_talks.append((score, candidate, cues))
             if topic["id"] in strict_topics and score <= 0:

@@ -172,12 +172,15 @@ class OverlappingCaptionTests(unittest.TestCase):
 
 class FreshnessTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.published = json.loads((ROOT / "feed.json").read_text(encoding="utf-8"))
+        # Published feed.json is regenerated daily. Use stable synthetic IDs
+        # for the freshness tests rather than assuming yesterday had 18 clips.
+        self.published = {
+            "clips": [{"youtubeId": f"OLD{index:08d}"} for index in range(18)]
+        }
         self.published_ids = previously_published_ids([self.published], empty_history())
 
     def test_previous_feed_ids_are_blocked(self) -> None:
-        self.assertEqual(len(self.published_ids), 18)
-        self.assertIn("U4C3aJNQ1wI", self.published_ids)
+        self.assertEqual(self.published_ids, {f"OLD{index:08d}" for index in range(18)})
 
     def _install_catalog(self, catalog: dict[str, list[generate_feed.Candidate]]) -> None:
         def search(query: str, day: date, limit: int = 15):
@@ -340,6 +343,101 @@ class FreshnessTests(unittest.TestCase):
             loaded = generate_feed.load_history(path)
         blocked = previously_published_ids([], loaded, today=date(2026, 12, 31))
         self.assertEqual(blocked, self.published_ids)
+
+
+class TedRecoveryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.topic = next(t for t in generate_feed.TOPICS if t["id"] == "daily_science")
+        self.sources = self.topic["ted_topics"]
+
+    def test_interleave_deduplicates_and_keeps_source_recency(self) -> None:
+        pools = {
+            self.sources[0]: ["a1", "shared", "a3"],
+            self.sources[1]: ["shared", "b2"],
+            self.sources[2]: ["c1", "c2", "c3", "c4"],
+        }
+        with patch.object(generate_feed, "ted_talk_slugs", side_effect=pools.__getitem__):
+            self.assertEqual(
+                generate_feed.interleaved_ted_slugs(self.sources),
+                ["a1", "shared", "c1", "b2", "c2", "a3", "c3", "c4"],
+            )
+
+    def test_blocked_youtube_fair_scan_reaches_later_sources(self) -> None:
+        # Reproduce starvation: the first list's initial 18 items are all
+        # unusable, while the two later lists each contain a fresh talk.
+        pools = {
+            self.sources[0]: [f"science-{i}" for i in range(36)],
+            self.sources[1]: ["shared-old", "general-new"],
+            self.sources[2]: ["shared-old", "health-new"],
+        }
+        def fetch(slug):
+            ids = {"shared-old": "OLD00000001", "general-new": "NEW00000001",
+                   "health-new": "NEW00000002"}
+            if slug not in ids:
+                return None
+            return make_candidate(ids[slug], "Everyday science and health"), sequential_cues(slug)
+
+        used_ids = {"OLD00000001"}
+        with patch.object(generate_feed, "search_youtube_fresh", side_effect=generate_feed.YouTubeBlocked("blocked")), patch.object(
+            generate_feed, "ted_talk_slugs", side_effect=pools.__getitem__
+        ), patch.object(generate_feed, "fetch_ted_talk", side_effect=fetch) as fetched, patch.object(
+            generate_feed, "translate_lines", side_effect=fake_translate
+        ), patch.object(generate_feed, "clip_source_name", return_value="TED"):
+            clips, blocked = generate_feed.collect_topic_clips(self.topic, used_ids, False)
+        self.assertTrue(blocked)
+        self.assertEqual({c["youtubeId"] for c in clips}, {"NEW00000001", "NEW00000002"})
+        for clip in clips:
+            validate_clip_contract(clip)
+        self.assertEqual(fetched.call_count, generate_feed.TED_NORMAL_ATTEMPTS)
+        self.assertEqual(sum(c.args[0] == "shared-old" for c in fetched.call_args_list), 1)
+        self.assertEqual(used_ids, {"OLD00000001", "NEW00000001", "NEW00000002"})
+
+    def test_recovery_searches_beyond_normal_limit_only_when_needed(self) -> None:
+        pools = {source: [f"{i}-{n}" for n in range(36)] for i, source in enumerate(self.sources)}
+        def fetch(slug):
+            # Only the 20th and 23rd interleaved candidates are usable.
+            ids = {"1-6": "LATE0000001", "1-7": "LATE0000002"}
+            if slug not in ids:
+                return None
+            return make_candidate(ids[slug], "Everyday science"), sequential_cues(slug)
+        with patch.object(generate_feed, "ted_talk_slugs", side_effect=pools.__getitem__), patch.object(
+            generate_feed, "fetch_ted_talk", side_effect=fetch
+        ) as fetched, patch.object(generate_feed, "translate_lines", side_effect=fake_translate), patch.object(
+            generate_feed, "clip_source_name", return_value="TED"
+        ):
+            clips, blocked = generate_feed.collect_topic_clips(self.topic, set(), True)
+        self.assertTrue(blocked)
+        self.assertEqual(len(clips), 2)
+        self.assertEqual(fetched.call_count, 23)
+
+    def test_recovery_limit_and_independent_source_errors(self) -> None:
+        def pools(source):
+            if source == self.sources[0]:
+                raise ValueError("malformed listing")
+            return [f"{source}-{i}" for i in range(36)]
+        with patch.object(generate_feed, "ted_talk_slugs", side_effect=pools), patch.object(
+            generate_feed, "fetch_ted_talk", side_effect=ValueError("malformed talk")
+        ) as fetched:
+            clips, blocked = generate_feed.collect_topic_clips(self.topic, set(), True)
+        self.assertTrue(blocked)
+        self.assertEqual(clips, [])
+        self.assertEqual(fetched.call_count, generate_feed.TED_RECOVERY_ATTEMPTS)
+
+    def test_failed_refresh_preserves_existing_feed_and_history(self) -> None:
+        # The live published feed is validated separately by check_feed.py.
+        # Simulate all sources failing, and exercise the real CLI failure path.
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "feed.json"
+            history = Path(tmp) / "feed-history.json"
+            out.write_bytes((ROOT / "feed.json").read_bytes())
+            history.write_bytes((ROOT / "feed-history.json").read_bytes())
+            before = (out.read_bytes(), history.read_bytes())
+            with patch.object(
+                generate_feed, "search_youtube_fresh", side_effect=generate_feed.YouTubeBlocked("blocked")
+            ), patch.object(generate_feed, "ted_talk_slugs", return_value=[]):
+                code = generate_feed.main(["--output", str(out), "--history", str(history), "--skip-title-check"])
+            self.assertNotEqual(code, 0)
+            self.assertEqual((out.read_bytes(), history.read_bytes()), before)
 
 
 if __name__ == "__main__":
