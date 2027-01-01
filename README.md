@@ -19,7 +19,7 @@ GitHub Actions 工作流 [`.github/workflows/daily-feed.yml`](.github/workflows/
 
 如果新内容生成成功，并且 `feed.json` 有变化，工作流会把更新后的 `feed.json` 和 [`feed-history.json`](feed-history.json) 一起提交回 `main`。`feed-history.json` 记录最近已经发布过的视频，避免连续几天重复同一批片段。生成结果必须通过 [`scripts/check_feed.py`](scripts/check_feed.py) 的兼容性检查，才会写回仓库。
 
-下一次自动更新时间是 **2026-12-31 00:15（中国标准时间）**。
+定时触发有时会因 GitHub Actions 排队而延迟，以 Actions 中实际运行结果与 feed 的 `generatedAt` 为准。
 
 ## 如何手动运行
 
@@ -138,3 +138,5 @@ YouTube 自动字幕经常出现时间重叠：后一句已经开始，前一句
 如果某次运行既拿不到 YouTube 字幕，也凑不够每个主题的最少片段，任务会失败，旧 feed 继续可用。
 
 每日更新会优先选择尚未发布过的相关视频。YouTube 搜索会轮换查询并偏向较新的结果；如果字幕被拦截，脚本会从 TED 公开讲稿里继续挑选更新、且未出现在最近 feed 中的演讲，而不是重复固定的旧列表。
+
+备用 TED 来源会按各来源的新近顺序交错扫描、全局去除重复候选。通常每个主题扫描最多 18 个候选；只有仍未达到至少两条时才继续，最多 54 个候选。任何来源无法获取或候选不可用时会记录日志并检查其他候选。不会降低每主题最低数量要求或将最近发布过的视频冒充新内容。
