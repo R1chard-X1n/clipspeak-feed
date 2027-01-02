@@ -16,7 +16,10 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from contextvars import ContextVar
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
+from functools import wraps
 from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
@@ -223,6 +226,10 @@ STOPWORDS = {
 
 class FeedError(RuntimeError):
     """Raised when a usable feed cannot be produced."""
+
+
+class TranslationUnavailable(FeedError):
+    """Run-wide translation failure; do not skip to another video."""
 
 
 class YouTubeBlocked(FeedError):
@@ -1137,59 +1144,138 @@ def topic_score(topic: dict[str, Any], title: str) -> int:
     return sum(2 if " " in keyword else 1 for keyword in topic["keywords"] if keyword in lowered)
 
 
+# One budget per generation (also covers batch and single-line alignment recovery).
+TRANSLATION_MAX_REQUESTS = 300
+TRANSLATION_MAX_RETRIES = 8
+TRANSLATION_MAX_ATTEMPTS = 3
+TRANSLATION_MAX_WAIT = 30.0
+TRANSLATION_CACHE_LIMIT = 2048
+
+
+class TranslationRun:
+    def __init__(self) -> None:
+        self.requests = 0
+        self.retries = 0
+        self.waited = 0.0
+        self.cache: dict[str, str] = {}
+
+    def request(self, lines: list[str]) -> str:
+        query = "\n".join(lines)
+        url = (
+            "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q="
+            + urllib.parse.quote(query)
+        )
+        for attempt in range(TRANSLATION_MAX_ATTEMPTS):
+            if self.requests >= TRANSLATION_MAX_REQUESTS:
+                raise TranslationUnavailable("Chinese translation request budget exhausted")
+            self.requests += 1
+            delay = 2.0 ** attempt
+            try:
+                data = json.loads(http_get(url, timeout=20).decode("utf-8"))
+                joined = "".join(part[0] for part in data[0] if part and part[0])
+                if not joined.strip():
+                    raise ValueError("empty translation")
+                return joined
+            except urllib.error.HTTPError as exc:
+                reason = f"HTTP {exc.code}"
+                if exc.code not in (408, 429, 500, 502, 503, 504):
+                    raise TranslationUnavailable(f"Chinese translation unavailable: {reason}") from exc
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                if retry_after:
+                    try:
+                        seconds = float(int(retry_after))
+                    except ValueError:
+                        try:
+                            until = parsedate_to_datetime(retry_after)
+                            seconds = until.timestamp() - time.time()
+                        except (ValueError, TypeError, OverflowError):
+                            seconds = 0.0
+                    delay = max(delay, seconds)
+            except (OSError, ValueError, TypeError, IndexError, KeyError) as exc:
+                reason = type(exc).__name__
+            if (attempt + 1 >= TRANSLATION_MAX_ATTEMPTS
+                    or self.retries >= TRANSLATION_MAX_RETRIES
+                    or self.requests >= TRANSLATION_MAX_REQUESTS
+                    or self.waited + delay > TRANSLATION_MAX_WAIT):
+                raise TranslationUnavailable(
+                    f"Chinese translation unavailable: {reason}; stopping (retry budget exhausted)"
+                )
+            self.retries += 1
+            self.waited += delay
+            time.sleep(delay)
+        raise AssertionError("unreachable")
+
+    def translate_batch(self, lines: list[str]) -> list[str]:
+        joined = self.request(lines)
+        pieces = [piece.strip() for piece in joined.split("\n")]
+        if len(pieces) == len(lines) and all(pieces):
+            return pieces
+        if len(lines) == 1:
+            raise TranslationUnavailable("Chinese translation returned unaligned single-line response")
+        # Only a successful but misaligned batch may fall back to individual
+        # requests. Those share the same outage/retry/request budgets.
+        return [self.translate_batch([line])[0] for line in lines]
+
+    def translate(self, lines: list[str]) -> list[str]:
+        resolved = {line: self.cache[line] for line in lines if line in self.cache}
+        missing = list(dict.fromkeys(line for line in lines if line not in resolved))
+        batch: list[str] = []
+        chars = 0
+
+        def flush() -> None:
+            if not batch:
+                return
+            pieces = self.translate_batch(batch)
+            for line, piece in zip(batch, pieces):
+                resolved[line] = piece
+                if len(self.cache) < TRANSLATION_CACHE_LIMIT:
+                    self.cache[line] = piece
+
+        for line in missing:
+            size = len(line) + (1 if batch else 0)
+            if batch and chars + size > 800:
+                flush()
+                batch = []
+                chars = 0
+                size = len(line)
+                time.sleep(0.35)
+            batch.append(line)
+            chars += size
+        flush()
+        return [resolved[line] for line in lines]
+
+
+_translation_run: ContextVar[TranslationRun | None] = ContextVar(
+    "translation_run", default=None
+)
+
+
+def translation_scope(fn):
+    @wraps(fn)
+    def wrapped(*args, **kwargs):
+        if _translation_run.get() is not None:
+            return fn(*args, **kwargs)
+        token = _translation_run.set(TranslationRun())
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _translation_run.reset(token)
+    return wrapped
+
+
+@translation_scope
 def translate_lines(lines: list[str]) -> list[str]:
-    translated: list[str] = []
-    batch: list[str] = []
-    batch_chars = 0
-    for line in lines:
-        if batch and batch_chars + len(line) > 800:
-            translated.extend(translate_batch(batch))
-            batch = []
-            batch_chars = 0
-            time.sleep(0.35)
-        batch.append(line)
-        batch_chars += len(line)
-    if batch:
-        translated.extend(translate_batch(batch))
-    if len(translated) != len(lines):
-        raise FeedError("Chinese translation returned an unexpected number of lines.")
-    return translated
+    session = _translation_run.get()
+    assert session is not None
+    return session.translate(lines)
 
 
 def translate_batch(lines: list[str]) -> list[str]:
-    query = "\n".join(lines)
-    url = (
-        "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q="
-        + urllib.parse.quote(query)
-    )
-    last_error: Exception | None = None
-    for attempt in range(4):
-        try:
-            raw = http_get(url, timeout=20)
-            data = json.loads(raw.decode("utf-8"))
-            joined = "".join(part[0] for part in data[0] if part and part[0])
-            pieces = [piece.strip() for piece in joined.split("\n")]
-            if len(pieces) == len(lines) and all(pieces):
-                return pieces
-            # Fall back to one request per line if the batch split drifted.
-            return [translate_one(line) for line in lines]
-        except Exception as exc:  # noqa: BLE001
-            last_error = exc
-            time.sleep(1.2 * (attempt + 1))
-    raise FeedError(f"Chinese translation failed: {last_error}")
+    return translate_lines(lines)
 
 
 def translate_one(text: str) -> str:
-    url = (
-        "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q="
-        + urllib.parse.quote(text)
-    )
-    raw = http_get(url, timeout=20)
-    data = json.loads(raw.decode("utf-8"))
-    translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
-    if not translated:
-        raise FeedError(f"Empty translation for: {text}")
-    return translated
+    return translate_lines([text])[0]
 
 
 def build_clip(topic_label: str, candidate: Candidate, cues: list[Cue]) -> dict[str, Any] | None:
@@ -1336,6 +1422,7 @@ def convert_legacy_clip(
     }
 
 
+@translation_scope
 def convert_feed(feed: dict[str, Any], *, translate_missing: bool = True) -> dict[str, Any]:
     clips_in = list(feed.get("clips") or [])
     missing_titles = [
@@ -1349,6 +1436,8 @@ def convert_feed(feed: dict[str, Any], *, translate_missing: bool = True) -> dic
         try:
             translated = translate_lines(unique_titles)
             translated_titles = dict(zip(unique_titles, translated))
+        except TranslationUnavailable:
+            raise
         except Exception as exc:  # noqa: BLE001
             log(f"Could not translate clip titles: {exc}")
     converted_clips = []
@@ -1390,6 +1479,8 @@ def try_build_clip(
             return None
         validate_clip_contract(clip)
         return clip
+    except TranslationUnavailable:
+        raise
     except FeedError as exc:
         log(f"  Skipping {candidate.video_id}: {exc}")
         return None
@@ -1417,6 +1508,7 @@ def interleaved_ted_slugs(topic_urls: Iterable[str]) -> list[str]:
     return ordered
 
 
+@translation_scope
 def collect_topic_clips(
     topic: dict[str, Any],
     used_ids: set[str],
@@ -1743,6 +1835,7 @@ def update_history(
     }
 
 
+@translation_scope
 def generate(
     *,
     previous_feeds: Iterable[dict[str, Any] | None] | None = None,
@@ -1825,6 +1918,7 @@ def compatible_existing_feed(existing: dict[str, Any] | None) -> dict[str, Any] 
     return existing
 
 
+@translation_scope
 def main(argv: Iterable[str] | None = None) -> int:
     args = parse_args(argv)
     output: Path = args.output
@@ -1856,6 +1950,9 @@ def main(argv: Iterable[str] | None = None) -> int:
             write_feed(args.history, update_history(history, feed))
         log(f"Wrote {len(feed['clips'])} clips to {output}")
         return 0
+    except TranslationUnavailable as exc:
+        log(f"ERROR: {exc}. Published feed and history left unchanged.")
+        return 3
     except Exception as exc:  # noqa: BLE001
         log(f"ERROR: {exc}")
         fallback = existing or published
