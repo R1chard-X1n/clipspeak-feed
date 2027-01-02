@@ -7,7 +7,11 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date
+import urllib.error
+import urllib.parse
+from email.message import Message
+from email.utils import format_datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -438,6 +442,99 @@ class TedRecoveryTests(unittest.TestCase):
                 code = generate_feed.main(["--output", str(out), "--history", str(history), "--skip-title-check"])
             self.assertNotEqual(code, 0)
             self.assertEqual((out.read_bytes(), history.read_bytes()), before)
+
+
+
+class TranslationOutageTests(unittest.TestCase):
+    @staticmethod
+    def throttled(retry_after=None):
+        headers = Message()
+        if retry_after is not None:
+            headers["Retry-After"] = retry_after
+        return urllib.error.HTTPError("https://translate.googleapis.com", 429, "Too Many Requests", headers, None)
+
+    @staticmethod
+    def good_response(url, timeout=20):
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["q"][0]
+        return json.dumps([[[ "\n".join("译：" + line for line in query.split("\n")) ]]]).encode()
+
+    def test_persistent_429_escapes_candidate_loop_and_preserves_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "feed.json"
+            history = Path(tmp) / "feed-history.json"
+            output.write_bytes((ROOT / "feed.json").read_bytes())
+            history.write_bytes((ROOT / "feed-history.json").read_bytes())
+            before = output.read_bytes(), history.read_bytes()
+            candidates = [make_candidate("NEW00000001", "first fresh video"),
+                          make_candidate("NEW00000002", "second fresh video")]
+            with patch.object(generate_feed, "search_youtube_fresh", return_value=candidates) as search, patch.object(
+                generate_feed, "fetch_youtube_captions", return_value=sequential_cues("fresh")
+            ) as captions, patch.object(
+                generate_feed, "http_get", side_effect=self.throttled("1")
+            ) as fetch, patch.object(generate_feed.time, "sleep") as sleeper:
+                code = generate_feed.main(["--output", str(output), "--history", str(history), "--skip-title-check"])
+            self.assertEqual(code, 3)
+            self.assertEqual(search.call_count, 1)
+            self.assertEqual(captions.call_count, 1)
+            self.assertEqual(fetch.call_count, 3)
+            self.assertEqual(sleeper.call_count, 2)
+            self.assertEqual(len({call.args[0] for call in fetch.call_args_list}), 1)
+            self.assertEqual((output.read_bytes(), history.read_bytes()), before)
+
+    def test_transient_recovery_deduplicates_and_preserves_slots(self):
+        with patch.object(generate_feed, "http_get", side_effect=[self.throttled("4"), self.good_response("https://example.test?q=one%0Atwo")]) as fetch, patch.object(
+            generate_feed.time, "sleep"
+        ) as sleeper:
+            self.assertEqual(generate_feed.translate_lines(["one", "two", "one"]), ["译：one", "译：two", "译：one"])
+        self.assertEqual(fetch.call_count, 2)
+        sleeper.assert_called_once_with(4.0)
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(fetch.call_args.args[0]).query)["q"][0]
+        self.assertEqual(query, "one\ntwo")
+
+    def test_retry_after_long_seconds_and_http_date_do_not_retry_early(self):
+        now = datetime(2027, 1, 2, 0, 0, tzinfo=timezone.utc).timestamp()
+        for header in ("120", format_datetime(datetime.fromtimestamp(now + 120, timezone.utc), usegmt=True)):
+            with self.subTest(header=header), patch.object(
+                generate_feed, "http_get", side_effect=self.throttled(header)
+            ) as fetch, patch.object(generate_feed.time, "time", return_value=now), patch.object(generate_feed.time, "sleep") as sleeper:
+                with self.assertRaisesRegex(generate_feed.TranslationUnavailable, "429"):
+                    generate_feed.translate_lines(["one"])
+                self.assertEqual(fetch.call_count, 1)
+                sleeper.assert_not_called()
+
+    def test_misaligned_batch_single_line_fallback_uses_same_retry_budget(self):
+        bad = json.dumps([[["merged"]]]).encode()
+        def response(url, timeout=20):
+            q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["q"][0]
+            if "\n" in q:
+                return bad
+            return self.good_response(url, timeout)
+        with patch.object(generate_feed, "http_get", side_effect=response) as fetch:
+            self.assertEqual(generate_feed.translate_lines(["one", "two", "one"]), ["译：one", "译：two", "译：one"])
+            self.assertEqual(fetch.call_count, 3)
+        with patch.object(generate_feed, "TRANSLATION_MAX_REQUESTS", 2), patch.object(
+            generate_feed, "http_get", side_effect=response
+        ) as fetch:
+            with self.assertRaisesRegex(generate_feed.TranslationUnavailable, "budget"):
+                generate_feed.translate_lines(["one", "two"])
+            self.assertEqual(fetch.call_count, 2)
+
+    def test_cache_is_run_scoped_and_never_caches_failure(self):
+        @generate_feed.translation_scope
+        def repeated():
+            self.assertEqual(generate_feed.translate_lines(["one"]), ["译：one"])
+            self.assertEqual(generate_feed.translate_lines(["one", "two"]), ["译：one", "译：two"])
+        with patch.object(generate_feed, "http_get", side_effect=self.good_response) as fetch:
+            repeated()
+            self.assertEqual(fetch.call_count, 2)
+            generate_feed.translate_lines(["one"])
+            self.assertEqual(fetch.call_count, 3)
+        with patch.object(generate_feed, "http_get", side_effect=self.throttled("120")):
+            with self.assertRaises(generate_feed.TranslationUnavailable):
+                generate_feed.translate_lines(["one"])
+        with patch.object(generate_feed, "http_get", side_effect=self.good_response) as fetch:
+            self.assertEqual(generate_feed.translate_lines(["one"]), ["译：one"])
+            fetch.assert_called_once()
 
 
 if __name__ == "__main__":
